@@ -19,13 +19,7 @@
                 <p class="text-muted mb-1"><i class="fa-solid fa-school me-2"></i>{{ $application->student->university->university_name ?? '' }}</p>
                 <p class="text-muted mb-3"><i class="fa-solid fa-graduation-cap me-2"></i>{{ $application->student->major->name ?? '' }}</p>
                 
-                @if($application->status == 'pending')
-                    <span class="badge bg-warning text-dark px-3 py-2">Đang chờ xét duyệt</span>
-                @elseif($application->status == 'accepted')
-                    <span class="badge bg-success text-white px-3 py-2">Đã chấp nhận</span>
-                @else
-                    <span class="badge bg-danger text-white px-3 py-2">Đã từ chối</span>
-                @endif
+                <span class="badge {{ $application->status_badge }} px-3 py-2">{{ $application->status_label }}</span>
             </div>
 
             <div class="glass-card p-4 border-primary shadow">
@@ -113,7 +107,7 @@
                         </td>
                         <td class="small text-nowrap">
                             @if($decision->previous_status && $decision->previous_status !== $decision->status)
-                                <span class="text-muted">{{ $decision->previous_status === 'pending' ? 'Chờ duyệt' : ($decision->previous_status === 'accepted' ? 'Chấp nhận' : 'Từ chối') }}</span>
+                                <span class="text-muted">{{ \App\Models\Application::STATUS_LABELS[$decision->previous_status] ?? $decision->previous_status }}</span>
                                 <i class="fa-solid fa-arrow-right mx-1 text-muted" style="font-size:0.7rem"></i>
                             @endif
                             @if($decision->status === 'accepted')

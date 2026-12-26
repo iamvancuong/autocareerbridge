@@ -70,9 +70,7 @@
                         <p class="mb-0 text-dark small fw-semibold">{{ $app->student->user->name ?? 'Student' }}</p>
                         <span class="text-muted" style="font-size:0.75rem">{{ $app->job->title ?? '' }}</span>
                     </div>
-                    @if($app->status=='pending')<span class="badge bg-warning text-dark">Chờ duyệt</span>
-                    @elseif($app->status=='accepted')<span class="badge bg-success">Chấp nhận</span>
-                    @else<span class="badge bg-danger">Từ chối</span>@endif
+                    <span class="badge {{ $app->status_badge }}">{{ $app->status_label }}</span>
                 </div>
                 @endforeach
                 @if($recentApps->isEmpty())<p class="text-muted text-center py-3 small">Chưa có ứng viên nào.</p>@endif

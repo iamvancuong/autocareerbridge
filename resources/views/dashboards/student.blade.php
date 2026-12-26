@@ -63,9 +63,7 @@
                             @endif
                             <span class="text-muted" style="font-size:0.75rem">{{ $app->job->company->company_name ?? '' }} · {{ $app->created_at->format('d/m/Y') }}</span>
                         </div>
-                        @if($app->status=='pending')<span class="badge bg-warning text-dark">Chờ duyệt</span>
-                        @elseif($app->status=='accepted')<span class="badge bg-success">Chấp nhận <i class="fa-solid fa-check ms-1"></i></span>
-                        @else<span class="badge bg-danger">Từ chối</span>@endif
+                        <span class="badge {{ $app->status_badge }}">{{ $app->status_label }}</span>
                     </div>
                     @if($app->hr_feedback)
                     <div class="mt-2 p-2 bg-light rounded small text-muted border border-info" style="font-size: 0.8rem; white-space: pre-line;">

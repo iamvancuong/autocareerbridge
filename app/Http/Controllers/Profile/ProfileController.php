@@ -41,7 +41,7 @@ class ProfileController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'avatar' => 'nullable|image|max:2048',
-        ]);
+        ] + $this->roleRules($user->role));
 
         $user->update(['name' => $request->name]);
 
@@ -53,13 +53,15 @@ class ProfileController extends Controller
             $user->update(['avatar' => $path]);
         }
 
-        if ($user->hasCompanyRole() && $user->active_company) {
+        // Chỉ tài khoản CHỦ tổ chức được sửa hồ sơ tổ chức. Nhân viên tuyển dụng và
+        // giáo vụ chỉ đổi được tên và ảnh của chính mình.
+        if ($user->role === 'company' && $user->active_company) {
             $user->active_company->update([
                 'company_name' => $request->input('org_name', $user->active_company->company_name),
                 'description' => $request->input('description'),
                 'address' => $request->input('address'),
             ]);
-        } elseif ($user->hasUniversityRole() && $user->active_university) {
+        } elseif ($user->role === 'university' && $user->active_university) {
             $user->active_university->update([
                 'university_name' => $request->input('org_name', $user->active_university->university_name),
                 'description' => $request->input('description'),
@@ -78,5 +80,24 @@ class ProfileController extends Controller
         }
 
         return redirect()->back()->with('success', 'Cập nhật thông tin thành công!');
+    }
+
+    /** Quy tắc kiểm tra riêng theo vai trò. */
+    private function roleRules(string $role): array
+    {
+        return match ($role) {
+            'company', 'university' => [
+                'org_name' => 'required|string|max:255',
+                'address' => 'nullable|string|max:255',
+                'description' => 'nullable|string|max:5000',
+            ],
+            'student' => [
+                'university_id' => 'required|exists:universities,id',
+                'major_id' => 'required|exists:majors,id',
+                'student_code' => 'required|string|max:255',
+                'gpa' => 'nullable|numeric|between:0,4',
+            ],
+            default => [],
+        };
     }
 }

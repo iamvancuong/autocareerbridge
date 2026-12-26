@@ -21,16 +21,18 @@
                     <i class="fa-solid fa-building fa-2x text-primary opacity-50"></i>
                 </div>
                 <p class="text-muted flex-grow-1 small">{{ $company->description ?? 'Chưa có mô tả' }}</p>
-                @if(auth()->check() && auth()->user()->role == 'university')
+                @if(auth()->check() && auth()->user()->hasUniversityRole())
                 <div class="mt-3 border-top border-secondary pt-3">
-                    @if(isset($collabStatuses[$company->id]))
+                    @php $resendAt = $resendDates[$company->id] ?? null; @endphp
+                    @if(isset($collabStatuses[$company->id]) && !($resendAt && now()->gte($resendAt)))
                         @if($collabStatuses[$company->id]=='pending')<button class="btn btn-secondary w-100" disabled>Đang chờ duyệt</button>
                         @elseif($collabStatuses[$company->id]=='approved')<button class="btn btn-success w-100" disabled>Đã hợp tác</button>
-                        @else<button class="btn btn-danger w-100" disabled>Bị từ chối</button>@endif
+                        @else<button class="btn btn-danger w-100" disabled>Bị từ chối</button>
+                        <p class="text-muted small text-center mt-2 mb-0">Có thể gửi lại từ {{ $resendAt->format('d/m/Y') }}</p>@endif
                     @else
                     <form action="{{ route('collaborations.store') }}" method="POST">@csrf
                         <input type="hidden" name="company_id" value="{{ $company->id }}">
-                        <button type="submit" class="btn btn-outline-primary w-100 rounded-pill"><i class="fa-solid fa-handshake me-2"></i>Gửi Yêu cầu Hợp tác</button>
+                        <button type="submit" class="btn btn-outline-primary w-100 rounded-pill"><i class="fa-solid fa-handshake me-2"></i>{{ $resendAt ? 'Gửi lại Yêu cầu' : 'Gửi Yêu cầu Hợp tác' }}</button>
                     </form>
                     @endif
                 </div>

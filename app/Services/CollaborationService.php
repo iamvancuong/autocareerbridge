@@ -10,9 +10,11 @@ use Illuminate\Database\Eloquent\Collection;
 class CollaborationService
 {
     /**
-     * Company sends a collaboration request to a University
+     * Gửi yêu cầu hợp tác.
+     *
+     * @param string $initiatedBy Bên gửi: 'company' hoặc 'university' (không phải tên vai trò).
      */
-    public function sendRequest(Company $company, University $university): Collaboration
+    public function sendRequest(Company $company, University $university, string $initiatedBy): Collaboration
     {
         // Check if a request already exists
         $existing = Collaboration::where('company_id', $company->id)
@@ -27,21 +29,16 @@ class CollaborationService
                 throw new \Exception('Đã có yêu cầu hợp tác đang chờ xử lý.');
             }
             if ($existing->status === 'rejected') {
-                // Cooldown: 30 days after rejection
-                $cooldownEnd = $existing->updated_at->addDays(30);
-                if (now()->lt($cooldownEnd)) {
-                    $daysLeft = (int) now()->diffInDays($cooldownEnd, false);
+                if (!$existing->canBeResent()) {
+                    $cooldownEnd = $existing->resendAvailableAt();
+                    $daysLeft = (int) ceil(now()->diffInDays($cooldownEnd, false));
                     throw new \Exception("Yêu cầu đã bị từ chối. Bạn có thể gửi lại sau {$daysLeft} ngày nữa (sau {$cooldownEnd->format('d/m/Y')}).");
                 }
                 // Cooldown passed — reuse the record
-                $initiatedBy = request()->user()?->role ?? 'company';
                 $existing->update(['status' => 'pending', 'initiated_by' => $initiatedBy]);
                 return $existing;
             }
         }
-
-        // Record who initiated: 'company' or 'university'
-        $initiatedBy = request()->user()?->role ?? 'company';
 
         return Collaboration::create([
             'company_id' => $company->id,
@@ -52,24 +49,24 @@ class CollaborationService
     }
 
     /**
-     * University approves a collaboration request
+     * Bên nhận chấp thuận yêu cầu hợp tác
      */
     public function approveRequest(Collaboration $collaboration): bool
     {
         if ($collaboration->status !== 'pending') {
-            throw new \Exception('Only pending requests can be approved.');
+            throw new \Exception('Yêu cầu này đã được xử lý trước đó.');
         }
 
         return $collaboration->update(['status' => 'approved']);
     }
 
     /**
-     * University rejects a collaboration request
+     * Bên nhận từ chối yêu cầu hợp tác
      */
     public function rejectRequest(Collaboration $collaboration): bool
     {
         if ($collaboration->status !== 'pending') {
-            throw new \Exception('Only pending requests can be rejected.');
+            throw new \Exception('Yêu cầu này đã được xử lý trước đó.');
         }
 
         return $collaboration->update(['status' => 'rejected']);

@@ -67,6 +67,9 @@ class JobUIController extends Controller
     public function show($id, ApplicationService $applicationService)
     {
         $job = Job::with('company')->findOrFail($id);
+        // Tin chưa duyệt không được lộ ra qua URL trực tiếp.
+        abort_unless($job->isViewableBy(auth()->user()), 404);
+
         $application = null;
         $isPartner = false;
         // Hạn mức hồ sơ chờ chỉ có ý nghĩa với sinh viên đang đăng nhập; khách và
@@ -103,6 +106,10 @@ class JobUIController extends Controller
 
         if (!$student) {
             return redirect()->back()->with('error', 'Không tìm thấy thông tin sinh viên.');
+        }
+
+        if (!$job->is_approved) {
+            return redirect()->back()->with('error', 'Tin tuyển dụng này chưa được duyệt nên chưa nhận hồ sơ.');
         }
 
         // Check if already applied

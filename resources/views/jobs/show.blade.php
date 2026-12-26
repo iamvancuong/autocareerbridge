@@ -57,6 +57,10 @@
                         <div class="alert alert-success border-0 bg-success bg-opacity-25 text-dark text-center">
                             <i class="fa-solid fa-circle-check me-2"></i> Bạn đã ứng tuyển vị trí này vào ngày {{ $application->created_at->format('d/m/Y') }}
                         </div>
+                    @elseif(!$job->is_approved)
+                        <div class="alert alert-warning border-0 bg-warning bg-opacity-25 text-dark mb-0">
+                            <i class="fa-solid fa-hourglass-half me-2"></i>Tin đang chờ duyệt nên chưa nhận hồ sơ.
+                        </div>
                     @elseif($remainingQuota === 0)
                         {{-- Đã đạt hạn mức: chặn ngay tại giao diện kèm giải thích, thay vì
                              để sinh viên bấm nộp rồi mới nhận thông báo từ chối. --}}

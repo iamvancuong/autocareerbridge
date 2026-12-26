@@ -22,13 +22,15 @@ class UniversityUIController extends Controller
         
         // Get current collaboration statuses for the logged in company
         $collabStatuses = [];
+        $resendDates = [];   // [university_id => ngày được gửi lại] cho yêu cầu đã bị từ chối
         if ($companyId) {
             $collabs = Collaboration::where('company_id', $companyId)->get();
             foreach ($collabs as $collab) {
                 $collabStatuses[$collab->university_id] = $collab->status; // pending, approved, rejected
+                if ($collab->status === 'rejected') $resendDates[$collab->university_id] = $collab->resendAvailableAt();
             }
         }
 
-        return view('universities.index', compact('universities', 'search', 'collabStatuses'));
+        return view('universities.index', compact('universities', 'search', 'collabStatuses', 'resendDates'));
     }
 }

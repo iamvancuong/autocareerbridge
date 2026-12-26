@@ -8,11 +8,11 @@
             <h2 class="text-dark fw-bold mb-0 mt-1 h3">Quản lý Hợp tác</h2>
             <p class="text-muted mb-0 small">Theo dõi và xử lý các yêu cầu hợp tác giữa doanh nghiệp và trường học.</p>
         </div>
-        @if(auth()->user()->role == 'company')
+        @if(auth()->user()->hasCompanyRole())
             <a href="{{ route('universities.index') }}" class="btn btn-gradient">
                 <i class="fa-solid fa-magnifying-glass me-2"></i>Tìm Trường học mới
             </a>
-        @elseif(auth()->user()->role == 'university')
+        @elseif(auth()->user()->hasUniversityRole())
             <a href="{{ route('companies.index') }}" class="btn btn-gradient">
                 <i class="fa-solid fa-magnifying-glass me-2"></i>Tìm Doanh nghiệp mới
             </a>
@@ -40,12 +40,12 @@
                 <tbody>
                     @forelse($collaborations as $collab)
                         @php
-                            $currentRole = auth()->user()->role;
-                            // Did I initiate this request?
-                            $iSentThis = $collab->initiated_by === $currentRole
-                                         || ($collab->initiated_by === null && $currentRole === 'company');
+                            // So sánh theo BÊN, không theo vai trò: nhân viên tuyển dụng và giáo vụ
+                            // cũng thuộc về doanh nghiệp / trường của họ.
+                            $mySide = auth()->user()->hasUniversityRole() ? 'university' : 'company';
+                            $iSentThis = $collab->initiator_side === $mySide;
                             // The partner name
-                            $partnerName = $currentRole === 'university'
+                            $partnerName = $mySide === 'university'
                                 ? ($collab->company->company_name ?? 'Company')
                                 : ($collab->university->university_name ?? 'University');
                             // Can I approve/reject? Only if I'm the RECEIVER and status is pending

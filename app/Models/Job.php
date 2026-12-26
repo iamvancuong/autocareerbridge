@@ -11,6 +11,21 @@ class Job extends Model {
     public function applications() { return $this->hasMany(Application::class); }
 
     /**
+     * Tin đã duyệt thì ai cũng xem được. Tin chờ duyệt (kể cả tin vừa bị sửa lại)
+     * chỉ dành cho quản trị viên, doanh nghiệp sở hữu và sinh viên đã nộp hồ sơ.
+     */
+    public function isViewableBy(?User $user): bool
+    {
+        if ($this->is_approved) return true;
+        if (!$user) return false;
+        if ($user->role === 'admin') return true;
+        if ($user->hasCompanyRole()) return $user->active_company?->id === $this->company_id;
+
+        return $user->role === 'student' && $user->student
+            && $this->applications()->where('student_id', $user->student->id)->exists();
+    }
+
+    /**
      * Mô tả công việc ở dạng văn bản thuần, dùng cho thẻ tóm tắt và prompt gửi AI.
      *
      * Mô tả được soạn bằng CKEditor nên là HTML. Nếu chỉ gọi strip_tags() thì các

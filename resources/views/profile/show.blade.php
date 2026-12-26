@@ -23,10 +23,10 @@
                         <label class="form-label text-muted">Tên</label>
                         <input type="text" name="name" class="form-control form-control-glass" value="{{ auth()->user()->name }}" required>
                     </div>
-                    @if(auth()->user()->role != 'student')
+                    @if(in_array(auth()->user()->role, ['company', 'university']))
                     <div class="mb-3">
                         <label class="form-label text-muted">Tên Tổ chức / Trường</label>
-                        <input type="text" name="org_name" class="form-control form-control-glass"
+                        <input type="text" name="org_name" class="form-control form-control-glass" required
                             value="{{ $profile->company_name ?? $profile->university_name ?? '' }}">
                     </div>
                     <div class="mb-3">
@@ -37,7 +37,7 @@
                         <label class="form-label text-muted">Mô tả</label>
                         <textarea name="description" rows="4" class="form-control form-control-glass">{{ $profile->description ?? '' }}</textarea>
                     </div>
-                    @else
+                    @elseif(auth()->user()->role === 'student')
                     @php
                         // Mặc định chọn HUMG (trường đầu danh sách) nếu sinh viên chưa chọn trường.
                         $selectedUni = $profile->university_id ?? optional($universities->first())->id;
@@ -46,7 +46,7 @@
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label class="form-label text-muted">Trường Đại học</label>
-                            <select name="university_id" id="university_select" class="form-select form-control-glass">
+                            <select name="university_id" id="university_select" class="form-select form-control-glass" required>
                                 <option value="">-- Chọn trường học --</option>
                                 @foreach($universities as $uni)
                                     <option value="{{ $uni->id }}" {{ $selectedUni == $uni->id ? 'selected' : '' }}>{{ $uni->university_name }}</option>
@@ -56,7 +56,7 @@
                         <div class="col-md-6">
                             <label class="form-label text-muted">Chuyên ngành</label>
                             <select name="major_id" id="major_select" class="form-select form-control-glass"
-                                data-selected="{{ $selectedMajor }}">
+                                data-selected="{{ $selectedMajor }}" required>
                                 <option value="">-- Chọn chuyên ngành --</option>
                                 {{-- Nạp sẵn ngành của trường đang chọn (lọc theo trường) --}}
                                 @foreach(($universityMajors[$selectedUni] ?? []) as $major)
@@ -69,7 +69,7 @@
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label class="form-label text-muted">Mã sinh viên</label>
-                            <input type="text" name="student_code" class="form-control form-control-glass" value="{{ $profile->student_code ?? '' }}">
+                            <input type="text" name="student_code" class="form-control form-control-glass" required value="{{ $profile->student_code ?? '' }}">
                         </div>
                         <div class="col-md-6">
                             <label class="form-label text-muted">GPA</label>

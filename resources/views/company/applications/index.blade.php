@@ -70,13 +70,7 @@
                             @endif
                         </td>
                         <td>
-                            @if($app->status == 'pending')
-                                <span class="badge bg-warning text-dark">Chờ duyệt</span>
-                            @elseif($app->status == 'accepted')
-                                <span class="badge bg-success">Chấp nhận</span>
-                            @else
-                                <span class="badge bg-danger">Từ chối</span>
-                            @endif
+                            <span class="badge {{ $app->status_badge }}">{{ $app->status_label }}</span>
                         </td>
                         <td class="text-end">
                             <a href="{{ route('company.applications.show', $app->id) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">Đánh giá CV</a>

@@ -45,7 +45,7 @@ class CollaborationUIController extends Controller
         }
 
         try {
-            $service->sendRequest($company, $university);
+            $service->sendRequest($company, $university, $user->hasCompanyRole() ? 'company' : 'university');
             $notifService->send($targetUserId, 'Yêu cầu hợp tác mới', "{$senderName} vừa gửi yêu cầu hợp tác cho bạn.", 'info', route('collaborations.index'));
             return redirect()->back()->with('success', 'Đã gửi yêu cầu hợp tác thành công!');
         } catch (\Exception $e) {
@@ -66,22 +66,34 @@ class CollaborationUIController extends Controller
             && $collaboration->university_id === $user->active_university->id;
         abort_unless($ownsAsCompany || $ownsAsUniversity, 403);
 
-        if ($request->status == 'approved') {
-            $service->approveRequest($collaboration);
-            // Notify initiator
-            $targetUserId = $collaboration->initiated_by === 'company' ? $collaboration->company->user_id : $collaboration->university->user_id;
-            $approverName = $user->hasCompanyRole() ? $user->active_company->company_name : $user->active_university->university_name;
-            $notifService->send($targetUserId, 'Yêu cầu hợp tác đã được duyệt', "{$approverName} đã chấp nhận yêu cầu hợp tác của bạn.", 'success', route('collaborations.index'));
-            
-            return redirect()->back()->with('success', 'Đã phê duyệt yêu cầu.');
-        } else {
-            $service->rejectRequest($collaboration);
-            // Notify initiator
-            $targetUserId = $collaboration->initiated_by === 'company' ? $collaboration->company->user_id : $collaboration->university->user_id;
-            $rejecterName = $user->hasCompanyRole() ? $user->active_company->company_name : $user->active_university->university_name;
-            $notifService->send($targetUserId, 'Yêu cầu hợp tác bị từ chối', "{$rejecterName} đã từ chối yêu cầu hợp tác của bạn.", 'danger', route('collaborations.index'));
+        // Chỉ bên NHẬN được quyết định; nếu không, bên gửi có thể tự duyệt cho mình.
+        $mySide = $ownsAsCompany ? 'company' : 'university';
+        abort_if($collaboration->initiator_side === $mySide, 403, 'Chỉ bên nhận yêu cầu mới được duyệt hoặc từ chối.');
 
-            return redirect()->back()->with('success', 'Đã từ chối yêu cầu.');
+        $approved = $request->status === 'approved';
+
+        try {
+            $approved ? $service->approveRequest($collaboration) : $service->rejectRequest($collaboration);
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', $e->getMessage());
         }
+
+        // Báo cho bên đã gửi yêu cầu
+        $initiatorUserId = $collaboration->initiator_side === 'company'
+            ? $collaboration->company->user_id
+            : $collaboration->university->user_id;
+        $deciderName = $mySide === 'company' ? $user->active_company->company_name : $user->active_university->university_name;
+
+        $notifService->send(
+            $initiatorUserId,
+            $approved ? 'Yêu cầu hợp tác đã được duyệt' : 'Yêu cầu hợp tác bị từ chối',
+            $approved
+                ? "{$deciderName} đã chấp nhận yêu cầu hợp tác của bạn."
+                : "{$deciderName} đã từ chối yêu cầu hợp tác của bạn.",
+            $approved ? 'success' : 'danger',
+            route('collaborations.index')
+        );
+
+        return redirect()->back()->with('success', $approved ? 'Đã phê duyệt yêu cầu.' : 'Đã từ chối yêu cầu.');
     }
 }
