@@ -116,7 +116,7 @@
                             </a>
 
                             <div class="form-check small mb-3">
-                                <input class="form-check-input" type="checkbox" name="consent" value="1" id="consent" required>
+                                <input class="form-check-input border-secondary" type="checkbox" name="consent" value="1" id="consent" required>
                                 <label class="form-check-label" for="consent">
                                     Tôi đồng ý để hệ thống gửi CV này cho <strong>{{ $job->company->company_name ?? 'nhà tuyển dụng' }}</strong>
                                     nhằm mục đích tuyển dụng, và gửi nội dung CV (đã che email, số điện thoại, mã sinh viên và họ tên

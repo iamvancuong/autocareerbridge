@@ -17,8 +17,15 @@ composer install
 cp .env.example .env
 php artisan key:generate
 php artisan migrate --seed
-php artisan storage:link      # để xem được CV và ảnh đại diện đã tải lên
+php artisan storage:link      # để xem được ảnh đại diện (CV lưu riêng tư, không cần)
 php artisan serve
+```
+
+Nâng cấp từ bản cũ (CV từng lưu ở vùng công khai) thì chạy thêm:
+
+```bash
+php artisan migrate
+php artisan resumes:secure    # chuyển tệp CV sang storage/app/private
 ```
 
 | Dịch vụ | Địa chỉ |
@@ -52,6 +59,10 @@ CNTT), **27 sinh viên** trải đều các khoa, **24 tin tuyển dụng** (3 t
 
 Muốn bật chấm điểm CV bằng AI thì điền `OPENAI_API_KEY` trong `.env`. Để trống
 thì hệ thống ghi `ai_score = null` kèm lý do chứ **không bịa ra điểm số**.
+OpenAI API là dịch vụ **trả phí theo lượng dùng**; mỗi sinh viên bị giới hạn
+`MAX_DAILY_AI_CALLS` lượt chấm một ngày (mặc định 10). Trước khi gửi, hệ thống che
+email, số điện thoại, mã sinh viên và họ tên đã đăng ký; các thông tin khác trong CV
+(địa chỉ, ngày sinh…) vẫn được gửi đi.
 
 ## Kiểm thử
 

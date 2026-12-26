@@ -20,7 +20,7 @@ class StudentApplicationController extends Controller
         $notifications->send(
             $application->job->company->user_id,
             'Ứng viên đã rút hồ sơ',
-            auth()->user()->name . " đã rút hồ sơ khỏi vị trí {$application->job->title}.",
+            auth()->user()->name." đã rút hồ sơ khỏi vị trí {$application->job->title}.",
             'info',
             route('company.applications.index')
         );

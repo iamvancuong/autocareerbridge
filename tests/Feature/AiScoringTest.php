@@ -7,7 +7,9 @@ use App\Models\Application;
 use App\Services\ApplicationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\BuildsRecruitmentData;
 use Tests\TestCase;
@@ -109,7 +111,7 @@ class AiScoringTest extends TestCase
     public function test_daily_limit_stops_ai_calls_but_not_applications(): void
     {
         config(['recruitment.max_daily_ai_calls' => 2]);
-        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-09-10 03:00', 'UTC'));
+        $this->travelTo(Carbon::parse('2026-09-10 03:00', 'UTC'));
         Http::fake(['ai.test/*' => Http::response($this->reply('{"score": 70, "review": "ok"}'))]);
         $student = $this->makeStudent();
         $resume = $this->makeResume($student);
@@ -133,12 +135,12 @@ class AiScoringTest extends TestCase
 
     public function test_token_usage_is_logged_without_cv_content(): void
     {
-        \Illuminate\Support\Facades\Log::spy();
+        Log::spy();
         Http::fake(['ai.test/*' => Http::response($this->reply('{"score": 70, "review": "ok"}') + ['usage' => ['prompt_tokens' => 321, 'completion_tokens' => 45]])]);
 
         $this->applyOnce(['content' => 'BI-MAT']);
 
-        \Illuminate\Support\Facades\Log::shouldHaveReceived('info')->withArgs(
+        Log::shouldHaveReceived('info')->withArgs(
             fn ($message, $context = []) => ($context['prompt_tokens'] ?? null) === 321
                 && $context['completion_tokens'] === 45
                 && ! str_contains(json_encode($context), 'BI-MAT')

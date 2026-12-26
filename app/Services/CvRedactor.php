@@ -29,12 +29,12 @@ class CvRedactor
         if (count($words) >= 2) {
             foreach ([$words, array_map(fn ($w) => Str::ascii($w), $words)] as $variant) {
                 $name = implode('\s+', array_map(fn ($w) => preg_quote($w, '/'), $variant));
-                $patterns[] = '/(?<![\p{L}\p{N}])' . $name . '(?![\p{L}\p{N}])/iu';
+                $patterns[] = '/(?<![\p{L}\p{N}])'.$name.'(?![\p{L}\p{N}])/iu';
             }
         }
 
         if (mb_strlen(trim((string) $studentCode)) >= 4) {
-            $patterns[] = '/(?<![\p{L}\p{N}])' . preg_quote(trim($studentCode), '/') . '(?![\p{L}\p{N}])/iu';
+            $patterns[] = '/(?<![\p{L}\p{N}])'.preg_quote(trim($studentCode), '/').'(?![\p{L}\p{N}])/iu';
         }
 
         $redacted = preg_replace($patterns, self::MASK, $text);

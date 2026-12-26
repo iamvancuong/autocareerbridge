@@ -74,7 +74,7 @@ trait BuildsRecruitmentData
             'user_id' => $this->makeUser('student', $userAttributes)->id,
             'university_id' => $this->makeUniversity()->id,
             'major_id' => $this->major()->id,
-            'student_code' => 'SV' . fake()->unique()->numberBetween(1000, 9999),
+            'student_code' => 'SV'.fake()->unique()->numberBetween(1000, 9999),
         ]);
     }
 
@@ -82,7 +82,7 @@ trait BuildsRecruitmentData
     {
         return Resume::create($attributes + [
             'student_id' => $student->id,
-            'file_path' => 'resumes/' . fake()->unique()->uuid() . '.pdf',
+            'file_path' => 'resumes/'.fake()->unique()->uuid().'.pdf',
             'original_name' => 'cv.pdf',
             'content' => 'Kỹ năng: PHP, Laravel, MySQL.',
             'is_default' => true,

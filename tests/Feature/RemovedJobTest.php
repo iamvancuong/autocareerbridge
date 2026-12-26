@@ -34,6 +34,6 @@ class RemovedJobTest extends TestCase
     {
         $company = $this->makeCompany();
 
-        $this->actingAs($company->user)->get('/company/jobs/' . $this->makeJob($company)->id)->assertStatus(405);
+        $this->actingAs($company->user)->get('/company/jobs/'.$this->makeJob($company)->id)->assertStatus(405);
     }
 }

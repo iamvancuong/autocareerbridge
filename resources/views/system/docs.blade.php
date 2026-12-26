@@ -186,7 +186,7 @@
         <tr><td><b>students</b></td><td>user_id, university_id <span class="tag">nullable</span>, major_id <span class="tag">nullable</span>, student_code <span class="tag">nullable</span>, gpa</td><td>Cho phép hoàn thiện hồ sơ dần.</td></tr>
         <tr><td><b>hirings / academic_affairs</b></td><td>user_id, company_id / university_id, position / department</td><td>Nhân viên uỷ quyền.</td></tr>
         <tr><td><b>jobs</b></td><td>company_id, major_id, title, description, requirements, is_approved <span class="tag">bool</span>, deleted_at</td><td>SoftDeletes. <code class="inline">is_approved</code> quyết định hiển thị.</td></tr>
-        <tr><td><b>applications</b></td><td>job_id, student_id, status, ai_score <span class="tag">nullable</span>, ai_review, hr_feedback</td><td><span class="tag">UNIQUE(job_id, student_id)</span> — chống nộp trùng ở tầng DB.</td></tr>
+        <tr><td><b>applications</b></td><td>job_id, student_id, resume_id <span class="tag">nullable</span>, status, ai_score <span class="tag">nullable</span>, ai_review, hr_feedback, consented_at, withdrawn_at</td><td><span class="tag">UNIQUE(job_id, student_id)</span> — chống nộp trùng ở tầng DB.</td></tr>
         <tr><td><b>application_decisions</b></td><td>application_id, user_id <span class="tag">nullOnDelete</span>, decided_by_role, decided_by_name, previous_status, status, hr_feedback</td><td>Nhật ký <b>chỉ ghi thêm</b>. Snapshot vai trò/tên tại thời điểm quyết định.</td></tr>
         <tr><td><b>resumes</b></td><td>student_id, file_path, original_name, content, is_default <span class="tag">bool</span></td><td><code class="inline">content</code> = text CV trích xuất để gửi AI.</td></tr>
         <tr><td><b>collaborations</b></td><td>company_id, university_id, status, initiated_by</td><td>Hợp tác 2 chiều.</td></tr>
@@ -519,20 +519,24 @@ UPDATE resumes SET is_default=1 WHERE id=?;           -- bật 1</pre>
         <summary>Danh sách việc làm — tìm kiếm + lọc ngành + ưu tiên "khớp ngành"</summary>
         <div class="body">
             <div class="kv"><span class="k">Route</span> <span class="pill get">GET</span> <code class="inline">/jobs</code> · <code class="inline">JobUIController@index</code></div>
-<pre class="php">$query = Job::with('company','major')->where('is_approved',true);
+<pre class="php">$query = Job::with('company','major')->open();   // đã duyệt và chưa quá hạn nộp
 if ($search) $query->where(fn($q)=>
     $q->where('title','like',"%$search%")->orWhere('description','like',"%$search%"));
 if ($majorId) $query->where('major_id',$majorId);
-$allJobs = $query->get();
 
 // SV đăng nhập: lấy DN đối tác của trường mình
 $partnerCompanyIds = Collaboration::where('university_id',$student->university_id)
     ->where('status','approved')->pluck('company_id')->toArray();
-// Ưu tiên tin cùng ngành SV lên đầu (xử lý trong PHP)</pre>
+// Ưu tiên tin cùng ngành SV lên đầu (sắp xếp trong SQL để đúng qua mọi trang)
+$query->orderByRaw('CASE WHEN major_id = ? THEN 0 ELSE 1 END', [$student->major_id]);
+$jobs = $query->latest()->orderByDesc('id')->paginate(12)->withQueryString();</pre>
 <pre class="sql">SELECT * FROM jobs
 WHERE is_approved=1 AND deleted_at IS NULL
+  AND (expires_at IS NULL OR DATE(expires_at) >= ?)
   AND (title LIKE ? OR description LIKE ?)
-  AND major_id = ?;
+  AND major_id = ?
+ORDER BY CASE WHEN major_id = ? THEN 0 ELSE 1 END, created_at DESC, id DESC
+LIMIT 12;
 
 SELECT company_id FROM collaborations WHERE university_id=? AND status='approved';</pre>
         </div>
@@ -547,7 +551,7 @@ $application = Application::where('job_id',$id)->where('student_id',$student->id
 $isPartner = Collaboration::where('university_id',$student->university_id)
     ->where('company_id',$job->company_id)->where('status','approved')->exists();</pre>
             <h4>Trang chủ — <code class="inline">GET /</code></h4>
-<pre class="php">Job::with('company','major')->where('is_approved',true)->latest()->take(3)->get();
+<pre class="php">Job::with('company','major')->open()->latest()->take(3)->get();
 Workshop::with('university')->whereNotNull('date')
     ->where('date','>=',now()->toDateString())->orderBy('date')->take(3)->get();</pre>
             <h4>Workshop công khai — <code class="inline">GET /workshops</code></h4>
@@ -581,9 +585,9 @@ $this->evaluateWithAI($application,$resume);   // gọi AI NGOÀI transaction</p
 <pre class="sql">START TRANSACTION;
 SELECT * FROM students WHERE id=? FOR UPDATE;                    -- lockForUpdate
 SELECT EXISTS(SELECT 1 FROM applications WHERE student_id=? AND job_id=?);
-SELECT COUNT(*) FROM applications WHERE student_id=? AND status='pending';
-INSERT INTO applications (student_id,job_id,status,created_at,updated_at)
-       VALUES (?,?, 'pending', NOW(), NOW());                   -- có thể ném lỗi 23000 (UNIQUE)
+SELECT COUNT(*) FROM applications WHERE student_id=? AND status='pending' AND withdrawn_at IS NULL;
+INSERT INTO applications (student_id,job_id,resume_id,consented_at,status,created_at,updated_at)
+       VALUES (?,?,?,?, 'pending', NOW(), NOW());                 -- có thể ném lỗi 23000 (UNIQUE)
 COMMIT;</pre>
             <div class="callout ok"><b>3 lớp phòng thủ:</b> ① khoá dòng (<code class="inline">FOR UPDATE</code>) → cùng SV xếp hàng tuần tự · ② kiểm tra ở PHP · ③ ràng buộc <code class="inline">UNIQUE(job_id,student_id)</code> ở DB là chốt chặn cuối cho 2 request thực sự song song. Gọi AI đặt ngoài transaction vì là I/O mạng dài, không được giữ khoá DB.</div>
         </div>
@@ -598,7 +602,7 @@ $application->update(['ai_score'=>$result['score'], 'ai_review'=>$result['review
 // Nếu lỗi/không có key → để null + ghi chú "xem thủ công" (không bịa điểm)
 $application->update(['ai_score'=>null, 'ai_review'=>"Chưa có đánh giá..."]);
 // Đếm hồ sơ đang chờ
-Application::where('student_id',$student->id)->where('status','pending')->count();</pre>
+Application::active()->where('student_id',$student->id)->where('status','pending')->count();</pre>
             <h4>Thông báo (in-app)</h4>
 <pre class="php">Notification::create(['user_id'=>$id,'title'=>...,'message'=>...,'type'=>...,'is_read'=>false]);
 Notification::where('user_id',$id)->where('is_read',false)->update(['is_read'=>true]); // đọc hết
@@ -646,7 +650,7 @@ SELECT * FROM universities u WHERE EXISTS (SELECT 1 FROM collaborations c
     </div>
     <div class="q"><div class="qt">Điểm AI có đáng tin không? Chống "ảo giác"?</div>
         <div class="probe">Câu khó — muốn thấy bạn hiểu giới hạn của AI.</div>
-        <div class="ans">Trả lời trung thực: đây là <b>công cụ sàng lọc hỗ trợ</b>, quyết định cuối vẫn của HR. Kiểm soát bằng: nhiệt độ thấp, prompt yêu cầu đối chiếu "yêu cầu bắt buộc", validate JSON, hồ sơ chưa chấm dồn cuối để không đánh đồng với điểm thấp.</div>
+        <div class="ans">Trả lời trung thực: đây là <b>công cụ sàng lọc hỗ trợ</b>, quyết định cuối vẫn của HR. Kiểm soát bằng: nhiệt độ thấp, prompt yêu cầu đối chiếu "yêu cầu bắt buộc", kiểm tra JSON và điểm phải trong thang 0–100, nhãn "chưa được kiểm chứng" ở mọi nơi hiện điểm, hồ sơ chưa chấm dồn cuối để không đánh đồng với điểm thấp.</div>
     </div>
     <div class="q"><div class="qt">Gọi AI đồng bộ — sinh viên phải chờ bao lâu?</div>
         <div class="probe">Điểm yếu về hiệu năng — họ muốn xem bạn có nhận ra không.</div>
@@ -678,7 +682,7 @@ SELECT * FROM universities u WHERE EXISTS (SELECT 1 FROM collaborations c
         <div class="card"><b>"Thống kê của bạn đúng chưa?"</b><br><span class="muted">→ Đếm bằng <code class="inline">GROUP BY</code> trên toàn bộ dữ liệu, không phải <code class="inline">count()</code> trên 1 trang phân trang. Có test 12 bản ghi qua nhiều trang để chứng minh.</span></div>
         <div class="card"><b>"Phân trang có bị nhảy dòng không?"</b><br><span class="muted">→ Không, vì có tiêu chí phụ <code class="inline">orderByDesc('id')</code> khi <code class="inline">created_at</code> trùng.</span></div>
         <div class="card"><b>"Nếu mất mạng khi đang duyệt hồ sơ?"</b><br><span class="muted">→ Cập nhật trạng thái + ghi nhật ký nằm trong 1 transaction: hoặc cùng thành công, hoặc cùng rollback.</span></div>
-        <div class="card"><b>"CV nào được chấm điểm?"</b><br><span class="muted">→ Thành thật: hiện lấy CV mặc định. Hạn chế: đơn chưa lưu <code class="inline">resume_id</code>. Hướng sửa: thêm cột <code class="inline">resume_id</code> vào <code class="inline">applications</code>.</span></div>
+        <div class="card"><b>"CV nào được chấm điểm?"</b><br><span class="muted">→ CV mặc định tại thời điểm nộp, lưu lại ở <code class="inline">applications.resume_id</code>. HR luôn mở đúng CV đó dù sinh viên đổi CV mặc định sau này.</span></div>
     </div>
 </section>
 
@@ -702,9 +706,8 @@ SELECT * FROM universities u WHERE EXISTS (SELECT 1 FROM collaborations c
         <b>Trả lời tốt điểm yếu = điểm cộng</b> (cho thấy bạn hiểu giới hạn hệ thống mình). Đừng giấu — hãy nêu kèm hướng khắc phục.
     </div>
     <ol class="steps">
-        <li><b>CV dùng để nộp không được lưu.</b> <code class="inline">applications</code> thiếu <code class="inline">resume_id</code>; màn chi tiết tự dò CV mặc định → có thể lệch với CV đã chấm điểm. <span class="good">Hướng sửa:</span> thêm cột <code class="inline">resume_id</code>.</li>
+        <li><b>Chất lượng điểm AI chưa được kiểm chứng</b> bằng tập CV có nhãn; việc che thông tin chỉ nhận diện email, số điện thoại, mã sinh viên và họ tên đã đăng ký. <span class="good">Hướng sửa:</span> đánh giá trên tập mẫu do người chấm.</li>
         <li><b>AI &amp; email chạy đồng bộ</b> trong request nộp đơn → có thể chờ vài giây. <span class="good">Hướng sửa:</span> Queue/Job chạy nền.</li>
-        <li><b>Trang <code class="inline">/jobs</code> tải TẤT CẢ tin rồi lọc "khớp ngành" bằng PHP, không phân trang.</b> Nhiều tin sẽ chậm. <span class="good">Hướng sửa:</span> phân trang + sắp xếp bằng SQL.</li>
         <li><b>Tìm kiếm dùng <code class="inline">LIKE '%...%'</code></b> — không tận dụng index, không dấu tiếng Việt. <span class="good">Hướng sửa:</span> full-text search.</li>
         <li><b>Thiếu index cho một số cột lọc thường xuyên</b> (<code class="inline">is_approved</code>, <code class="inline">status</code>). <span class="good">Hướng sửa:</span> thêm index khi dữ liệu lớn.</li>
     </ol>

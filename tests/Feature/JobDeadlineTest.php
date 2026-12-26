@@ -70,7 +70,7 @@ class JobDeadlineTest extends TestCase
         $this->post(route('company.jobs.store'), $form + ['expires_at' => $future])->assertSessionHasNoErrors();
         $job = Job::sole();
         $this->assertSame($future, $job->expires_at->toDateString());
-        $this->get(route('company.jobs.edit', $job))->assertSee('value="' . $future . '"', false);
+        $this->get(route('company.jobs.edit', $job))->assertSee('value="'.$future.'"', false);
 
         // Tin đã quá hạn vẫn sửa được nội dung khác, nhưng không đặt được một ngày quá khứ mới.
         $job->update(['expires_at' => $past]);

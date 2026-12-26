@@ -137,7 +137,7 @@ class JobUIController extends Controller
             $application->load('student.user', 'student.university', 'job');
             $notifService->mail($job->company->user->email ?? null, new \App\Mail\NewApplicantMail($application));
 
-            return redirect()->back()->with('success', 'Đã nộp CV thành công! AI đang phân tích hồ sơ của bạn...');
+            return redirect()->back()->with('success', 'Đã nộp CV thành công!');
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Đã xảy ra lỗi: ' . $e->getMessage());
         }
