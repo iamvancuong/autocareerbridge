@@ -76,7 +76,7 @@
                                     <span class="badge bg-danger">Từ chối</span>
                                 @endif
                             </td>
-                            <td class="text-muted small">{{ $collab->created_at->format('d/m/Y') }}</td>
+                            <td class="text-muted small">{{ $collab->created_at->vnFormat('d/m/Y') }}</td>
                             <td class="text-end text-nowrap">
                                 @if($canDecide)
                                     <form action="{{ route('collaborations.update', $collab->id) }}" method="POST" class="d-inline">

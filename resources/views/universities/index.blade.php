@@ -55,7 +55,7 @@
                                     <button class="btn btn-success w-100 rounded-pill" disabled><i class="fa-solid fa-check me-2"></i>Đã hợp tác</button>
                                 @else
                                     <button class="btn btn-danger w-100 rounded-pill" disabled><i class="fa-solid fa-xmark me-2"></i>Bị từ chối</button>
-                                    <p class="text-muted small text-center mt-2 mb-0">Có thể gửi lại từ {{ $resendAt->format('d/m/Y') }}</p>
+                                    <p class="text-muted small text-center mt-2 mb-0">Có thể gửi lại từ {{ $resendAt->vnFormat('d/m/Y') }}</p>
                                 @endif
                             @else
                                 <form action="{{ route('collaborations.store') }}" method="POST">

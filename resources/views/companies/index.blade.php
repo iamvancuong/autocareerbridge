@@ -28,7 +28,7 @@
                         @if($collabStatuses[$company->id]=='pending')<button class="btn btn-secondary w-100" disabled>Đang chờ duyệt</button>
                         @elseif($collabStatuses[$company->id]=='approved')<button class="btn btn-success w-100" disabled>Đã hợp tác</button>
                         @else<button class="btn btn-danger w-100" disabled>Bị từ chối</button>
-                        <p class="text-muted small text-center mt-2 mb-0">Có thể gửi lại từ {{ $resendAt->format('d/m/Y') }}</p>@endif
+                        <p class="text-muted small text-center mt-2 mb-0">Có thể gửi lại từ {{ $resendAt->vnFormat('d/m/Y') }}</p>@endif
                     @else
                     <form action="{{ route('collaborations.store') }}" method="POST">@csrf
                         <input type="hidden" name="company_id" value="{{ $company->id }}">

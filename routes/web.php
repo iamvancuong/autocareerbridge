@@ -91,7 +91,7 @@ Route::post('/api/run-tests', function () {
         'testsCount' => $testsCount,
         'passedCount' => $passedCount,
         'failedCount' => $failedCount,
-        'time' => now()->format('H:i:s d/m/Y')
+        'time' => now()->vnFormat('H:i:s d/m/Y')
     ]);
 })->name('api.run.tests');
 

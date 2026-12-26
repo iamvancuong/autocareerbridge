@@ -297,8 +297,8 @@ UPDATE users SET is_active=0, rejected_at=NOW(), updated_at=NOW() WHERE id=?;</p
             <div class="kv"><span class="k">Route</span> <code class="inline">/admin/catalog</code> (+ store/destroy)</div>
 <pre class="php">$fields = Field::withCount('majors')->get();     // mỗi lĩnh vực + số ngành
 $majors = Major::with('field')->get();           // mỗi ngành + lĩnh vực cha
-Field::create(['name'=>...]);  $field->delete();
-Major::create(['name'=>..., 'field_id'=>...]);  $major->delete();</pre>
+Field::create(['name'=>...]);  $field->delete();   // chỉ khi không còn ngành
+Major::create(['name'=>..., 'field_id'=>...]);  $major->delete();   // chỉ khi chưa có sinh viên, tin, trường dùng</pre>
 <pre class="sql">SELECT fields.*, (SELECT COUNT(*) FROM majors WHERE majors.field_id=fields.id) AS majors_count FROM fields;
 SELECT majors.* FROM majors;  -- kèm eager load fields theo field_id</pre>
         </div>
@@ -380,19 +380,18 @@ COMMIT;</pre>
   ->groupBy('status')->pluck('total','status');</pre>
             <h4>2) Xu hướng nộp 30 ngày</h4>
 <pre class="php">Application::whereHas('job', fn($q)=>$q->where('company_id',$company->id))
-  ->where('created_at','>=',$thirtyDaysAgo)
-  ->select(DB::raw('DATE(created_at) as date'), DB::raw('count(*) as total'))
-  ->groupBy('date')->orderBy('date')->get()->keyBy('date');</pre>
+  ->where('created_at','>=',$firstDay->copy()->utc())   // 00:00 giờ Việt Nam của ngày đầu
+  ->pluck('created_at')
+  ->countBy(fn($t)=>$t->vnFormat('Y-m-d'));             // gom theo ngày Việt Nam</pre>
             <h4>3) Top 5 tin nhiều đơn nhất</h4>
 <pre class="php">Job::where('company_id',$company->id)
   ->withCount('applications')
   ->orderBy('applications_count','desc')->take(5)->get();</pre>
             <h4>SQL tương đương</h4>
 <pre class="sql">-- 2) Xu hướng
-SELECT DATE(created_at) AS date, COUNT(*) AS total FROM applications
+SELECT created_at FROM applications
 WHERE EXISTS (SELECT 1 FROM jobs WHERE jobs.id=applications.job_id AND jobs.company_id=?)
-  AND created_at >= ?
-GROUP BY date ORDER BY date;
+  AND created_at >= ?;   -- gom theo ngày ở PHP vì cột lưu giờ UTC
 -- 3) Top tin
 SELECT jobs.*,
   (SELECT COUNT(*) FROM applications WHERE applications.job_id=jobs.id) AS applications_count
@@ -620,7 +619,7 @@ SELECT * FROM universities u WHERE EXISTS (SELECT 1 FROM collaborations c
     </details>
 
     <div class="callout info">
-        <b>Ghi chú kỹ thuật truy vấn:</b> SQL viết tay (<code class="inline">DB::raw / selectRaw / orderByRaw</code>) chỉ xuất hiện ở các màn báo cáo/danh sách (<code class="inline">COUNT(*)</code>, <code class="inline">DATE(created_at)</code>, <code class="inline">ai_score IS NULL</code>). Không có <code class="inline">DB::select()</code> chuỗi thô. Transaction + khoá dòng dùng ở 2 chỗ: <code class="inline">apply()</code> và cập nhật đơn.
+        <b>Ghi chú kỹ thuật truy vấn:</b> SQL viết tay (<code class="inline">DB::raw / selectRaw / orderByRaw</code>) chỉ xuất hiện ở các màn báo cáo/danh sách (<code class="inline">COUNT(*)</code>, <code class="inline">ai_score IS NULL</code>). Không có <code class="inline">DB::select()</code> chuỗi thô. Transaction + khoá dòng dùng ở 2 chỗ: <code class="inline">apply()</code> và cập nhật đơn.
     </div>
 </section>
 

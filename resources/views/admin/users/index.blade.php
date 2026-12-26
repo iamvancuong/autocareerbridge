@@ -66,7 +66,7 @@
                         <td><span class="badge bg-navy-soft text-primary border">{{ ucfirst($user->role) }}</span></td>
                         <td>
                             @if($user->is_active)<span class="badge bg-success">Hoạt động</span>
-                            @elseif($user->rejected_at)<span class="badge bg-danger" title="Từ chối lúc {{ $user->rejected_at->format('H:i d/m/Y') }}">Bị từ chối</span>
+                            @elseif($user->rejected_at)<span class="badge bg-danger" title="Từ chối lúc {{ $user->rejected_at->vnFormat('H:i d/m/Y') }}">Bị từ chối</span>
                             @else<span class="badge bg-warning text-dark">Chờ duyệt</span>@endif
                         </td>
                     </tr>

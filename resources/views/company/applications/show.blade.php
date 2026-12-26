@@ -102,7 +102,7 @@
                 <tbody>
                     @foreach($application->decisions as $decision)
                     <tr>
-                        <td class="text-dark small text-nowrap">{{ $decision->created_at->format('H:i:s d/m/Y') }}</td>
+                        <td class="text-dark small text-nowrap">{{ $decision->created_at->vnFormat('H:i:s d/m/Y') }}</td>
                         <td class="text-dark small">{{ $decision->user->name ?? $decision->decided_by_name ?? 'Không rõ' }}</td>
                         <td class="small">
                             <span class="badge {{ $decision->decided_by_role === 'company' ? 'bg-primary' : 'bg-info text-dark' }}">

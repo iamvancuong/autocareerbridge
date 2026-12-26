@@ -27,7 +27,7 @@
                         <i class="fa-solid fa-file-pdf fa-4x text-danger"></i>
                     </div>
                     <h5 class="text-dark text-center mb-1 text-truncate" title="{{ $resume->original_name }}">{{ $resume->original_name ?? 'CV_Document.pdf' }}</h5>
-                    <p class="text-muted text-center small mb-3">Tải lên: {{ $resume->created_at->format('d/m/Y') }}</p>
+                    <p class="text-muted text-center small mb-3">Tải lên: {{ $resume->created_at->vnFormat('d/m/Y') }}</p>
                     
                     <div class="d-flex justify-content-center gap-2 mt-auto">
                         <a href="{{ route('resumes.file', $resume) }}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-eye"></i> Xem</a>

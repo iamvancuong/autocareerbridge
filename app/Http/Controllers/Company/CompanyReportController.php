@@ -32,23 +32,22 @@ class CompanyReportController extends Controller
         ];
 
         // 2. Applications Over Last 30 Days
-        $thirtyDaysAgo = Carbon::now()->subDays(29)->startOfDay();
+        // Gom theo ngày Việt Nam bằng PHP: cột created_at lưu giờ UTC nên DATE() của
+        // cơ sở dữ liệu sẽ xếp hồ sơ nộp trước 7 giờ sáng vào ngày hôm trước.
+        $firstDay = Carbon::now(config('recruitment.timezone'))->startOfDay()->subDays(29);
         $dailyApps = Application::active()->whereHas('job', function($q) use ($company) {
             $q->where('company_id', $company->id);
         })
-        ->where('created_at', '>=', $thirtyDaysAgo)
-        ->select(DB::raw('DATE(created_at) as date'), DB::raw('count(*) as total'))
-        ->groupBy('date')
-        ->orderBy('date')
-        ->get()
-        ->keyBy('date');
+        ->where('created_at', '>=', $firstDay->copy()->utc())
+        ->pluck('created_at')
+        ->countBy(fn ($createdAt) => $createdAt->vnFormat('Y-m-d'));
 
         $labels = [];
         $trendData = [];
-        for ($i = 29; $i >= 0; $i--) {
-            $date = Carbon::now()->subDays($i)->format('Y-m-d');
-            $labels[] = Carbon::now()->subDays($i)->format('d/m');
-            $trendData[] = isset($dailyApps[$date]) ? $dailyApps[$date]->total : 0;
+        for ($i = 0; $i < 30; $i++) {
+            $day = $firstDay->copy()->addDays($i);
+            $labels[] = $day->format('d/m');
+            $trendData[] = $dailyApps[$day->format('Y-m-d')] ?? 0;
         }
 
         // 3. Top Jobs by Applications

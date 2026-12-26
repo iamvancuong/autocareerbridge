@@ -60,11 +60,11 @@
                 @if(auth()->check() && auth()->user()->role == 'student')
                     @if($application?->withdrawn_at)
                         <div class="alert alert-secondary border-0 text-center">
-                            Bạn đã rút hồ sơ khỏi vị trí này ngày {{ $application->withdrawn_at->timezone(config('recruitment.timezone'))->format('d/m/Y') }}. Mỗi vị trí chỉ nộp được một lần.
+                            Bạn đã rút hồ sơ khỏi vị trí này ngày {{ $application->withdrawn_at->vnFormat('d/m/Y') }}. Mỗi vị trí chỉ nộp được một lần.
                         </div>
                     @elseif(isset($application))
                         <div class="alert alert-success border-0 bg-success bg-opacity-25 text-dark text-center">
-                            <i class="fa-solid fa-circle-check me-2"></i> Bạn đã ứng tuyển vị trí này vào ngày {{ $application->created_at->format('d/m/Y') }}
+                            <i class="fa-solid fa-circle-check me-2"></i> Bạn đã ứng tuyển vị trí này vào ngày {{ $application->created_at->vnFormat('d/m/Y') }}
                         </div>
                     @elseif(!$job->is_approved)
                         <div class="alert alert-warning border-0 bg-warning bg-opacity-25 text-dark mb-0">

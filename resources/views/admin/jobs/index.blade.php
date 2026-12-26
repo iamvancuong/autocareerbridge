@@ -31,7 +31,7 @@
                                 </div>
                             </td>
                             <td>{{ $job->title }}</td>
-                            <td class="text-muted small">{{ $job->created_at->format('d/m/Y') }}</td>
+                            <td class="text-muted small">{{ $job->created_at->vnFormat('d/m/Y') }}</td>
                             <td class="text-end text-nowrap">
                                 <a href="{{ route('jobs.show', $job->id) }}" target="_blank" class="btn btn-sm btn-outline-primary me-1"><i class="fa-solid fa-eye me-1"></i> Xem</a>
                                 <form action="{{ route('admin.jobs.approve', $job->id) }}" method="POST" class="d-inline">

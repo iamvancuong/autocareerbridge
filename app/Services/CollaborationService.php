@@ -32,7 +32,7 @@ class CollaborationService
                 if (!$existing->canBeResent()) {
                     $cooldownEnd = $existing->resendAvailableAt();
                     $daysLeft = (int) ceil(now()->diffInDays($cooldownEnd, false));
-                    throw new \Exception("Yêu cầu đã bị từ chối. Bạn có thể gửi lại sau {$daysLeft} ngày nữa (sau {$cooldownEnd->format('d/m/Y')}).");
+                    throw new \Exception("Yêu cầu đã bị từ chối. Bạn có thể gửi lại sau {$daysLeft} ngày nữa (sau {$cooldownEnd->vnFormat('d/m/Y')}).");
                 }
                 // Cooldown passed — reuse the record
                 $existing->update(['status' => 'pending', 'initiated_by' => $initiatedBy]);

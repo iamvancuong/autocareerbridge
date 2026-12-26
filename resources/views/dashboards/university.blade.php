@@ -47,7 +47,7 @@
                 <div class="d-flex justify-content-between align-items-center py-2 border-bottom border-light">
                     <div>
                         <p class="mb-0 text-dark small fw-semibold">{{ $collab->company->company_name ?? 'Company' }}</p>
-                        <span class="text-muted" style="font-size:0.75rem">{{ $collab->created_at->format('d/m/Y') }}</span>
+                        <span class="text-muted" style="font-size:0.75rem">{{ $collab->created_at->vnFormat('d/m/Y') }}</span>
                     </div>
                     <span class="badge bg-warning text-dark">Chờ duyệt</span>
                 </div>

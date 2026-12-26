@@ -61,7 +61,7 @@
                             @else
                             <p class="mb-0 text-muted small fw-semibold fst-italic">{{ $app->job->title ?? 'Tin tuyển dụng' }} (tin đã bị gỡ)</p>
                             @endif
-                            <span class="text-muted" style="font-size:0.75rem">{{ $app->job->company->company_name ?? '' }} · {{ $app->created_at->format('d/m/Y') }}</span>
+                            <span class="text-muted" style="font-size:0.75rem">{{ $app->job->company->company_name ?? '' }} · {{ $app->created_at->vnFormat('d/m/Y') }}</span>
                         </div>
                         <span class="badge {{ $app->status_badge }}">{{ $app->status_label }}</span>
                     </div>

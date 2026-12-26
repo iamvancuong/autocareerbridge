@@ -27,7 +27,7 @@ return [
     // Quá hạn mức này thì hồ sơ vẫn nộp được, chỉ không có điểm AI.
     'max_daily_ai_calls' => (int) env('MAX_DAILY_AI_CALLS', 10),
 
-    // Mốc ngày dùng cho hạn nộp và hạn mức theo ngày (ứng dụng lưu giờ UTC).
+    // Múi giờ dùng để hiển thị thời điểm và tính mốc ngày (ứng dụng lưu giờ UTC).
     'timezone' => 'Asia/Ho_Chi_Minh',
 
 ];
