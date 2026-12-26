@@ -280,21 +280,20 @@ tên dài vẫn tràn ra ngoài. Phải neo theo bề ngang khung nhìn (`vw`) v
 | Ràng buộc `UNIQUE (job_id, student_id)` ở tầng CSDL | Chặn nộp trùng khi hai request chạy song song cùng vượt qua bước kiểm tra ở tầng PHP |
 | Route đăng nhập giả và chạy test chỉ tồn tại ở môi trường `local` | `routes/web.php` — có test khẳng định chúng trả về 404 ngoài local |
 | Kiểm tra quyền sở hữu trước mọi thao tác trên dữ liệu tổ chức | `abort(403)` trong các controller |
+| Kiểm tra quyền sở hữu khi duyệt/từ chối yêu cầu hợp tác (vá IDOR) | `CollaborationUIController::update()` — `abort_unless($ownsAsCompany || $ownsAsUniversity, 403)` để chỉ bên liên quan tới quan hệ hợp tác đó mới thao tác được |
 
 ### Còn tồn — cần nêu trung thực nếu hội đồng hỏi
 
-1. **`CollaborationUIController::update()` thiếu kiểm tra quyền sở hữu.** Bất kỳ
-   tài khoản doanh nghiệp/trường nào cũng có thể duyệt hoặc từ chối yêu cầu hợp
-   tác của tổ chức khác bằng cách đổi ID trên URL (lỗi IDOR).
-2. **`JobUIController::show()` không lọc `is_approved`.** Tin tuyển dụng chưa được
+1. **`JobUIController::show()` không lọc `is_approved`.** Tin tuyển dụng chưa được
    duyệt vẫn xem được nếu truy cập thẳng URL, và vẫn nộp hồ sơ được.
-3. **Phân quyền rải rác.** Câu lệnh kiểm tra `abort(403)` lặp lại khoảng 15 lần
+2. **Phân quyền rải rác.** Câu lệnh kiểm tra `abort(403)` lặp lại khoảng 15 lần
    trong các controller thay vì gom vào Policy/Gate của Laravel. Chỉ cần quên một
-   dòng là thủng — chính là nguyên nhân của lỗi số 1.
-4. **Gọi dịch vụ AI đồng bộ trong request.** Sinh viên bấm "Ứng tuyển" phải chờ
+   dòng là thủng — lỗi IDOR ở `CollaborationUIController::update()` từng xảy ra
+   đúng vì lý do này (nay đã vá, xem bảng "Đã xử lý" phía trên).
+3. **Gọi dịch vụ AI đồng bộ trong request.** Sinh viên bấm "Ứng tuyển" phải chờ
    trọn vòng gọi API. Hạ tầng hàng đợi (`QUEUE_CONNECTION=database`) đã sẵn sàng,
    chỉ chưa chuyển sang xử lý nền.
-5. **`Application` không lưu `resume_id`.** Lúc nộp lấy CV mặc định, nhưng lúc nhà
+4. **`Application` không lưu `resume_id`.** Lúc nộp lấy CV mặc định, nhưng lúc nhà
    tuyển dụng xem lại thì hệ thống **đoán lại** CV mặc định hiện tại. Nếu sinh
    viên đổi CV mặc định sau khi nộp, nhà tuyển dụng sẽ xem nhầm CV so với bản mà
    AI đã chấm.
@@ -458,3 +457,56 @@ Có thể dung hòa mà vẫn giữ được độ tin cậy của điểm số:
 Ba biện pháp đầu giữ nguyên giá trị sàng lọc; biện pháp thứ tư giải quyết trọn vẹn
 phần chi phí. Hiện dự án **chưa cài** cơ chế nào trong số này — đây là hướng phát
 triển tiếp, không phải chức năng đã có.
+
+---
+
+## 11. Thu gọn phạm vi về Trường Đại học Mỏ - Địa chất (HUMG)
+
+### Quyết định phạm vi
+
+Hệ thống vẫn **giữ kiến trúc đa-trường** (cột `university_id`, pivot `major_university`,
+accessor `active_university`), nhưng **dữ liệu được dồn về HUMG** để demo mạch lạc, tránh
+"loạn data" khi trình bày. Đây là thay đổi ở **lớp dữ liệu và giao diện**, không đụng
+schema/role — nên rủi ro thấp và hệ thống vẫn mở rộng được cho trường khác sau này.
+
+### Danh mục ngành thật
+
+`MajorSeeder` được viết lại theo **10 khoa / 47 ngành** đào tạo đại học chính quy 2025 của
+HUMG (nguồn: `tuyensinh.humg.edu.vn`, lưu tại `docs/HUMG_catalog_nganh_2025.xlsx`). Field =
+Khoa, Major = Ngành; mã ngành và tổ hợp xét tuyển để trong tài liệu, không nhồi vào CSDL vì
+bảng `majors` chỉ có `name` + `field_id`. HUMG sở hữu toàn bộ 47 ngành qua pivot.
+
+### Bộ dữ liệu demo
+
+`DemoDataSeeder`: 1 trường HUMG, 9 doanh nghiệp đúng lĩnh vực (TKV, PVEP, PV Drilling,
+Thăng Long, CONINCO, TN&MT, FPT, Viettel + 1 DN chờ duyệt), 27 sinh viên trải đều các khoa,
+24 tin tuyển dụng gắn đúng ngành (3 tin chờ duyệt), ~96 hồ sơ ứng tuyển kèm điểm AI. Kỹ năng
+bổ sung theo ngành kỹ thuật (mỏ, địa chất, dầu khí, trắc địa/GIS, cơ điện, xây dựng, môi
+trường, kinh tế) bên cạnh nhóm CNTT.
+
+### Tính năng mới: Quản lý sinh viên theo chuyên ngành
+
+`UniversityStudentController::index()` nhận `Request` và hỗ trợ lọc theo `major_id` + tìm
+kiếm (tên/email/mã SV), kèm **thống kê số sinh viên theo từng ngành** (`selectRaw(... GROUP BY
+major_id)`), truyền `withQueryString()` để giữ bộ lọc khi phân trang. Màn hình
+`university/students` hiển thị dải **chip 47 ngành kèm số lượng** để lọc nhanh và thêm cột
+**Khoa**. Ở màn hình **Hồ sơ sinh viên**, dropdown ngành nay **lọc theo trường đã chọn** qua
+pivot `major_university` (cascading bằng JS trong `profile/show`), chống chọn nhầm ngành ngoài
+trường — `ProfileController::show()` truyền `universityMajors` (map trường → ngành).
+
+### Giao diện: nhận diện thương hiệu HUMG
+
+- **Theme** (`public/css/style.css`): bảng màu navy `#123a86` + gold `#e7a93b`, font Be Vietnam
+  Pro; phủ lên biến Bootstrap (`--bs-primary`, `.btn-primary`…) để re-skin toàn site. Thêm các
+  lớp dùng chung: `page-head`, `section-eyebrow`, `hover-lift`, `clamp-*`, `bg-navy-soft`,
+  `bg-gold-soft`, `btn-gold`, `auth-brand`.
+- **Logo** emblem HUMG (`public/images/humg-logo.svg`) ở navbar, footer, favicon.
+- **Trang chủ** dựng lại theo phong cách trang tuyển dụng (hero 2 cột + ảnh, dải số liệu,
+  section evidence, dải CTA). Trang **Đăng nhập/Đăng ký** bố cục split có panel thương hiệu.
+- **Breadcrumb** tự suy từ route (`partials/breadcrumb`), **navbar active-state**, và **mọi
+  bảng danh sách** đồng bộ một kiểu (thead chữ nhỏ in hoa, avatar + tên/email xếp chồng, badge
+  navy-soft). Biểu đồ báo cáo (Chart.js) đổi sang palette HUMG.
+- Nhân tiện vá 2 lỗi giao diện: phân trang đặt nhầm trong modal (Nhân sự HR, Giáo vụ) và badge
+  điểm AI trùng màu nền–chữ ở màn hình Duyệt ứng viên.
+
+> Chi tiết phạm vi và lý do xem `docs/PHAM-VI-HUMG.md`.

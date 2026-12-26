@@ -2,11 +2,10 @@
 
 @section('content')
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2 class="text-dark mb-1">Báo cáo & Thống kê Sinh viên</h2>
-            <p class="text-muted mb-0 small">Theo dõi tình hình học tập và việc làm của sinh viên toàn trường</p>
-        </div>
+    <div class="page-head p-4 mb-4">
+        <span class="section-eyebrow">Báo cáo</span>
+        <h2 class="text-dark fw-bold mb-0 mt-1 h3">Báo cáo & Thống kê Sinh viên</h2>
+        <p class="text-muted mb-0 small">Theo dõi tình hình học tập và việc làm của sinh viên toàn trường</p>
     </div>
 
     <!-- Quick Stats -->
@@ -84,8 +83,8 @@
                 datasets: [{
                     data: {!! json_encode($majorCounts) !!},
                     backgroundColor: [
-                        '#0d6efd', '#6610f2', '#6f42c1', '#d63384', 
-                        '#dc3545', '#fd7e14', '#ffc107', '#198754', '#20c997', '#0dcaf0'
+                        '#123a86', '#e7a93b', '#10b981', '#94a3b8',
+                        '#123a86', '#e7a93b', '#10b981', '#94a3b8', '#123a86', '#e7a93b'
                     ],
                     borderWidth: 0
                 }]

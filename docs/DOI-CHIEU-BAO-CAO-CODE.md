@@ -121,3 +121,16 @@ php artisan tinker --execute="echo config('recruitment.max_pending_applications'
 
 > Nếu đổi hạn mức khỏi giá trị 5, phải sửa đồng bộ **bốn** vị trí trong báo cáo
 > (yêu cầu chức năng Sinh viên, luồng ứng tuyển, yêu cầu phi chức năng, TC_12c).
+
+---
+
+## 7. Cập nhật phiên thu phạm vi HUMG *(cần đưa vào báo cáo Word)*
+
+| Thay đổi trong code | Việc cần làm ở báo cáo |
+|---|---|
+| Phạm vi về **HUMG**, danh mục **10 khoa / 47 ngành** thật (MajorSeeder), dữ liệu demo 1 trường / 9 DN / 27 SV / 24 tin | Cập nhật phần giới thiệu & số liệu demo; nêu rõ vẫn giữ kiến trúc đa-trường. Nguồn: `docs/PHAM-VI-HUMG.md`, `docs/HUMG_catalog_nganh_2025.xlsx` |
+| Tính năng **Quản lý sinh viên theo chuyên ngành** (lọc + thống kê theo ngành; dropdown ngành ở hồ sơ lọc theo trường) | Thêm vào Yêu cầu chức năng (Trường) + mô tả màn hình `university/students` và `profile/show` |
+| **Vá IDOR** `CollaborationUIController::update()` | Chuyển mục An toàn: 2/3 lỗ hổng đã vá (IDOR + …). Câu "ba lỗ hổng đều đã khắc phục" vẫn còn **1 chưa vá** (`JobUIController::show`) — sửa cho khớp |
+| **Giao diện nhận diện HUMG**: logo, theme navy/gold, trang chủ kiểu tuyển dụng, breadcrumb, đồng bộ bảng | Chụp lại toàn bộ ảnh màn hình trong báo cáo (giao diện đã đổi hẳn) |
+
+> Tóm tắt kỹ thuật đầy đủ: mục 11 của [BAO-CAO-KY-THUAT.md](BAO-CAO-KY-THUAT.md).

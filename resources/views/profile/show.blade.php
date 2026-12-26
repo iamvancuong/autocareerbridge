@@ -38,24 +38,32 @@
                         <textarea name="description" rows="4" class="form-control form-control-glass">{{ $profile->description ?? '' }}</textarea>
                     </div>
                     @else
+                    @php
+                        // Mặc định chọn HUMG (trường đầu danh sách) nếu sinh viên chưa chọn trường.
+                        $selectedUni = $profile->university_id ?? optional($universities->first())->id;
+                        $selectedMajor = $profile->major_id ?? null;
+                    @endphp
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label class="form-label text-muted">Trường Đại học</label>
-                            <select name="university_id" class="form-select form-control-glass">
+                            <select name="university_id" id="university_select" class="form-select form-control-glass">
                                 <option value="">-- Chọn trường học --</option>
                                 @foreach($universities as $uni)
-                                    <option value="{{ $uni->id }}" {{ ($profile->university_id ?? '') == $uni->id ? 'selected' : '' }}>{{ $uni->university_name }}</option>
+                                    <option value="{{ $uni->id }}" {{ $selectedUni == $uni->id ? 'selected' : '' }}>{{ $uni->university_name }}</option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label text-muted">Chuyên ngành</label>
-                            <select name="major_id" class="form-select form-control-glass">
+                            <select name="major_id" id="major_select" class="form-select form-control-glass"
+                                data-selected="{{ $selectedMajor }}">
                                 <option value="">-- Chọn chuyên ngành --</option>
-                                @foreach($majors as $major)
-                                    <option value="{{ $major->id }}" {{ ($profile->major_id ?? '') == $major->id ? 'selected' : '' }}>{{ $major->name }}</option>
+                                {{-- Nạp sẵn ngành của trường đang chọn (lọc theo trường) --}}
+                                @foreach(($universityMajors[$selectedUni] ?? []) as $major)
+                                    <option value="{{ $major['id'] }}" {{ $selectedMajor == $major['id'] ? 'selected' : '' }}>{{ $major['name'] }}</option>
                                 @endforeach
                             </select>
+                            <small class="text-muted">Chỉ hiển thị các ngành do trường đã chọn đào tạo.</small>
                         </div>
                     </div>
                     <div class="row mb-3">
@@ -79,4 +87,35 @@
         </div>
     </div>
 </div>
+
+@if(auth()->user()->role === 'student')
+<script>
+    // Lọc chuyên ngành theo trường đã chọn (chỉ hiện ngành trường đó đào tạo).
+    (function () {
+        const universityMajors = @json($universityMajors);
+        const uniSelect = document.getElementById('university_select');
+        const majorSelect = document.getElementById('major_select');
+        if (!uniSelect || !majorSelect) return;
+
+        function renderMajors(preserveSelected) {
+            const uniId = uniSelect.value;
+            const current = preserveSelected ? (majorSelect.dataset.selected || '') : '';
+            const list = universityMajors[uniId] || [];
+            majorSelect.innerHTML = '<option value="">-- Chọn chuyên ngành --</option>';
+            list.forEach(function (m) {
+                const opt = document.createElement('option');
+                opt.value = m.id;
+                opt.textContent = m.name;
+                if (String(current) === String(m.id)) opt.selected = true;
+                majorSelect.appendChild(opt);
+            });
+        }
+
+        uniSelect.addEventListener('change', function () {
+            majorSelect.dataset.selected = '';
+            renderMajors(false);
+        });
+    })();
+</script>
+@endif
 @endsection

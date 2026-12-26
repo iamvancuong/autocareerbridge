@@ -2,11 +2,10 @@
 
 @section('content')
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2 class="text-dark mb-1">Sự kiện & Workshop</h2>
-            <p class="text-muted mb-0">Các sự kiện từ các trường đại học hợp tác</p>
-        </div>
+    <div class="page-head p-4 mb-4">
+        <span class="section-eyebrow">Sự kiện hướng nghiệp</span>
+        <h2 class="text-dark fw-bold mb-0 mt-1 h3">Sự kiện & Workshop</h2>
+        <p class="text-muted mb-0 small">Các sự kiện từ các trường đại học hợp tác</p>
     </div>
 
     {{-- Filter --}}
@@ -26,7 +25,7 @@
     <div class="row g-4">
         @forelse($workshops as $ws)
             <div class="col-md-6 col-lg-4">
-                <div class="glass-card p-4 h-100 d-flex flex-column">
+                <div class="glass-card hover-lift p-4 h-100 d-flex flex-column">
                     {{-- Date badge --}}
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-3 py-2">

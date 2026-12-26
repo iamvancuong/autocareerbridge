@@ -1,8 +1,10 @@
 @extends('layouts.app')
 @section('content')
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="text-dark">Thông báo của tôi</h2>
+    <div class="page-head p-4 mb-4">
+        <span class="section-eyebrow">Thông báo</span>
+        <h2 class="text-dark fw-bold mb-0 mt-1 h3">Thông báo của tôi</h2>
+        <p class="text-muted mb-0 small">Cập nhật các hoạt động và thông báo mới nhất liên quan đến bạn.</p>
     </div>
     <div class="glass-card p-0 overflow-hidden">
         @forelse($notifications as $notif)

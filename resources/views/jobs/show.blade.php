@@ -7,9 +7,9 @@
     <div class="row">
         <div class="col-lg-8">
             <div class="glass-card p-4 p-md-5 mb-4">
-                <h2 class="fw-bold">{{ $job->title }}</h2>
-                <div class="d-flex align-items-center gap-2 mb-4">
-                    <h5 class="text-primary mb-0">{{ $job->company->company_name ?? 'Company' }}</h5>
+                <h2 class="fw-bold display-6 mb-2">{{ $job->title }}</h2>
+                <div class="d-flex align-items-center gap-2 mb-4 flex-wrap">
+                    <h5 class="text-primary fw-semibold mb-0">{{ $job->company->company_name ?? 'Company' }}</h5>
                     @if(isset($isPartner) && $isPartner)
                         <span class="badge bg-info text-dark rounded-pill border border-info shadow-sm">
                             <i class="fa-solid fa-handshake me-1"></i> Đối tác của Trường
@@ -73,7 +73,7 @@
                             <i class="fa-solid fa-list-check me-2"></i>Xem các hồ sơ đang chờ
                         </a>
                     @else
-                        <form action="{{ route('jobs.apply', $job->id) }}" method="POST">
+                        <form id="applyForm" action="{{ route('jobs.apply', $job->id) }}" method="POST" onsubmit="return onApplySubmit(event)">
                             @csrf
                             <div class="mb-3"><p class="text-muted small">Hệ thống sẽ tự động gửi <strong>CV Mặc định</strong> của bạn cho Nhà tuyển dụng và dùng nó để phân tích AI.</p></div>
 
@@ -98,9 +98,8 @@
                                 <i class="fa-regular fa-file-lines me-1"></i> Kiểm tra CV mặc định
                             </a>
 
-                            <button type="submit" class="btn btn-gradient w-100 rounded-pill"
-                                    onclick="return confirm('Bạn chỉ nộp được MỘT LẦN cho vị trí này và không thể sửa lại sau khi nộp.\n\nXác nhận gửi CV mặc định của bạn?');">
-                                Nộp CV &amp; Phân tích AI <i class="fa-solid fa-paper-plane ms-2"></i>
+                            <button type="submit" id="applyBtn" class="btn btn-gradient w-100 rounded-pill">
+                                <span id="applyBtnText">Nộp CV &amp; Phân tích AI <i class="fa-solid fa-paper-plane ms-2"></i></span>
                             </button>
                         </form>
                     @endif
@@ -114,4 +113,24 @@
         </div>
     </div>
 </div>
+@push('scripts')
+<script>
+    // Chống spam nút "Nộp CV": sau khi xác nhận, khóa nút + hiện loading cho tới khi
+    // trang tải lại (AI chấm điểm chạy đồng bộ nên có thể mất vài giây).
+    function onApplySubmit(e) {
+        if (!confirm('Bạn chỉ nộp được MỘT LẦN cho vị trí này và không thể sửa lại sau khi nộp.\n\nXác nhận gửi CV mặc định của bạn?')) {
+            return false;
+        }
+        var btn = document.getElementById('applyBtn');
+        if (!btn || btn.dataset.submitting === '1') {
+            return false; // đã bấm rồi -> chặn gửi lần hai
+        }
+        btn.dataset.submitting = '1';
+        btn.disabled = true;
+        btn.classList.add('disabled');
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Đang nộp &amp; phân tích AI...';
+        return true; // cho form tiếp tục gửi
+    }
+</script>
+@endpush
 @endsection

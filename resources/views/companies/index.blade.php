@@ -1,7 +1,11 @@
 @extends('layouts.app')
 @section('content')
 <div class="container py-4">
-    <h2 class="text-dark mb-4">Khám phá Doanh nghiệp</h2>
+    <div class="page-head p-4 mb-4">
+        <span class="section-eyebrow">Doanh nghiệp</span>
+        <h2 class="text-dark fw-bold mb-0 mt-1 h3">Khám phá Doanh nghiệp</h2>
+        <p class="text-muted mb-0 small">Tìm kiếm và kết nối hợp tác với các doanh nghiệp tiềm năng.</p>
+    </div>
     <div class="glass-card p-3 mb-4">
         <form action="{{ route('companies.index') }}" method="GET" class="row g-3 align-items-center">
             <div class="col-md-10"><input type="text" name="search" class="form-control form-control-glass" placeholder="Tìm kiếm doanh nghiệp..." value="{{ request('search') }}"></div>
@@ -11,7 +15,7 @@
     <div class="row g-4">
         @forelse($companies as $company)
         <div class="col-md-4">
-            <div class="glass-card p-4 h-100 d-flex flex-column">
+            <div class="glass-card hover-lift p-4 h-100 d-flex flex-column">
                 <div class="d-flex justify-content-between align-items-start mb-3">
                     <h5 class="text-dark mb-0">{{ $company->company_name }}</h5>
                     <i class="fa-solid fa-building fa-2x text-primary opacity-50"></i>

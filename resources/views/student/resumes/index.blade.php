@@ -2,8 +2,12 @@
 
 @section('content')
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Quản lý Hồ sơ & CV</h2>
+    <div class="page-head p-4 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+            <span class="section-eyebrow">Quản lý CV</span>
+            <h2 class="text-dark fw-bold mb-0 mt-1 h3">Quản lý Hồ sơ & CV</h2>
+            <p class="text-muted mb-0 small">Tải lên và quản lý các CV của bạn, chọn CV mặc định để ứng tuyển.</p>
+        </div>
         <button class="btn btn-gradient" data-bs-toggle="modal" data-bs-target="#uploadCvModal">
             <i class="fa-solid fa-cloud-arrow-up me-2"></i>Tải CV lên
         </button>
@@ -13,7 +17,7 @@
     <div class="row g-4">
         @forelse($resumes as $resume)
             <div class="col-md-4">
-                <div class="glass-card p-4 h-100 position-relative {{ $resume->is_default ? 'border-primary shadow-lg' : 'opacity-75' }}">
+                <div class="glass-card hover-lift p-4 h-100 position-relative {{ $resume->is_default ? 'border-primary shadow-lg' : 'opacity-75' }}">
                     @if($resume->is_default)
                         <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-primary px-3 text-white">
                             <i class="fa-solid fa-star me-1 text-warning"></i> CV Mặc định

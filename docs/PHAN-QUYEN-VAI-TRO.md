@@ -185,9 +185,12 @@ if ($job->company_id !== auth()->user()->active_company->id) abort(403);
 
 > **Điểm yếu cần thừa nhận nếu bị hỏi sâu:** kiểm tra ở tầng 3 hiện được viết tay
 > và lặp lại khoảng 15 lần rải rác trong các controller, thay vì gom vào
-> Policy/Gate của Laravel. Chỉ cần quên một chỗ là thủng — và thực tế
-> `CollaborationUIController::update()` đang thiếu kiểm tra này (lỗi IDOR, xem
-> mục 7 của [Báo cáo kỹ thuật](BAO-CAO-KY-THUAT.md)).
+> Policy/Gate của Laravel. Chỉ cần quên một chỗ là thủng.
+>
+> ✅ **Đã khắc phục:** `CollaborationUIController::update()` trước đây thiếu kiểm tra
+> quyền sở hữu (lỗi IDOR — ai cũng duyệt/từ chối được quan hệ hợp tác của người khác).
+> Nay đã thêm `abort_unless($ownsAsCompany || $ownsAsUniversity, 403)` để chỉ bên liên
+> quan tới quan hệ hợp tác đó mới được thao tác.
 
 ---
 

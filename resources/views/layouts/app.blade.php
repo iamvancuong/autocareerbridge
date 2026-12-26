@@ -3,30 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Auto Career Bridge</title>
+    <title>Cổng việc làm HUMG — Trường Đại học Mỏ - Địa chất</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/humg-logo.svg') }}">
 </head>
 <body class="d-flex flex-column min-vh-100">
 
 <nav class="navbar navbar-expand-lg navbar-light navbar-glass sticky-top">
     <div class="container">
-        <a class="navbar-brand fw-bold text-primary" href="{{ route('home') }}">
-            <i class="fa-solid fa-bridge-water me-2"></i>CareerBridge
+        <a class="navbar-brand d-flex align-items-center gap-2 py-1" href="{{ route('home') }}">
+            <img src="{{ asset('images/humg-logo.svg') }}" alt="Logo HUMG" width="40" height="40">
+            <span class="d-flex flex-column lh-1">
+                <span class="fw-bold text-primary">Cổng việc làm HUMG</span>
+                <span class="text-muted" style="font-size:.68rem;">Trường Đại học Mỏ - Địa chất</span>
+            </span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav me-auto">
-                <li class="nav-item"><a class="nav-link" href="{{ route('jobs.index') }}">Việc làm</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('jobs.*') ? 'active' : '' }}" href="{{ route('jobs.index') }}">Việc làm</a></li>
                 @auth
                     @if(auth()->user()->role == 'student')
-                        <li class="nav-item"><a class="nav-link" href="{{ route('student.resumes.index') }}">Quản lý CV</a></li>
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('student.resumes.*') ? 'active' : '' }}" href="{{ route('student.resumes.index') }}">Quản lý CV</a></li>
                     @elseif(auth()->user()->hasCompanyRole())
-                        <li class="nav-item"><a class="nav-link" href="{{ route('company.jobs.index') }}">Quản lý Tin</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ route('company.applications.index') }}">Duyệt Ứng viên</a></li>
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('company.jobs.*') ? 'active' : '' }}" href="{{ route('company.jobs.index') }}">Quản lý Tin</a></li>
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('company.applications.*') ? 'active' : '' }}" href="{{ route('company.applications.index') }}">Duyệt Ứng viên</a></li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Kết nối</a>
                             <ul class="dropdown-menu shadow">
@@ -34,7 +39,7 @@
                                 <li><a class="dropdown-item" href="{{ route('collaborations.index') }}">Quản lý Hợp tác</a></li>
                             </ul>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="{{ route('company.reports.index') }}">Báo cáo</a></li>
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('company.reports.*') ? 'active' : '' }}" href="{{ route('company.reports.index') }}">Báo cáo</a></li>
                         @if(auth()->user()->role == 'company')
                             <li class="nav-item"><a class="nav-link text-primary fw-semibold" href="{{ route('company.hirings.index') }}">Nhân sự HR</a></li>
                         @endif
@@ -57,12 +62,12 @@
                                 <li><a class="dropdown-item" href="{{ route('collaborations.index') }}">Quản lý Hợp tác</a></li>
                             </ul>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="{{ route('university.reports.index') }}">Báo cáo</a></li>
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('university.reports.*') ? 'active' : '' }}" href="{{ route('university.reports.index') }}">Báo cáo</a></li>
                     @elseif(auth()->user()->role == 'admin')
-                        <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ route('admin.users.index') }}">Tài khoản</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ route('admin.jobs.index') }}">Duyệt Tin</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ route('admin.catalog.index') }}">Danh mục</a></li>
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">Tài khoản</a></li>
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('admin.jobs.*') ? 'active' : '' }}" href="{{ route('admin.jobs.index') }}">Duyệt Tin</a></li>
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('admin.catalog.*') ? 'active' : '' }}" href="{{ route('admin.catalog.index') }}">Danh mục</a></li>
                     @endif
                 @endauth
             </ul>
@@ -124,6 +129,8 @@
     </div>
 </nav>
 
+@include('partials.breadcrumb')
+
 <main class="py-4">
     @if(session('success'))
         <div class="container mb-3">
@@ -158,9 +165,9 @@
     <div class="container">
         <div class="row gy-4">
             <div class="col-lg-4 col-md-6">
-                <h5 class="text-white mb-3 fw-bold"><i class="fa-solid fa-bridge-water me-2 text-primary"></i>Auto Career Bridge</h5>
+                <h5 class="text-white mb-3 fw-bold d-flex align-items-center gap-2"><img src="{{ asset('images/humg-logo.svg') }}" alt="Logo HUMG" width="34" height="34"> Trường Đại học Mỏ - Địa chất</h5>
                 <p class="text-secondary small" style="line-height: 1.8;">
-                    Nền tảng tiên phong kết nối sinh viên với mạng lưới doanh nghiệp thông qua sự hợp tác trực tiếp từ các trường Đại học. Tích hợp AI để tối ưu hóa quy trình tuyển dụng.
+                    Cổng việc làm chính thức của Trường Đại học Mỏ - Địa chất (HUMG), kết nối sinh viên với mạng lưới doanh nghiệp đối tác và tích hợp AI để tối ưu hóa quy trình tuyển dụng.
                 </p>
                 <div class="d-flex gap-3 mt-3">
                     <a href="#" class="text-secondary text-decoration-none hover-primary"><i class="fa-brands fa-facebook fa-lg"></i></a>
@@ -187,16 +194,16 @@
             <div class="col-lg-4 col-md-6">
                 <h6 class="text-white mb-3">Liên hệ</h6>
                 <ul class="list-unstyled text-secondary small">
-                    <li class="mb-2"><i class="fa-solid fa-location-dot me-2 text-primary"></i>Lê Duẩn, Quảng Trị</li>
-                    <li class="mb-2"><i class="fa-solid fa-envelope me-2 text-primary"></i>contact@autocareerbridge.edu.vn</li>
-                    <li class="mb-2"><i class="fa-solid fa-phone me-2 text-primary"></i>(028) 38 123 456</li>
+                    <li class="mb-2"><i class="fa-solid fa-location-dot me-2 text-primary"></i>Số 18 Phố Viên, Đức Thắng, Bắc Từ Liêm, Hà Nội</li>
+                    <li class="mb-2"><i class="fa-solid fa-envelope me-2 text-primary"></i>vieclam@humg.edu.vn</li>
+                    <li class="mb-2"><i class="fa-solid fa-phone me-2 text-primary"></i>(024) 38 389 633</li>
                 </ul>
             </div>
         </div>
         <hr class="border-secondary mt-4 mb-3">
         <div class="row text-secondary small">
             <div class="col-md-6 text-center text-md-start">
-                &copy; {{ date('Y') }} Auto Career Bridge. All rights reserved.
+                &copy; {{ date('Y') }} Trường Đại học Mỏ - Địa chất (HUMG). All rights reserved.
             </div>
             <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
                 Phát triển đồ án bởi <i class="fa-solid fa-heart text-danger mx-1"></i> Sinh viên IT

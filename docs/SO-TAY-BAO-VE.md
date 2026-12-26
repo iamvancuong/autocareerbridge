@@ -27,6 +27,9 @@ Công nghệ: Laravel 12 · MySQL 8 · Blade + Bootstrap 5 · Docker · PHPUnit.
 
 | Hạng mục | Con số |
 |---|---|
+| Phạm vi | **Trường Đại học Mỏ - Địa chất (HUMG)** — kiến trúc vẫn hỗ trợ đa-trường |
+| Khoa / Ngành đào tạo (danh mục thật 2025) | **10 khoa / 47 ngành** |
+| Dữ liệu demo | **1 trường, 9 doanh nghiệp, 27 sinh viên, 24 tin (3 chờ duyệt), ~96 hồ sơ** |
 | Vai trò người dùng | **6** (4 chính + 2 vai trò cấp dưới) |
 | Bảng cơ sở dữ liệu | **22** (không tính bảng `migrations` nội bộ của Laravel) |
 | Kiểm thử tự động | **45 bài / 108 điểm kiểm chứng**, toàn bộ đạt |
@@ -119,6 +122,15 @@ cụ của editor.
 
 Hàm gửi thư bọc `try/catch` và chỉ ghi log khi thất bại. Máy chủ thư có thể ngưng,
 nhưng thao tác duyệt hồ sơ đã ghi vào CSDL thì không được phép văng lỗi giữa chừng.
+
+### 5.7 Thu phạm vi về HUMG nhưng giữ kiến trúc đa-trường
+
+Dữ liệu dồn về **Trường Đại học Mỏ - Địa chất** (10 khoa / 47 ngành thật) cho câu chuyện
+demo mạch lạc, nhưng **không bỏ `university_id`/role** — hệ thống vẫn chạy đa-trường và mở
+rộng được. Đi kèm là tính năng **quản lý sinh viên theo chuyên ngành** (lọc + thống kê số SV
+mỗi ngành) và dropdown ngành ở hồ sơ sinh viên **lọc theo trường đã chọn** (qua pivot
+`major_university`) để chống chọn nhầm ngành ngoài trường. Câu chốt: "Em thu phạm vi ở lớp
+dữ liệu và giao diện, giữ nguyên thiết kế để không phá tính mở rộng."
 
 ---
 
@@ -231,11 +243,11 @@ Thừa nhận thẳng, kèm hướng khắc phục. Đây là phần ghi điểm
 | Chỉ đọc được PDF có lớp văn bản | "Em chọn làm tốt định dạng phổ biến nhất và ghi rõ hạn chế, thay vì làm dở dang cả ba định dạng." |
 | Chưa có bản di động | Đã nêu trong mục Hạn chế của báo cáo. |
 
-> ⚠️ **Cần xử lý trước khi bảo vệ:** báo cáo khẳng định *"ba lỗ hổng bảo mật đều đã
-> được khắc phục"* (nói ở 3 vị trí), nhưng còn **2 lỗ hổng chưa vá**: IDOR ở duyệt
-> hợp tác (`CollaborationUIController::update()` không kiểm tra quyền sở hữu) và
-> xem được tin chưa duyệt qua URL trực tiếp (`JobUIController::show()` không lọc
-> `is_approved`). Hoặc vá code, hoặc sửa lại câu chữ trong báo cáo — đừng để nguyên.
+> ⚠️ **Cần xử lý trước khi bảo vệ:** IDOR ở duyệt hợp tác
+> (`CollaborationUIController::update()`) **đã được vá** — thêm kiểm tra quyền sở hữu
+> `abort_unless(...)`. Còn **1 lỗ hổng chưa vá**: xem được tin chưa duyệt qua URL trực
+> tiếp (`JobUIController::show()` không lọc `is_approved`). Hoặc vá nốt, hoặc sửa lại câu
+> "ba lỗ hổng đều đã khắc phục" trong báo cáo Word cho khớp (hiện đã vá 2/3).
 
 ---
 
@@ -249,7 +261,8 @@ Thừa nhận thẳng, kèm hướng khắc phục. Đây là phần ghi điểm
 
 **Còn phải làm**
 
-- [ ] **Vá 2 lỗ hổng** còn lại, hoặc sửa câu "đều đã được khắc phục" trong báo cáo
+- [x] **Vá IDOR** ở duyệt hợp tác (`CollaborationUIController::update()`)
+- [ ] **Vá nốt lỗ hổng còn lại** (xem tin chưa duyệt qua URL), hoặc sửa câu "đều đã được khắc phục" trong báo cáo cho khớp (hiện 2/3)
 - [ ] **Vẽ lại ERD** — dán [schema-erd.sql](schema-erd.sql) vào https://drawsql.app/
 - [ ] **Chụp lại ảnh** — kết quả `php artisan test` (chụp từ terminal, **không** dùng trang `/testing-report` vì trang này đang lỗi), màn hình Quản lý tài khoản, màn hình Duyệt ứng viên
 - [ ] **Chụp bổ sung 3 màn hình chưa có ảnh**: Chi tiết Hồ sơ ứng viên (có bảng lịch sử quyết định), Chi tiết công việc phía sinh viên (có cảnh báo nộp một lần), Dashboard sinh viên

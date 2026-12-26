@@ -1,8 +1,10 @@
 @extends('layouts.app')
 @section('content')
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="text-dark">Ngành học đang đào tạo</h2>
+    <div class="page-head p-4 mb-4">
+        <span class="section-eyebrow">Ngành đào tạo</span>
+        <h2 class="text-dark fw-bold mb-0 mt-1 h3">Ngành học đang đào tạo</h2>
+        <p class="text-muted mb-0 small">Chọn các chuyên ngành trường bạn đang đào tạo để doanh nghiệp dễ tìm thấy.</p>
     </div>
 
     <div class="glass-card p-4">

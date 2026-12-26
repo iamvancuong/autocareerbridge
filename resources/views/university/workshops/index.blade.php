@@ -1,14 +1,18 @@
 @extends('layouts.app')
 @section('content')
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="text-dark">Quản lý Workshop</h2>
+    <div class="page-head p-4 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+            <span class="section-eyebrow">Workshop của trường</span>
+            <h2 class="text-dark fw-bold mb-0 mt-1 h3">Quản lý Workshop</h2>
+            <p class="text-muted mb-0 small">Tổ chức và quản lý các workshop hướng nghiệp của trường.</p>
+        </div>
         <a href="{{ route('university.workshops.create') }}" class="btn btn-gradient"><i class="fa-solid fa-plus me-2"></i>Tạo Workshop mới</a>
     </div>
     <div class="row g-4">
         @forelse($workshops as $ws)
         <div class="col-md-4">
-            <div class="glass-card p-4 h-100 d-flex flex-column">
+            <div class="glass-card hover-lift p-4 h-100 d-flex flex-column">
                 <h5 class="text-dark mb-2">{{ $ws->title }}</h5>
                 <p class="text-muted small flex-grow-1">{{ Str::limit($ws->description, 100) }}</p>
                 <div class="d-flex justify-content-between align-items-center mt-3 border-top border-secondary pt-3">

@@ -1,7 +1,11 @@
 @extends('layouts.app')
 @section('content')
 <div class="container py-4">
-    <h2 class="text-dark mb-4">Quản lý Danh mục</h2>
+    <div class="page-head p-4 mb-4">
+        <span class="section-eyebrow">Danh mục ngành</span>
+        <h2 class="text-dark fw-bold mb-0 mt-1 h3">Quản lý Danh mục</h2>
+        <p class="text-muted mb-0 small">Quản lý danh sách lĩnh vực hoạt động và ngành học của hệ thống.</p>
+    </div>
     <div class="row g-4">
         <!-- Fields -->
         <div class="col-md-5">
@@ -14,7 +18,7 @@
                 <ul class="list-group list-group-flush">
                     @foreach($fields as $field)
                     <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center border-secondary text-dark">
-                        <span>{{ $field->name }} <span class="badge bg-secondary ms-2">{{ $field->majors_count }} ngành</span></span>
+                        <span>{{ $field->name }} <span class="badge bg-navy-soft text-primary border ms-2">{{ $field->majors_count }} ngành</span></span>
                         <form action="{{ route('admin.catalog.fields.destroy', $field->id) }}" method="POST">@csrf @method('DELETE')
                             <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
                         </form>
@@ -38,7 +42,7 @@
                 <ul class="list-group list-group-flush">
                     @foreach($majors as $major)
                     <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center border-secondary text-dark">
-                        <span>{{ $major->name }} <span class="badge bg-primary ms-2">{{ $major->field->name ?? '' }}</span></span>
+                        <span>{{ $major->name }} <span class="badge bg-navy-soft text-primary border ms-2">{{ $major->field->name ?? '' }}</span></span>
                         <form action="{{ route('admin.catalog.majors.destroy', $major->id) }}" method="POST">@csrf @method('DELETE')
                             <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
                         </form>

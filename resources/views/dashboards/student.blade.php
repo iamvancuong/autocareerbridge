@@ -1,35 +1,47 @@
 @extends('layouts.app')
 @section('content')
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="page-head p-4 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
         <div>
-            <h2 class="text-dark mb-1">Dashboard - {{ auth()->user()->name }}</h2>
+            <span class="section-eyebrow">Bảng điều khiển</span>
+            <h2 class="text-dark fw-bold mb-0 mt-1 h3">Xin chào, {{ auth()->user()->name }}</h2>
             <p class="text-muted mb-0 small">Theo dõi tiến trình tìm việc của bạn</p>
         </div>
-        <a href="{{ route('student.resumes.index') }}" class="btn btn-gradient"><i class="fa-solid fa-file-pdf me-2"></i>Quản lý CV</a>
+        <a href="{{ route('student.resumes.index') }}" class="btn btn-primary rounded-pill"><i class="fa-solid fa-file-pdf me-2"></i>Quản lý CV</a>
     </div>
 
     {{-- Stats --}}
     <div class="row g-3 mb-4">
-        <div class="col-md-3"><div class="glass-card p-4 border-start border-primary border-4">
-            <h3 class="text-dark mb-0">{{ $stats['total_apps'] }}</h3>
-            <span class="text-muted small">Đơn đã nộp</span>
+        <div class="col-md-3"><div class="glass-card p-4 hover-lift border-start border-primary border-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div><h3 class="text-dark fw-bold mb-0">{{ $stats['total_apps'] }}</h3><span class="text-muted small">Đơn đã nộp</span></div>
+                <i class="fa-solid fa-paper-plane fa-2x text-primary opacity-25"></i>
+            </div>
         </div></div>
-        <div class="col-md-3"><div class="glass-card p-4 border-start border-warning border-4">
-            {{-- Hiện kèm hạn mức để sinh viên biết còn nộp được bao nhiêu hồ sơ nữa. --}}
-            <h3 class="text-dark mb-0">{{ $stats['pending'] }}<span class="text-muted fs-6 fw-normal">/{{ $stats['pending_limit'] }}</span></h3>
-            <span class="text-muted small">Đang chờ xét duyệt</span>
-            @if($stats['pending'] >= $stats['pending_limit'])
-                <div class="badge bg-warning text-dark mt-2" title="Hạn mức được hoàn lại khi nhà tuyển dụng phản hồi một hồ sơ">Đã đạt hạn mức</div>
-            @endif
+        <div class="col-md-3"><div class="glass-card p-4 hover-lift border-start border-warning border-4">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    {{-- Hiện kèm hạn mức để sinh viên biết còn nộp được bao nhiêu hồ sơ nữa. --}}
+                    <h3 class="text-dark fw-bold mb-0">{{ $stats['pending'] }}<span class="text-muted fs-6 fw-normal">/{{ $stats['pending_limit'] }}</span></h3>
+                    <span class="text-muted small">Đang chờ xét duyệt</span>
+                    @if($stats['pending'] >= $stats['pending_limit'])
+                        <div class="badge bg-warning text-dark mt-2" title="Hạn mức được hoàn lại khi nhà tuyển dụng phản hồi một hồ sơ">Đã đạt hạn mức</div>
+                    @endif
+                </div>
+                <i class="fa-solid fa-hourglass-half fa-2x text-warning opacity-25"></i>
+            </div>
         </div></div>
-        <div class="col-md-3"><div class="glass-card p-4 border-start border-success border-4">
-            <h3 class="text-dark mb-0">{{ $stats['accepted'] }}</h3>
-            <span class="text-muted small">Được chấp nhận</span>
+        <div class="col-md-3"><div class="glass-card p-4 hover-lift border-start border-success border-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div><h3 class="text-dark fw-bold mb-0">{{ $stats['accepted'] }}</h3><span class="text-muted small">Được chấp nhận</span></div>
+                <i class="fa-solid fa-circle-check fa-2x text-success opacity-25"></i>
+            </div>
         </div></div>
-        <div class="col-md-3"><div class="glass-card p-4 border-start border-secondary border-4">
-            <h3 class="text-dark mb-0">{{ $stats['resumes'] }}</h3>
-            <span class="text-muted small">CV đã tải lên</span>
+        <div class="col-md-3"><div class="glass-card p-4 hover-lift border-start border-secondary border-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div><h3 class="text-dark fw-bold mb-0">{{ $stats['resumes'] }}</h3><span class="text-muted small">CV đã tải lên</span></div>
+                <i class="fa-solid fa-file-pdf fa-2x text-secondary opacity-25"></i>
+            </div>
         </div></div>
     </div>
 

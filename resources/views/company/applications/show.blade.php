@@ -4,6 +4,12 @@
 <div class="container py-4">
     <a href="{{ route('company.applications.index') }}" class="text-decoration-none text-muted mb-3 d-inline-block"><i class="fa-solid fa-arrow-left me-2"></i>Quay lại danh sách</a>
 
+    <div class="page-head p-4 mb-4">
+        <span class="section-eyebrow">Hồ sơ ứng viên</span>
+        <h2 class="text-dark fw-bold mb-0 mt-1 h3">Đánh giá hồ sơ ứng viên</h2>
+        <p class="text-muted mb-0 small">Xem chi tiết CV, điểm AI và ra quyết định tuyển dụng</p>
+    </div>
+
     <div class="row g-4">
         <!-- Left: Student Info & AI Review -->
         <div class="col-lg-4">
@@ -24,8 +30,8 @@
 
             <div class="glass-card p-4 border-primary shadow">
                 <h5 class="text-primary border-bottom border-secondary pb-2 mb-3"><i class="fa-solid fa-robot me-2"></i>AI Đánh giá CV</h5>
-                <div class="text-center mb-3">
-                    <h1 class="display-3 fw-bold text-success">{{ $application->ai_score ?? '--' }}</h1>
+                <div class="text-center mb-3 bg-navy-soft rounded-4 py-3">
+                    <h1 class="display-1 fw-bold mb-0 {{ ($application->ai_score ?? 0) > 70 ? 'text-success' : 'text-primary' }}">{{ $application->ai_score ?? '--' }}</h1>
                     <span class="text-muted">/ 100 Điểm</span>
                 </div>
                 <div class="alert bg-light text-dark border border-secondary small shadow-sm">

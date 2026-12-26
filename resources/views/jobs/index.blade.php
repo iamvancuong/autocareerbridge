@@ -2,13 +2,16 @@
 
 @section('content')
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Danh sách Việc làm</h2>
+    {{-- Header --}}
+    <div class="page-head p-4 mb-4">
+        <span class="section-eyebrow">Cơ hội nghề nghiệp</span>
+        <h1 class="text-dark fw-bold mb-1 mt-1 h3">Danh sách việc làm</h1>
+        <p class="text-muted mb-0">Các vị trí đang tuyển từ doanh nghiệp đối tác của Trường Đại học Mỏ - Địa chất</p>
     </div>
 
-    <!-- Search & Filter Form -->
+    {{-- Bộ lọc --}}
     <div class="glass-card p-3 mb-4">
-        <form action="{{ route('jobs.index') }}" method="GET" class="row g-3 align-items-center">
+        <form action="{{ route('jobs.index') }}" method="GET" class="row g-2 align-items-center">
             <div class="col-md-6">
                 <input type="text" name="search" class="form-control form-control-glass" placeholder="Tìm kiếm công việc..." value="{{ request('search') }}">
             </div>
@@ -22,47 +25,51 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-2">
-                <button type="submit" class="btn btn-gradient w-100">Tìm kiếm <i class="fa-solid fa-search ms-1"></i></button>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary rounded-pill">Tìm kiếm <i class="fa-solid fa-search ms-1"></i></button>
             </div>
         </form>
     </div>
 
-    <!-- Jobs List -->
+    {{-- Danh sách --}}
     <div class="row g-4">
         @forelse($jobs as $job)
+            @php $isMatch = isset($studentMajorIdForView) && $job->major_id == $studentMajorIdForView; @endphp
             <div class="col-md-6 col-lg-4">
-                <div class="glass-card p-4 h-100 d-flex flex-column position-relative">
-                    @if(isset($studentMajorIdForView) && $job->major_id == $studentMajorIdForView)
-                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success" style="z-index: 10;">
-                            <i class="fa-solid fa-star text-warning"></i> Phù hợp
-                        </span>
-                    @endif
-                    @if(isset($partnerCompanyIds) && in_array($job->company_id, $partnerCompanyIds))
-                        <span class="position-absolute top-0 start-0 translate-middle badge rounded-pill bg-info text-dark shadow-sm border border-info" style="z-index: 10;">
-                            <i class="fa-solid fa-handshake"></i> Đối tác Trường
-                        </span>
-                    @endif
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <h4 class="h5 mb-0 text-dark">{{ $job->title }}</h4>
-                        <span class="badge {{ isset($studentMajorIdForView) && $job->major_id == $studentMajorIdForView ? 'bg-success' : 'bg-primary' }} text-uppercase">{{ $job->major->name ?? 'IT' }}</span>
+                <div class="glass-card p-4 h-100 d-flex flex-column hover-lift">
+                    {{-- Hàng nhãn trạng thái (không chen ngang tiêu đề) --}}
+                    <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+                        <span class="badge rounded-pill bg-navy-soft text-primary border">{{ $job->major->name ?? '—' }}</span>
+                        @if(isset($partnerCompanyIds) && in_array($job->company_id, $partnerCompanyIds))
+                            <span class="badge rounded-pill bg-gold-soft text-gold"><i class="fa-solid fa-handshake me-1"></i>Đối tác trường</span>
+                        @endif
+                        @if($isMatch)
+                            <span class="badge rounded-pill bg-success-subtle text-success border border-success"><i class="fa-solid fa-star me-1"></i>Phù hợp</span>
+                        @endif
                     </div>
-                    <p class="text-dark mb-2"><i class="fa-solid fa-building me-2"></i>{{ $job->company->company_name ?? 'Company' }}</p>
-                    {{-- Bỏ thẻ HTML để thẻ tóm tắt trên danh sách không bị vỡ bố cục. --}}
-                    <p class="text-dark flex-grow-1">{{ Str::limit($job->plain_description, 100) }}</p>
-                    <div class="mt-3">
-                        <a href="{{ route('jobs.show', $job->id) }}" class="btn btn-outline-primary w-100 rounded-pill">Xem chi tiết</a>
-                    </div>
+
+                    <h3 class="h5 fw-bold text-dark mb-2 clamp-2" style="min-height:2.7em;">{{ $job->title }}</h3>
+                    <p class="text-muted small mb-2"><i class="fa-solid fa-building me-2 text-gold"></i>{{ $job->company->company_name ?? 'Doanh nghiệp' }}</p>
+                    <p class="text-muted small flex-grow-1 clamp-3">{{ Str::limit($job->plain_description, 120) }}</p>
+
+                    <a href="{{ route('jobs.show', $job->id) }}" class="btn btn-outline-primary w-100 rounded-pill mt-2">
+                        Xem chi tiết <i class="fa-solid fa-arrow-right ms-1"></i>
+                    </a>
                 </div>
             </div>
         @empty
             <div class="col-12">
-                <div class="alert alert-dark bg-opacity-10 border-0 text-dark text-center py-5">
-                    <i class="fa-solid fa-folder-open fa-3x mb-3 text-muted"></i>
-                    <h5>Không tìm thấy công việc nào phù hợp!</h5>
+                <div class="glass-card text-center py-5 text-muted">
+                    <i class="fa-solid fa-folder-open fa-3x mb-3 opacity-50"></i>
+                    <h5 class="text-dark">Không tìm thấy công việc nào phù hợp!</h5>
+                    <p class="mb-0 small">Thử bỏ bớt bộ lọc hoặc tìm với từ khoá khác.</p>
                 </div>
             </div>
         @endforelse
     </div>
+
+    @if(method_exists($jobs, 'links'))
+        <div class="mt-4">{{ $jobs->links('pagination::bootstrap-5') }}</div>
+    @endif
 </div>
 @endsection

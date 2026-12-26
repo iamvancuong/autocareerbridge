@@ -4,8 +4,12 @@
 <div class="container py-4">
     <div class="row justify-content-center">
         <div class="col-md-8">
+            <div class="page-head p-4 mb-4">
+                <span class="section-eyebrow">Đăng tin</span>
+                <h2 class="text-dark fw-bold mb-0 mt-1 h3">Đăng Tin Tuyển Dụng Mới</h2>
+                <p class="text-muted mb-0 small">Tạo tin tuyển dụng mới, tin sẽ chờ quản trị viên duyệt trước khi hiển thị</p>
+            </div>
             <div class="glass-card p-4">
-                <h3 class="mb-4">Đăng Tin Tuyển Dụng Mới</h3>
                 <form action="{{ route('company.jobs.store') }}" method="POST">
                     @csrf
                     <div class="mb-3">

@@ -102,12 +102,30 @@ class DemoDataSeeder extends Seeder
     private function seedSkills(): void
     {
         $skills = [
-            'PHP', 'Laravel', 'JavaScript', 'ReactJS', 'Vue.js', 'Node.js', 'Java',
-            'Spring Boot', 'Python', 'Django', 'C#', '.NET', 'MySQL', 'PostgreSQL',
-            'MongoDB', 'Redis', 'Docker', 'Git', 'Linux', 'AWS', 'REST API',
-            'HTML/CSS', 'Bootstrap', 'TailwindCSS', 'Figma', 'Kiểm thử phần mềm',
-            'Phân tích nghiệp vụ', 'Tiếng Anh giao tiếp', 'Tiếng Nhật N3',
-            'AutoCAD', 'ArcGIS', 'MicroStation', 'Trắc địa công trình',
+            // Công nghệ thông tin & dữ liệu
+            'PHP', 'Laravel', 'JavaScript', 'ReactJS', 'Java', 'Python', 'C#', '.NET',
+            'MySQL', 'Docker', 'Git', 'Linux', 'REST API', 'HTML/CSS', 'Figma',
+            'Kiểm thử phần mềm', 'Machine Learning', 'Power BI', 'SQL',
+            // Trắc địa - Bản đồ - GIS - Địa tin học
+            'AutoCAD', 'MicroStation', 'ArcGIS', 'QGIS', 'GIS', 'MapInfo',
+            'Trắc địa công trình', 'GNSS/GPS', 'Viễn thám', 'Trắc địa mỏ',
+            // Địa chất - Dầu khí
+            'Phân tích tài liệu địa vật lý', 'Petrel', 'Khoan thăm dò',
+            'Mô hình địa chất', 'Thí nghiệm địa kỹ thuật', 'Khảo sát địa chất',
+            // Mỏ - Tuyển khoáng - An toàn
+            'Khai thác mỏ', 'Tuyển khoáng', 'Surpac', 'An toàn lao động', 'Thông gió mỏ',
+            // Cơ - Điện - Tự động hoá
+            'SolidWorks', 'AutoCAD Mechanical', 'PLC', 'SCADA', 'MATLAB',
+            'Thiết kế mạch điện', 'Vi điều khiển',
+            // Xây dựng
+            'Revit', 'Plaxis', 'SAP2000', 'Dự toán xây dựng', 'Thiết kế kết cấu',
+            // Môi trường
+            'Đánh giá tác động môi trường', 'Quan trắc môi trường', 'Xử lý nước thải',
+            // Kinh tế - Quản trị
+            'Excel nâng cao', 'Nguyên lý kế toán', 'Phần mềm kế toán MISA',
+            'Phân tích nghiệp vụ', 'Quản trị dự án',
+            // Ngoại ngữ
+            'Tiếng Anh giao tiếp', 'Tiếng Anh chuyên ngành', 'Tiếng Trung HSK4',
         ];
 
         foreach ($skills as $s) {
@@ -126,6 +144,8 @@ class DemoDataSeeder extends Seeder
 
     private function seedUniversities(): array
     {
+        // Hệ thống phục vụ riêng Trường Đại học Mỏ - Địa chất (HUMG). Kiến trúc vẫn
+        // hỗ trợ nhiều trường, nhưng dữ liệu được dồn về HUMG để demo mạch lạc.
         $data = [
             [
                 'key'   => 'humg',
@@ -133,52 +153,15 @@ class DemoDataSeeder extends Seeder
                 'email' => 'humg@demo.local',
                 'web'   => 'https://humg.edu.vn',
                 'addr'  => 'Số 18 Phố Viên, phường Đức Thắng, quận Bắc Từ Liêm, Hà Nội',
-                'desc'  => 'Trường đại học kỹ thuật đa ngành, đào tạo mạnh về Công nghệ thông tin, '
-                         . 'Mỏ, Địa chất, Trắc địa - Bản đồ và Dầu khí. Trung tâm Quan hệ doanh nghiệp '
-                         . 'của trường thường xuyên tổ chức ngày hội việc làm cho sinh viên năm cuối.',
-                'affair' => ['Nguyễn Thị Hồng Vân', 'vp.humg@demo.local', 'Phòng Công tác sinh viên'],
-            ],
-            [
-                'key'   => 'hust',
-                'name'  => 'Đại học Bách khoa Hà Nội',
-                'email' => 'hust@demo.local',
-                'web'   => 'https://hust.edu.vn',
-                'addr'  => 'Số 1 Đại Cồ Việt, phường Bách Khoa, quận Hai Bà Trưng, Hà Nội',
-                'desc'  => 'Cơ sở đào tạo kỹ thuật hàng đầu Việt Nam. Trường Công nghệ Thông tin và '
-                         . 'Truyền thông cung cấp nguồn nhân lực chất lượng cao cho ngành phần mềm.',
-                'affair' => ['Trần Quang Minh', 'vp.hust@demo.local', 'Trung tâm Quan hệ doanh nghiệp'],
-            ],
-            [
-                'key'   => 'ptit',
-                'name'  => 'Học viện Công nghệ Bưu chính Viễn thông',
-                'email' => 'ptit@demo.local',
-                'web'   => 'https://ptit.edu.vn',
-                'addr'  => 'Km10 đường Nguyễn Trãi, quận Hà Đông, Hà Nội',
-                'desc'  => 'Đào tạo chuyên sâu về Công nghệ thông tin, An toàn thông tin và '
-                         . 'Kỹ thuật Điện tử Viễn thông, gắn bó chặt chẽ với các doanh nghiệp viễn thông.',
-                'affair' => ['Lê Thị Thu Hà', 'vp.ptit@demo.local', 'Phòng Chính trị và Công tác sinh viên'],
-            ],
-            [
-                'key'   => 'uet',
-                'name'  => 'Trường Đại học Công nghệ - ĐHQG Hà Nội',
-                'email' => 'uet@demo.local',
-                'web'   => 'https://uet.vnu.edu.vn',
-                'addr'  => 'Số 144 Xuân Thủy, phường Dịch Vọng Hậu, quận Cầu Giấy, Hà Nội',
-                'desc'  => 'Trường thành viên của Đại học Quốc gia Hà Nội, thế mạnh về Khoa học máy tính, '
-                         . 'Trí tuệ nhân tạo và Công nghệ thông tin.',
-                'affair' => ['Phạm Văn Tuấn', 'vp.uet@demo.local', 'Phòng Công tác sinh viên'],
-            ],
-            [
-                'key'   => 'tlu',
-                'name'  => 'Trường Đại học Thủy lợi',
-                'email' => 'tlu@demo.local',
-                'web'   => 'https://tlu.edu.vn',
-                'addr'  => 'Số 175 Tây Sơn, phường Trung Liệt, quận Đống Đa, Hà Nội',
-                'desc'  => 'Đào tạo đa ngành với thế mạnh về Kỹ thuật xây dựng, Kỹ thuật môi trường '
-                         . 'và Công nghệ thông tin.',
-                'affair' => ['Đỗ Thị Mai Anh', 'vp.tlu@demo.local', 'Phòng Đào tạo đại học'],
+                'desc'  => 'Trường đại học kỹ thuật đa ngành với thế mạnh truyền thống về Mỏ, Địa chất, '
+                         . 'Dầu khí, Trắc địa - Bản đồ, bên cạnh Công nghệ thông tin, Cơ điện, Xây dựng, '
+                         . 'Môi trường và Kinh tế. Trung tâm Quan hệ doanh nghiệp của trường thường xuyên '
+                         . 'tổ chức ngày hội việc làm và kết nối thực tập cho sinh viên năm cuối.',
+                'affair' => ['Nguyễn Thị Hồng Vân', 'vp.humg@demo.local', 'Trung tâm Quan hệ doanh nghiệp & Hỗ trợ sinh viên'],
             ],
         ];
+
+        $allMajorIds = Major::pluck('id')->all();
 
         $out = [];
         foreach ($data as $row) {
@@ -190,6 +173,9 @@ class DemoDataSeeder extends Seeder
                 'description'     => $row['desc'],
                 'address'         => $row['addr'],
             ]);
+
+            // HUMG đào tạo toàn bộ 47 ngành trong danh mục (pivot major_university)
+            $uni->majors()->sync($allMajorIds);
 
             // Tài khoản giáo vụ — minh hoạ vai trò phụ academic_affairs
             [$affName, $affEmail, $dept] = $row['affair'];
@@ -210,17 +196,81 @@ class DemoDataSeeder extends Seeder
 
     private function seedCompanies(): array
     {
+        // Doanh nghiệp tuyển dụng đúng các lĩnh vực đào tạo của HUMG: mỏ - khoáng sản,
+        // dầu khí, trắc địa - bản đồ - GIS, xây dựng - địa kỹ thuật, tài nguyên - môi
+        // trường, cùng một vài doanh nghiệp công nghệ cho khối CNTT. Tên tổ chức là có
+        // thật để màn hình demo gần thực tế; mọi tài khoản/tin tuyển dụng là hư cấu.
         $data = [
+            [
+                'key'   => 'tkv',
+                'name'  => 'Tập đoàn Công nghiệp Than - Khoáng sản Việt Nam (TKV)',
+                'email' => 'hr.tkv@demo.local',
+                'web'   => 'https://www.vinacomin.vn',
+                'addr'  => 'Số 226 Lê Duẩn, phường Trung Phụng, quận Đống Đa, Hà Nội',
+                'desc'  => 'Tập đoàn nhà nước hàng đầu về khai thác than và khoáng sản. Tuyển dụng kỹ sư '
+                         . 'khai thác mỏ, tuyển khoáng, cơ điện mỏ và cán bộ an toàn cho các công ty '
+                         . 'thành viên vùng Quảng Ninh và Tây Nguyên.',
+                'hr'    => ['Hoàng Minh Đức', 'ts.tkv@demo.local', 'Ban Tổ chức Nhân sự'],
+            ],
+            [
+                'key'   => 'pvep',
+                'name'  => 'Tổng Công ty Thăm dò Khai thác Dầu khí (PVEP)',
+                'email' => 'hr.pvep@demo.local',
+                'web'   => 'https://www.pvep.com.vn',
+                'addr'  => 'Tòa nhà Viện Dầu khí, số 167 Trung Kính, quận Cầu Giấy, Hà Nội',
+                'desc'  => 'Đơn vị nòng cốt của Petrovietnam trong thăm dò và khai thác dầu khí. Tuyển kỹ sư '
+                         . 'địa vật lý, công nghệ mỏ - dầu khí và quản lý mỏ cho các dự án trong và ngoài nước.',
+                'hr'    => ['Nguyễn Thu Trang', 'ts.pvep@demo.local', 'Chuyên viên Tuyển dụng'],
+            ],
+            [
+                'key'   => 'pvd',
+                'name'  => 'Tổng Công ty CP Khoan và Dịch vụ Khoan Dầu khí (PV Drilling)',
+                'email' => 'hr.pvd@demo.local',
+                'web'   => 'https://www.pvdrilling.com.vn',
+                'addr'  => 'Số 105 Láng Hạ, phường Láng Hạ, quận Đống Đa, Hà Nội',
+                'desc'  => 'Doanh nghiệp cung cấp dịch vụ khoan và kỹ thuật giếng khoan dầu khí. Tuyển kỹ sư '
+                         . 'khoan, cơ khí thiết bị khoan và kỹ thuật dầu khí cho các giàn khoan.',
+                'hr'    => ['Đặng Hải Nam', 'ts.pvd@demo.local', 'Phòng Nhân sự'],
+            ],
+            [
+                'key'   => 'thanglong',
+                'name'  => 'Công ty Cổ phần Tư vấn Trắc địa và Bản đồ Thăng Long',
+                'email' => 'hr.thanglong@demo.local',
+                'web'   => null,
+                'addr'  => 'Số 25 Nguyễn Xiển, phường Hạ Đình, quận Thanh Xuân, Hà Nội',
+                'desc'  => 'Doanh nghiệp tư vấn khảo sát địa hình, trắc địa công trình và xây dựng cơ sở '
+                         . 'dữ liệu GIS, quản lý đất đai cho các dự án hạ tầng khu vực phía Bắc.',
+                'hr'    => ['Lý Văn Cường', 'ts.thanglong@demo.local', 'Trưởng phòng Hành chính - Nhân sự'],
+            ],
+            [
+                'key'   => 'coninco',
+                'name'  => 'Công ty CP Tư vấn Công nghệ, Thiết bị và Kiểm định Xây dựng (CONINCO)',
+                'email' => 'hr.coninco@demo.local',
+                'web'   => 'https://coninco.com.vn',
+                'addr'  => 'Số 4 Tôn Thất Tùng, phường Kim Liên, quận Đống Đa, Hà Nội',
+                'desc'  => 'Doanh nghiệp tư vấn thiết kế, địa kỹ thuật và kiểm định chất lượng công trình '
+                         . 'xây dựng. Tuyển kỹ sư xây dựng, địa kỹ thuật và quản lý xây dựng.',
+                'hr'    => ['Trịnh Quốc Khánh', 'ts.coninco@demo.local', 'Phòng Tổ chức - Hành chính'],
+            ],
+            [
+                'key'   => 'tnmt',
+                'name'  => 'Tổng Công ty Tài nguyên và Môi trường Việt Nam (TMV)',
+                'email' => 'hr.tnmt@demo.local',
+                'web'   => 'https://tnmt.com.vn',
+                'addr'  => 'Số 85 Nguyễn Chí Thanh, phường Láng Hạ, quận Đống Đa, Hà Nội',
+                'desc'  => 'Doanh nghiệp hoạt động trong đo đạc bản đồ, quản lý tài nguyên, đánh giá và '
+                         . 'quan trắc môi trường. Tuyển kỹ sư môi trường, quản lý đất đai và tài nguyên khoáng sản.',
+                'hr'    => ['Vũ Thị Ngọc Ánh', 'ts.tnmt@demo.local', 'Chuyên viên Nhân sự'],
+            ],
             [
                 'key'   => 'fpt',
                 'name'  => 'Công ty TNHH Phần mềm FPT (FPT Software)',
                 'email' => 'hr.fpt@demo.local',
                 'web'   => 'https://fptsoftware.com',
                 'addr'  => 'Tòa nhà FPT, Khu Công nghệ cao Hòa Lạc, huyện Thạch Thất, Hà Nội',
-                'desc'  => 'Công ty phần mềm lớn nhất Việt Nam, chuyên gia công và chuyển đổi số cho '
-                         . 'khách hàng tại Nhật Bản, Mỹ và châu Âu. Chương trình FPT Fresher tuyển '
-                         . 'sinh viên mới tốt nghiệp theo nhiều đợt trong năm.',
-                'hr'    => ['Nguyễn Thu Trang', 'ts.fpt@demo.local', 'Chuyên viên Tuyển dụng'],
+                'desc'  => 'Công ty phần mềm lớn nhất Việt Nam. Chương trình FPT Fresher tuyển sinh viên '
+                         . 'khối Công nghệ thông tin và Khoa học dữ liệu mới tốt nghiệp theo nhiều đợt trong năm.',
+                'hr'    => ['Bùi Thị Phương Thảo', 'ts.fpt@demo.local', 'Chuyên viên Tuyển dụng'],
             ],
             [
                 'key'   => 'viettel',
@@ -228,69 +278,9 @@ class DemoDataSeeder extends Seeder
                 'email' => 'hr.viettel@demo.local',
                 'web'   => 'https://viettelsolutions.vn',
                 'addr'  => 'Số 1 Trần Hữu Dực, phường Mỹ Đình 2, quận Nam Từ Liêm, Hà Nội',
-                'desc'  => 'Đơn vị thành viên của Tập đoàn Viettel, cung cấp giải pháp chuyển đổi số '
-                         . 'cho khối chính phủ và doanh nghiệp: đô thị thông minh, y tế số, giáo dục số.',
-                'hr'    => ['Hoàng Minh Đức', 'ts.viettel@demo.local', 'Phụ trách Tuyển dụng khối CNTT'],
-            ],
-            [
-                'key'   => 'misa',
-                'name'  => 'Công ty Cổ phần MISA',
-                'email' => 'hr.misa@demo.local',
-                'web'   => 'https://misa.vn',
-                'addr'  => 'Tòa nhà Technosoft, số 8 Duy Tân, quận Cầu Giấy, Hà Nội',
-                'desc'  => 'Doanh nghiệp phần mềm quản trị tài chính - kế toán hàng đầu Việt Nam với '
-                         . 'các sản phẩm MISA AMIS, MISA SME phục vụ hàng trăm nghìn tổ chức.',
-                'hr'    => ['Vũ Thị Ngọc Ánh', 'ts.misa@demo.local', 'Chuyên viên Nhân sự'],
-            ],
-            [
-                'key'   => 'cmc',
-                'name'  => 'Công ty TNHH CMC Global',
-                'email' => 'hr.cmc@demo.local',
-                'web'   => 'https://cmcglobal.com.vn',
-                'addr'  => 'Tòa nhà CMC, số 11 Duy Tân, quận Cầu Giấy, Hà Nội',
-                'desc'  => 'Thành viên Tập đoàn Công nghệ CMC, chuyên xuất khẩu phần mềm và dịch vụ '
-                         . 'công nghệ cho thị trường Nhật Bản, Hàn Quốc và khu vực APAC.',
-                'hr'    => ['Đặng Hải Nam', 'ts.cmc@demo.local', 'Talent Acquisition Executive'],
-            ],
-            [
-                'key'   => 'rikkei',
-                'name'  => 'Công ty Cổ phần Rikkeisoft',
-                'email' => 'hr.rikkei@demo.local',
-                'web'   => 'https://rikkeisoft.com',
-                'addr'  => 'Tòa nhà Housing, số 299 Trung Kính, quận Cầu Giấy, Hà Nội',
-                'desc'  => 'Công ty công nghệ chuyên thị trường Nhật Bản, mạnh về phát triển ứng dụng '
-                         . 'web, mobile và dịch vụ Offshore Development Center.',
-                'hr'    => ['Bùi Thị Phương Thảo', 'ts.rikkei@demo.local', 'Chuyên viên Tuyển dụng'],
-            ],
-            [
-                'key'   => 'nashtech',
-                'name'  => 'Công ty TNHH NashTech Việt Nam',
-                'email' => 'hr.nashtech@demo.local',
-                'web'   => 'https://nashtechglobal.com',
-                'addr'  => 'Tòa nhà Handico, đường Phạm Hùng, quận Nam Từ Liêm, Hà Nội',
-                'desc'  => 'Công ty công nghệ thuộc tập đoàn Nash Squared (Anh Quốc), cung cấp dịch vụ '
-                         . 'phát triển phần mềm và tư vấn công nghệ cho khách hàng toàn cầu.',
-                'hr'    => ['Trịnh Quốc Khánh', 'ts.nashtech@demo.local', 'HR Business Partner'],
-            ],
-            [
-                'key'   => 'savvycom',
-                'name'  => 'Công ty Cổ phần Phần mềm Savvycom',
-                'email' => 'hr.savvycom@demo.local',
-                'web'   => 'https://savvycomsoftware.com',
-                'addr'  => 'Tòa nhà Sunrise, số 90 Trần Thái Tông, quận Cầu Giấy, Hà Nội',
-                'desc'  => 'Công ty phát triển phần mềm tập trung vào lĩnh vực y tế số, fintech và '
-                         . 'thương mại điện tử cho khách hàng Mỹ, Úc và châu Âu.',
-                'hr'    => ['Ngô Thị Lan Hương', 'ts.savvycom@demo.local', 'Chuyên viên Tuyển dụng'],
-            ],
-            [
-                'key'   => 'vietmap',
-                'name'  => 'Công ty Cổ phần Tư vấn Trắc địa và Bản đồ Thăng Long',
-                'email' => 'hr.thanglong@demo.local',
-                'web'   => null,
-                'addr'  => 'Số 25 Nguyễn Xiển, phường Hạ Đình, quận Thanh Xuân, Hà Nội',
-                'desc'  => 'Doanh nghiệp tư vấn khảo sát địa hình, trắc địa công trình và xây dựng '
-                         . 'cơ sở dữ liệu GIS cho các dự án hạ tầng khu vực phía Bắc.',
-                'hr'    => ['Lý Văn Cường', 'ts.thanglong@demo.local', 'Trưởng phòng Hành chính - Nhân sự'],
+                'desc'  => 'Đơn vị thành viên của Tập đoàn Viettel, cung cấp giải pháp chuyển đổi số, tự động '
+                         . 'hoá và IoT cho khối chính phủ và doanh nghiệp. Tuyển kỹ sư CNTT và điều khiển tự động hoá.',
+                'hr'    => ['Ngô Thị Lan Hương', 'ts.viettel@demo.local', 'Phụ trách Tuyển dụng khối Kỹ thuật'],
             ],
         ];
 
@@ -317,21 +307,13 @@ class DemoDataSeeder extends Seeder
             $out[$row['key']] = $co;
         }
 
-        // Hai hồ sơ đang chờ quản trị viên phê duyệt, để demo màn hình Duyệt tài khoản
-        $p1 = $this->user('Công ty TNHH Công nghệ Sao Bắc Đẩu Hà Nội', 'hr.saobacdau@demo.local', 'company', false);
+        // Một hồ sơ doanh nghiệp đang chờ quản trị viên phê duyệt — để demo màn hình Duyệt tài khoản
+        $p1 = $this->user('Công ty CP Địa chất và Khoáng sản Đông Dương', 'hr.dongduong@demo.local', 'company', false);
         Company::create([
             'user_id'      => $p1->id,
-            'company_name' => 'Công ty TNHH Công nghệ Sao Bắc Đẩu Hà Nội',
-            'address'      => 'Số 12 Nguyễn Chí Thanh, quận Ba Đình, Hà Nội',
-            'description'  => 'Tích hợp hệ thống và hạ tầng công nghệ thông tin.',
-        ]);
-
-        $p2 = $this->user('Trường Đại học Điện lực', 'epu@demo.local', 'university', false);
-        University::create([
-            'user_id'         => $p2->id,
-            'university_name' => 'Trường Đại học Điện lực',
-            'address'         => 'Số 235 Hoàng Quốc Việt, quận Bắc Từ Liêm, Hà Nội',
-            'description'     => 'Đào tạo kỹ sư ngành điện, tự động hóa và công nghệ thông tin.',
+            'company_name' => 'Công ty CP Địa chất và Khoáng sản Đông Dương',
+            'address'      => 'Số 67 Phố Vọng, phường Phương Liệt, quận Thanh Xuân, Hà Nội',
+            'description'  => 'Tư vấn thăm dò địa chất, đánh giá trữ lượng và khai thác khoáng sản.',
         ]);
 
         return $out;
@@ -342,31 +324,20 @@ class DemoDataSeeder extends Seeder
     private function seedCollaborations(array $co, array $uni): void
     {
         // [công ty, trường, trạng thái, bên khởi tạo, số ngày trước]
+        // Toàn bộ quan hệ hợp tác xoay quanh HUMG.
         $rows = [
-            ['fpt', 'humg', 'approved', 'company', 96],
-            ['fpt', 'hust', 'approved', 'university', 140],
-            ['fpt', 'ptit', 'approved', 'company', 75],
-            ['viettel', 'humg', 'approved', 'university', 61],
-            ['viettel', 'ptit', 'approved', 'company', 120],
-            ['misa', 'humg', 'approved', 'company', 44],
-            ['misa', 'tlu', 'approved', 'university', 88],
-            ['cmc', 'hust', 'approved', 'company', 52],
-            ['cmc', 'uet', 'approved', 'university', 37],
-            ['rikkei', 'humg', 'approved', 'company', 29],
-            ['rikkei', 'uet', 'approved', 'university', 66],
-            ['nashtech', 'hust', 'approved', 'company', 105],
-            ['savvycom', 'tlu', 'approved', 'university', 25],
-            ['vietmap', 'humg', 'approved', 'company', 18],
+            ['tkv', 'humg', 'approved', 'company', 96],
+            ['pvep', 'humg', 'approved', 'university', 61],
+            ['pvd', 'humg', 'approved', 'company', 44],
+            ['thanglong', 'humg', 'approved', 'company', 29],
+            ['coninco', 'humg', 'approved', 'university', 52],
+            ['tnmt', 'humg', 'approved', 'company', 18],
 
             // Đang chờ trường/doanh nghiệp phản hồi
-            ['nashtech', 'humg', 'pending', 'company', 6],
-            ['savvycom', 'humg', 'pending', 'company', 3],
-            ['cmc', 'ptit', 'pending', 'company', 9],
-            ['viettel', 'uet', 'pending', 'university', 4],
+            ['fpt', 'humg', 'pending', 'company', 6],
 
             // Đã bị từ chối — minh hoạ quy tắc chờ 30 ngày mới gửi lại
-            ['vietmap', 'hust', 'rejected', 'company', 12],
-            ['savvycom', 'ptit', 'rejected', 'university', 41],
+            ['viettel', 'humg', 'rejected', 'company', 12],
         ];
 
         foreach ($rows as [$c, $u, $status, $by, $days]) {
@@ -386,29 +357,26 @@ class DemoDataSeeder extends Seeder
 
     private function seedWorkshops(array $co, array $uni): void
     {
+        // Toàn bộ sự kiện do HUMG tổ chức.
         $rows = [
-            ['humg', 'fpt', 'Ngày hội Việc làm & Kết nối Doanh nghiệp HUMG 2026',
-             'Sự kiện thường niên quy tụ hơn 40 doanh nghiệp tuyển dụng trực tiếp tại sân trường. '
-             . 'Sinh viên năm 3, năm 4 mang theo CV để phỏng vấn nhanh tại gian hàng.', 14],
-            ['humg', 'viettel', 'Hội thảo: Lộ trình nghề nghiệp ngành Công nghệ thông tin',
-             'Chia sẻ từ kỹ sư đang làm việc tại doanh nghiệp về lộ trình từ thực tập sinh lên '
-             . 'kỹ sư chính thức, các kỹ năng cần chuẩn bị và cách viết CV thuyết phục.', 27],
+            ['humg', 'tkv', 'Ngày hội Việc làm & Kết nối Doanh nghiệp HUMG 2026',
+             'Sự kiện thường niên quy tụ hơn 40 doanh nghiệp khối Mỏ - Địa chất - Dầu khí - Xây dựng '
+             . 'tuyển dụng trực tiếp tại sân trường. Sinh viên năm 3, năm 4 mang theo CV để phỏng vấn nhanh.', 14],
+            ['humg', 'pvep', 'Hội thảo: Cơ hội nghề nghiệp ngành Dầu khí và Địa vật lý',
+             'Chia sẻ từ kỹ sư đang làm việc tại doanh nghiệp về lộ trình nghề nghiệp, các kỹ năng '
+             . 'cần chuẩn bị và cách viết CV thuyết phục cho khối dầu khí.', 27],
             ['humg', null, 'Workshop: Kỹ năng phỏng vấn và đàm phán lương cho sinh viên mới ra trường',
              'Buổi thực hành phỏng vấn thử với phản hồi trực tiếp từ chuyên viên nhân sự.', 41],
-            ['hust', 'cmc', 'Tech Talk: Kiến trúc hệ thống trong dự án phần mềm quy mô lớn',
-             'Buổi chia sẻ về cách tổ chức mã nguồn, kiểm thử tự động và quy trình triển khai '
-             . 'trong các dự án nhiều lập trình viên cùng tham gia.', 9],
-            ['ptit', 'viettel', 'Seminar: An toàn thông tin trong chuyển đổi số',
-             'Giới thiệu các lỗ hổng thường gặp trong ứng dụng web và cách phòng tránh.', 20],
-            ['uet', 'rikkei', 'Định hướng làm việc tại thị trường Nhật Bản',
-             'Chia sẻ về văn hóa làm việc, yêu cầu tiếng Nhật và cơ hội onsite tại Nhật.', 33],
-            ['tlu', 'savvycom', 'Ngày hội Thực tập sinh Công nghệ 2026',
-             'Doanh nghiệp giới thiệu chương trình thực tập có lương dành cho sinh viên năm cuối.', 6],
+            ['humg', 'thanglong', 'Tech Talk: Ứng dụng GIS và viễn thám trong quản lý tài nguyên',
+             'Giới thiệu các công cụ ArcGIS, QGIS và quy trình xây dựng cơ sở dữ liệu không gian '
+             . 'trong các dự án hạ tầng và quản lý đất đai.', 9],
+            ['humg', 'coninco', 'Seminar: Địa kỹ thuật và an toàn trong công trình ngầm đô thị',
+             'Chia sẻ kinh nghiệm khảo sát địa chất công trình và thiết kế công trình ngầm.', 20],
             // Sự kiện đã diễn ra
-            ['humg', 'misa', 'Hội thảo: Ứng dụng AI trong sàng lọc hồ sơ tuyển dụng',
+            ['humg', 'tnmt', 'Hội thảo: Chuyển đổi số trong quan trắc và quản lý môi trường',
              'Tổng kết chương trình đã diễn ra với hơn 200 sinh viên tham dự.', -18],
-            ['hust', 'fpt', 'FPT Software Career Day 2026',
-             'Chương trình tuyển dụng Fresher đợt 1 năm 2026.', -35],
+            ['humg', 'fpt', 'FPT Software Career Day tại HUMG 2026',
+             'Chương trình tuyển dụng Fresher khối Công nghệ thông tin đợt 1 năm 2026.', -35],
         ];
 
         foreach ($rows as [$u, $c, $title, $desc, $inDays]) {
@@ -430,54 +398,45 @@ class DemoDataSeeder extends Seeder
     /** @return Student[] */
     private function seedStudents(array $uni): array
     {
-        // [họ tên, trường, ngành, mã SV, GPA, kỹ năng]
+        // [họ tên, trường, ngành, mã SV, GPA, kỹ năng] — toàn bộ là sinh viên HUMG,
+        // trải đều các khoa để minh hoạ bức tranh tuyển dụng đa ngành của trường.
         $rows = [
-            ['Nguyễn Văn An',      'humg', 'Kỹ thuật Phần mềm',   '2021060101', 3.42, ['PHP', 'Laravel', 'MySQL', 'Git']],
-            ['Trần Thị Bích Ngọc', 'humg', 'Kỹ thuật Phần mềm',   '2021060102', 3.71, ['JavaScript', 'ReactJS', 'HTML/CSS', 'Git']],
-            ['Lê Minh Hoàng',      'humg', 'Khoa học Máy tính',   '2021060103', 3.15, ['Python', 'MySQL', 'Linux']],
-            ['Phạm Thu Hà',        'humg', 'Hệ thống Thông tin',  '2021060104', 3.58, ['MySQL', 'Phân tích nghiệp vụ', 'Tiếng Anh giao tiếp']],
-            ['Hoàng Đức Duy',      'humg', 'Kỹ thuật Phần mềm',   '2021060105', 2.88, ['Java', 'MySQL', 'Git']],
-            ['Vũ Thị Thanh Mai',   'humg', 'An toàn Thông tin',   '2021060106', 3.64, ['Linux', 'Python', 'Docker']],
-            ['Đỗ Quang Huy',       'humg', 'Kỹ thuật Phần mềm',   '2021060107', 3.05, ['PHP', 'JavaScript', 'Bootstrap']],
-            ['Ngô Thị Phương Linh','humg', 'Kỹ thuật Trắc địa - Bản đồ', '2021060108', 3.33, ['AutoCAD', 'ArcGIS', 'Trắc địa công trình']],
-            ['Bùi Văn Thắng',      'humg', 'Kỹ thuật Trắc địa - Bản đồ', '2021060109', 3.21, ['MicroStation', 'AutoCAD', 'ArcGIS']],
-            ['Đặng Thị Kim Chi',   'humg', 'Kỹ thuật Địa chất',   '2021060110', 3.47, ['AutoCAD', 'ArcGIS']],
-            ['Trịnh Bá Long',      'humg', 'Kỹ thuật Mỏ',         '2021060111', 2.95, ['AutoCAD', 'Tiếng Anh giao tiếp']],
-            ['Lý Thị Hồng Nhung',  'humg', 'Kế toán',             '2021060112', 3.52, ['Phân tích nghiệp vụ', 'Tiếng Anh giao tiếp']],
-            ['Nguyễn Đình Phúc',   'humg', 'Kỹ thuật Phần mềm',   '2022060113', 3.29, ['Laravel', 'PHP', 'Vue.js']],
-            ['Trần Anh Tuấn',      'humg', 'Trí tuệ Nhân tạo',    '2022060114', 3.83, ['Python', 'Django', 'MySQL', 'Docker']],
-            ['Phan Thị Diệu Linh', 'humg', 'Kỹ thuật Phần mềm',   '2022060115', 3.11, ['HTML/CSS', 'JavaScript', 'Figma']],
-
-            ['Nguyễn Hữu Đạt',     'hust', 'Khoa học Máy tính',   '20215401', 3.76, ['C#', '.NET', 'MySQL', 'Docker']],
-            ['Lê Thị Quỳnh Anh',   'hust', 'Kỹ thuật Phần mềm',   '20215402', 3.68, ['Java', 'Spring Boot', 'PostgreSQL']],
-            ['Trương Công Minh',   'hust', 'Trí tuệ Nhân tạo',    '20215403', 3.91, ['Python', 'AWS', 'Docker', 'Linux']],
-            ['Đinh Thị Hải Yến',   'hust', 'Hệ thống Thông tin',  '20215404', 3.24, ['MySQL', 'Phân tích nghiệp vụ']],
-            ['Cao Xuân Trường',    'hust', 'Kỹ thuật Phần mềm',   '20215405', 3.02, ['Node.js', 'JavaScript', 'MongoDB']],
-            ['Nguyễn Thị Vân Anh', 'hust', 'Khoa học Máy tính',   '20215406', 3.55, ['Python', 'ReactJS', 'REST API']],
-            ['Hà Minh Quân',       'hust', 'An toàn Thông tin',   '20215407', 3.39, ['Linux', 'Python', 'Redis']],
-            ['Vương Thị Thùy Dung','hust', 'Kỹ thuật Phần mềm',   '20225408', 3.47, ['Java', 'Spring Boot', 'Git']],
-
-            ['Nguyễn Bá Tùng',     'ptit', 'An toàn Thông tin',   'B21DCAT101', 3.62, ['Linux', 'Python', 'Docker', 'AWS']],
-            ['Trần Thị Ngọc Ánh',  'ptit', 'Kỹ thuật Phần mềm',   'B21DCCN102', 3.44, ['PHP', 'Laravel', 'MySQL']],
-            ['Lưu Quang Hải',      'ptit', 'Khoa học Máy tính',   'B21DCCN103', 3.18, ['Java', 'MySQL', 'Git']],
-            ['Mai Thị Hồng Hạnh',  'ptit', 'Hệ thống Thông tin',  'B21DCHT104', 3.71, ['MySQL', 'Phân tích nghiệp vụ', 'Tiếng Anh giao tiếp']],
-            ['Nguyễn Thế Anh',     'ptit', 'Kỹ thuật Phần mềm',   'B21DCCN105', 2.91, ['JavaScript', 'Node.js']],
-            ['Phùng Thị Lan',      'ptit', 'An toàn Thông tin',   'B22DCAT106', 3.36, ['Linux', 'Python']],
-            ['Đoàn Minh Khôi',     'ptit', 'Kỹ thuật Phần mềm',   'B22DCCN107', 3.58, ['ReactJS', 'JavaScript', 'REST API']],
-
-            ['Nguyễn Hoàng Nam',   'uet',  'Trí tuệ Nhân tạo',    '21020301', 3.88, ['Python', 'Django', 'Docker', 'AWS']],
-            ['Trần Khánh Ly',      'uet',  'Khoa học Máy tính',   '21020302', 3.65, ['Python', 'MySQL', 'Git']],
-            ['Lê Đức Anh',         'uet',  'Kỹ thuật Phần mềm',   '21020303', 3.31, ['Vue.js', 'JavaScript', 'Node.js']],
-            ['Phạm Thị Thu Trang', 'uet',  'Kỹ thuật Phần mềm',   '21020304', 3.49, ['ReactJS', 'TailwindCSS', 'Figma']],
-            ['Hồ Sỹ Nguyên',       'uet',  'Khoa học Máy tính',   '21020305', 3.07, ['Java', 'PostgreSQL']],
-            ['Nguyễn Thị Mỹ Duyên','uet',  'Hệ thống Thông tin',  '22020306', 3.53, ['MySQL', 'Phân tích nghiệp vụ']],
-
-            ['Trần Văn Kiên',      'tlu',  'Kỹ thuật Phần mềm',   '2154060201', 3.22, ['PHP', 'Laravel', 'Bootstrap']],
-            ['Nguyễn Thị Hoài Thu','tlu',  'Kỹ thuật Môi trường', '2154060202', 3.44, ['AutoCAD', 'ArcGIS']],
-            ['Lê Bá Hiếu',         'tlu',  'Kỹ thuật Phần mềm',   '2154060203', 2.85, ['JavaScript', 'HTML/CSS']],
-            ['Đặng Thùy Dương',    'tlu',  'Kế toán',             '2154060204', 3.61, ['Phân tích nghiệp vụ', 'Tiếng Anh giao tiếp']],
-            ['Nguyễn Trọng Nghĩa', 'tlu',  'Khoa học Máy tính',   '2254060205', 3.16, ['Python', 'MySQL']],
-            ['Vũ Thị Ánh Tuyết',   'tlu',  'Kỹ thuật Phần mềm',   '2254060206', 3.38, ['ReactJS', 'JavaScript', 'Git']],
+            // Khoa Mỏ
+            ['Nguyễn Văn An',       'humg', 'Kỹ thuật mỏ',            '2158030101', 3.15, ['Khai thác mỏ', 'Surpac', 'AutoCAD', 'An toàn lao động']],
+            ['Trần Thị Bích Ngọc',  'humg', 'Kỹ thuật tuyển khoáng',  '2158030102', 3.42, ['Tuyển khoáng', 'Khảo sát địa chất', 'Excel nâng cao']],
+            ['Lê Minh Hoàng',       'humg', 'An toàn - Vệ sinh lao động', '2158030103', 3.05, ['An toàn lao động', 'Thông gió mỏ', 'Tiếng Anh giao tiếp']],
+            // Khoa Khoa học và Kỹ thuật Địa chất
+            ['Phạm Thu Hà',         'humg', 'Kỹ thuật địa chất',      '2158040104', 3.58, ['Khảo sát địa chất', 'Mô hình địa chất', 'ArcGIS', 'AutoCAD']],
+            ['Đặng Thị Kim Chi',    'humg', 'Địa chất học',           '2158040110', 3.47, ['Khảo sát địa chất', 'Mô hình địa chất', 'AutoCAD']],
+            // Khoa Dầu khí và Năng lượng
+            ['Hoàng Đức Duy',       'humg', 'Kỹ thuật địa vật lý',    '2158010105', 3.33, ['Phân tích tài liệu địa vật lý', 'Petrel', 'MATLAB']],
+            ['Vũ Thị Thanh Mai',    'humg', 'Kỹ thuật dầu khí',       '2158010106', 3.64, ['Khoan thăm dò', 'Petrel', 'Tiếng Anh chuyên ngành']],
+            ['Đỗ Quang Huy',        'humg', 'Kỹ thuật dầu khí',       '2158010107', 2.95, ['Khoan thăm dò', 'Mô hình địa chất', 'AutoCAD']],
+            // Khoa Trắc địa - Bản đồ và Quản lý đất đai
+            ['Ngô Thị Phương Linh', 'humg', 'Kỹ thuật trắc địa - bản đồ', '2158050108', 3.47, ['Trắc địa công trình', 'GNSS/GPS', 'AutoCAD', 'MicroStation']],
+            ['Bùi Văn Thắng',       'humg', 'Kỹ thuật trắc địa - bản đồ', '2158050109', 3.21, ['MicroStation', 'ArcGIS', 'Trắc địa công trình']],
+            ['Nguyễn Thị Hải Yến',  'humg', 'Địa tin học',            '2158050111', 3.71, ['ArcGIS', 'QGIS', 'GIS', 'SQL']],
+            ['Trịnh Bá Long',       'humg', 'Quản lý đất đai',        '2158050112', 3.11, ['MapInfo', 'GIS', 'Phân tích nghiệp vụ']],
+            // Khoa Công nghệ thông tin
+            ['Lý Thị Hồng Nhung',   'humg', 'Công nghệ thông tin',    '2158020113', 3.52, ['Java', 'MySQL', 'Git', 'HTML/CSS']],
+            ['Nguyễn Đình Phúc',    'humg', 'Công nghệ thông tin',    '2258020114', 3.29, ['PHP', 'Laravel', 'JavaScript', 'MySQL']],
+            ['Phan Thị Diệu Linh',  'humg', 'Công nghệ thông tin',    '2258020115', 3.18, ['ReactJS', 'JavaScript', 'HTML/CSS', 'Figma']],
+            ['Trần Anh Tuấn',       'humg', 'Khoa học dữ liệu',       '2258020116', 3.83, ['Python', 'Machine Learning', 'Power BI', 'SQL']],
+            // Khoa Cơ điện
+            ['Nguyễn Hữu Đạt',      'humg', 'Kỹ thuật điều khiển và tự động hoá', '2158060117', 3.40, ['PLC', 'SCADA', 'MATLAB', 'Vi điều khiển']],
+            ['Lê Thị Quỳnh Anh',    'humg', 'Kỹ thuật điện',          '2158060118', 3.26, ['Thiết kế mạch điện', 'AutoCAD', 'PLC']],
+            ['Trương Công Minh',    'humg', 'Kỹ thuật cơ điện tử',    '2158060119', 3.55, ['SolidWorks', 'PLC', 'Vi điều khiển']],
+            ['Đinh Thị Thu Phương', 'humg', 'Kỹ thuật cơ khí',        '2158060120', 3.02, ['SolidWorks', 'AutoCAD Mechanical']],
+            // Khoa Xây dựng
+            ['Cao Xuân Trường',     'humg', 'Kỹ thuật xây dựng',      '2158070121', 3.34, ['Revit', 'SAP2000', 'Thiết kế kết cấu', 'AutoCAD']],
+            ['Nguyễn Thị Vân Anh',  'humg', 'Địa kỹ thuật xây dựng',  '2158070122', 3.49, ['Plaxis', 'Thí nghiệm địa kỹ thuật', 'AutoCAD']],
+            ['Hà Minh Quân',        'humg', 'Quản lý xây dựng',       '2158070123', 3.12, ['Dự toán xây dựng', 'Quản trị dự án', 'Excel nâng cao']],
+            // Khoa Môi trường
+            ['Vương Thị Thùy Dung', 'humg', 'Kỹ thuật môi trường',    '2158090124', 3.60, ['Quan trắc môi trường', 'Xử lý nước thải', 'Đánh giá tác động môi trường']],
+            ['Nguyễn Thị Mỹ Duyên', 'humg', 'Quản lý tài nguyên và môi trường', '2158090125', 3.38, ['Đánh giá tác động môi trường', 'GIS', 'Phân tích nghiệp vụ']],
+            // Khoa Kinh tế - Quản trị kinh doanh
+            ['Đặng Thùy Dương',     'humg', 'Kế toán',                '2158080126', 3.66, ['Nguyên lý kế toán', 'Phần mềm kế toán MISA', 'Excel nâng cao']],
+            ['Nguyễn Trọng Nghĩa',  'humg', 'Quản trị kinh doanh',    '2158080127', 3.20, ['Phân tích nghiệp vụ', 'Excel nâng cao', 'Tiếng Anh giao tiếp']],
         ];
 
         $skillIds = Skill::pluck('id', 'name')->all();
@@ -616,181 +575,186 @@ class DemoDataSeeder extends Seeder
     private function seedJobs(array $co): array
     {
         // [công ty, tiêu đề, ngành, đã duyệt?, số ngày trước, mô tả, yêu cầu]
+        // Tin tuyển dụng thuộc đúng các lĩnh vực đào tạo của HUMG.
         $rows = [
-            ['fpt', 'Thực tập sinh Lập trình Java (Fresher Java Developer)', 'Kỹ thuật Phần mềm', true, 26,
-             ['Tham gia phát triển các module của hệ thống quản trị doanh nghiệp cho khách hàng Nhật Bản',
-              'Viết mã theo tài liệu đặc tả và quy chuẩn của dự án',
-              'Tham gia kiểm thử đơn vị (unit test) và sửa lỗi được ghi nhận',
-              'Được đào tạo 2 tháng trước khi vào dự án chính thức'],
-             ['Sinh viên năm cuối hoặc đã tốt nghiệp ngành Công nghệ thông tin',
-              'Nắm vững lập trình hướng đối tượng với Java',
-              'Hiểu cơ bản về cơ sở dữ liệu quan hệ và câu lệnh SQL',
-              'Ưu tiên ứng viên có tiếng Nhật N3 hoặc tiếng Anh giao tiếp tốt']],
+            // --- TKV: Mỏ - Tuyển khoáng - An toàn - Cơ điện mỏ - Kế toán ---
+            ['tkv', 'Kỹ sư Khai thác mỏ', 'Kỹ thuật mỏ', true, 26,
+             ['Tham gia thiết kế và giám sát hộ chiếu khai thác tại mỏ lộ thiên/hầm lò',
+              'Lập kế hoạch khai thác theo tiến độ sản xuất',
+              'Phối hợp đảm bảo an toàn và hiệu quả khai thác'],
+             ['Tốt nghiệp ngành Kỹ thuật mỏ',
+              'Biết sử dụng phần mềm thiết kế mỏ (Surpac/AutoCAD)',
+              'Sẵn sàng làm việc tại khu vực mỏ Quảng Ninh']],
 
-            ['fpt', 'Fresher .NET Developer', 'Khoa học Máy tính', true, 21,
-             ['Phát triển ứng dụng web trên nền tảng ASP.NET Core',
-              'Làm việc trong nhóm 5-8 người theo mô hình Agile',
-              'Tham gia code review cùng kỹ sư cấp cao'],
-             ['Tốt nghiệp ngành CNTT, điểm trung bình từ 2.8/4.0',
-              'Biết C# và Entity Framework',
-              'Có kiến thức SQL Server hoặc MySQL']],
+            ['tkv', 'Kỹ sư Tuyển khoáng', 'Kỹ thuật tuyển khoáng', true, 21,
+             ['Vận hành và tối ưu dây chuyền tuyển khoáng',
+              'Phân tích mẫu, theo dõi chỉ tiêu công nghệ tuyển'],
+             ['Tốt nghiệp ngành Kỹ thuật tuyển khoáng',
+              'Nắm vững quy trình tuyển trọng lực, tuyển nổi',
+              'Cẩn thận, chịu được áp lực sản xuất']],
 
-            ['fpt', 'Thực tập sinh Kiểm thử phần mềm (Manual Tester)', 'Kỹ thuật Phần mềm', true, 12,
-             ['Đọc tài liệu đặc tả và viết kịch bản kiểm thử',
-              'Thực hiện kiểm thử chức năng, ghi nhận và theo dõi lỗi',
-              'Phối hợp với lập trình viên để xác nhận lỗi đã được sửa'],
-             ['Sinh viên năm 3, năm 4 ngành CNTT hoặc gần ngành',
-              'Cẩn thận, tư duy logic tốt',
-              'Có kiến thức cơ bản về quy trình phát triển phần mềm']],
+            ['tkv', 'Cán bộ An toàn - Bảo hộ lao động', 'An toàn - Vệ sinh lao động', true, 12,
+             ['Xây dựng và giám sát thực hiện quy trình an toàn tại mỏ',
+              'Tổ chức huấn luyện an toàn - vệ sinh lao động',
+              'Điều tra, thống kê và đề xuất phòng ngừa sự cố'],
+             ['Tốt nghiệp ngành An toàn - Vệ sinh lao động hoặc Kỹ thuật mỏ',
+              'Nắm quy định pháp luật về an toàn lao động',
+              'Kỹ năng quan sát và lập báo cáo tốt']],
 
-            ['viettel', 'Kỹ sư Phát triển phần mềm (Backend - Java/Spring Boot)', 'Kỹ thuật Phần mềm', true, 24,
-             ['Xây dựng các dịch vụ backend cho nền tảng chính phủ số',
-              'Thiết kế và hiện thực hóa REST API',
-              'Tối ưu hiệu năng truy vấn cơ sở dữ liệu'],
-             ['Tốt nghiệp đại học ngành CNTT, Điện tử viễn thông',
-              'Thành thạo Java, có kinh nghiệm với Spring Boot',
-              'Hiểu về Docker và triển khai ứng dụng trên Linux']],
+            ['tkv', 'Kỹ sư Cơ điện mỏ', 'Kỹ thuật điện', true, 18,
+             ['Quản lý, bảo trì hệ thống điện và thiết bị cơ điện tại mỏ',
+              'Xử lý sự cố điện đảm bảo sản xuất liên tục'],
+             ['Tốt nghiệp ngành Kỹ thuật điện',
+              'Đọc được bản vẽ điện, biết về PLC là lợi thế',
+              'Có thể làm việc theo ca tại hiện trường']],
 
-            ['viettel', 'Chuyên viên An toàn thông tin', 'An toàn Thông tin', true, 17,
-             ['Rà soát lỗ hổng bảo mật trên các ứng dụng web nội bộ',
-              'Xây dựng quy trình phản ứng sự cố an ninh mạng',
-              'Đào tạo nhận thức an toàn thông tin cho nhân viên'],
-             ['Tốt nghiệp ngành An toàn thông tin hoặc CNTT',
-              'Hiểu các lỗ hổng phổ biến: SQL Injection, XSS, CSRF',
-              'Sử dụng thành thạo hệ điều hành Linux']],
-
-            ['viettel', 'Thực tập sinh Phân tích dữ liệu', 'Trí tuệ Nhân tạo', true, 8,
-             ['Thu thập và làm sạch dữ liệu vận hành',
-              'Xây dựng báo cáo trực quan phục vụ ban lãnh đạo'],
-             ['Sinh viên năm cuối ngành CNTT, Toán tin hoặc Thống kê',
-              'Biết Python và thư viện xử lý dữ liệu',
-              'Sử dụng được SQL ở mức truy vấn tổng hợp']],
-
-            ['misa', 'Lập trình viên PHP/Laravel', 'Kỹ thuật Phần mềm', true, 28,
-             ['Phát triển và bảo trì các phân hệ của nền tảng quản trị doanh nghiệp',
-              'Viết mã sạch, có kiểm thử tự động đi kèm',
-              'Tham gia phân tích yêu cầu cùng chuyên viên nghiệp vụ'],
-             ['Có kinh nghiệm với PHP và framework Laravel',
-              'Thành thạo MySQL, hiểu về tối ưu truy vấn',
-              'Sử dụng Git thành thạo trong làm việc nhóm']],
-
-            ['misa', 'Chuyên viên Phân tích nghiệp vụ (Business Analyst)', 'Hệ thống Thông tin', true, 19,
-             ['Khảo sát và ghi nhận yêu cầu từ khách hàng',
-              'Viết tài liệu đặc tả yêu cầu phần mềm',
-              'Làm cầu nối giữa khách hàng và đội phát triển'],
-             ['Tốt nghiệp ngành Hệ thống thông tin, CNTT hoặc Kinh tế',
-              'Kỹ năng giao tiếp và trình bày tốt',
-              'Biết vẽ sơ đồ nghiệp vụ (BPMN, DFD) là một lợi thế']],
-
-            ['misa', 'Thực tập sinh Kế toán', 'Kế toán', true, 10,
-             ['Hỗ trợ nhập liệu và đối chiếu chứng từ',
-              'Tham gia lập báo cáo tài chính định kỳ'],
-             ['Sinh viên năm cuối ngành Kế toán, Tài chính',
-              'Sử dụng tốt Excel',
+            ['tkv', 'Thực tập sinh Kế toán', 'Kế toán', true, 9,
+             ['Hỗ trợ nhập liệu, đối chiếu chứng từ tại công ty thành viên',
+              'Tham gia lập báo cáo chi phí sản xuất định kỳ'],
+             ['Sinh viên năm cuối ngành Kế toán',
+              'Sử dụng tốt Excel, biết phần mềm kế toán là lợi thế',
               'Cẩn thận, trung thực']],
 
-            ['cmc', 'Fresher Frontend Developer (ReactJS)', 'Kỹ thuật Phần mềm', true, 22,
-             ['Xây dựng giao diện người dùng theo thiết kế từ đội UI/UX',
-              'Tích hợp API với backend',
-              'Bảo đảm giao diện hiển thị tốt trên nhiều kích thước màn hình'],
-             ['Nắm vững HTML, CSS, JavaScript',
-              'Đã làm quen với ReactJS qua đồ án hoặc dự án cá nhân',
-              'Biết sử dụng Git']],
+            // --- PVEP / PV Drilling: Dầu khí - Địa vật lý - Cơ khí ---
+            ['pvep', 'Kỹ sư Địa vật lý giếng khoan', 'Kỹ thuật địa vật lý', true, 24,
+             ['Minh giải tài liệu địa vật lý giếng khoan',
+              'Tham gia đánh giá vỉa chứa dầu khí',
+              'Phối hợp với đội khoan tại hiện trường'],
+             ['Tốt nghiệp ngành Kỹ thuật địa vật lý',
+              'Biết xử lý, minh giải tài liệu địa vật lý',
+              'Tiếng Anh chuyên ngành đọc hiểu tốt']],
 
-            ['cmc', 'Kỹ sư DevOps', 'Khoa học Máy tính', true, 15,
-             ['Xây dựng và duy trì pipeline tích hợp - triển khai liên tục',
-              'Quản trị hạ tầng container',
-              'Giám sát hệ thống và xử lý sự cố'],
-             ['Có kinh nghiệm với Docker, Linux',
-              'Hiểu về hạ tầng đám mây (AWS hoặc Azure)',
-              'Biết viết script tự động hóa']],
+            ['pvep', 'Kỹ sư Công nghệ mỏ - Khai thác dầu khí', 'Kỹ thuật dầu khí', true, 17,
+             ['Theo dõi và tối ưu chế độ khai thác giếng dầu khí',
+              'Tính toán các thông số công nghệ khai thác'],
+             ['Tốt nghiệp ngành Kỹ thuật dầu khí',
+              'Nắm nguyên lý khai thác dầu khí',
+              'Chịu được công tác xa, làm việc theo ca']],
 
-            ['cmc', 'Thực tập sinh Lập trình cầu nối tiếng Nhật (BrSE Intern)', 'Ngôn ngữ Nhật', true, 5,
-             ['Hỗ trợ dịch tài liệu kỹ thuật Nhật - Việt',
-              'Tham gia họp với khách hàng Nhật cùng kỹ sư cầu nối'],
-             ['Tiếng Nhật từ N3 trở lên',
-              'Có kiến thức nền về công nghệ thông tin',
-              'Chủ động, ham học hỏi']],
+            ['pvd', 'Kỹ sư Khoan (Drilling Engineer)', 'Kỹ thuật dầu khí', true, 8,
+             ['Lập và giám sát chương trình khoan',
+              'Theo dõi thông số khoan, xử lý sự cố giếng khoan'],
+             ['Tốt nghiệp ngành Kỹ thuật dầu khí',
+              'Hiểu quy trình khoan thăm dò - khai thác',
+              'Sẵn sàng làm việc trên giàn khoan']],
 
-            ['rikkei', 'Fresher PHP Developer', 'Kỹ thuật Phần mềm', true, 20,
-             ['Phát triển ứng dụng web cho khách hàng Nhật Bản',
-              'Tham gia đầy đủ vòng đời phát triển: phân tích, lập trình, kiểm thử'],
-             ['Biết PHP, ưu tiên đã dùng Laravel',
-              'Hiểu cơ bản HTML, CSS, JavaScript',
-              'Tinh thần trách nhiệm, làm việc nhóm tốt']],
+            ['pvd', 'Kỹ sư Cơ khí thiết bị khoan', 'Kỹ thuật cơ khí', true, 28,
+             ['Bảo dưỡng, sửa chữa thiết bị cơ khí trên giàn khoan',
+              'Lập kế hoạch bảo trì định kỳ'],
+             ['Tốt nghiệp ngành Kỹ thuật cơ khí',
+              'Đọc bản vẽ cơ khí, biết SolidWorks là lợi thế',
+              'Sức khỏe tốt, sẵn sàng công tác biển']],
 
-            ['rikkei', 'Thực tập sinh Mobile Developer (Flutter)', 'Kỹ thuật Phần mềm', true, 11,
-             ['Phát triển ứng dụng di động đa nền tảng',
-              'Tham gia kiểm thử trên thiết bị thật'],
-             ['Sinh viên năm 3, năm 4 ngành CNTT',
-              'Biết ít nhất một ngôn ngữ lập trình hướng đối tượng',
-              'Có sản phẩm cá nhân là lợi thế']],
-
-            ['nashtech', 'Junior Software Engineer (Node.js)', 'Kỹ thuật Phần mềm', true, 25,
-             ['Phát triển dịch vụ backend bằng Node.js',
-              'Viết kiểm thử tự động cho các API đã xây dựng',
-              'Làm việc trực tiếp với khách hàng nói tiếng Anh'],
-             ['Tiếng Anh đọc hiểu tài liệu kỹ thuật tốt',
-              'Biết JavaScript và Node.js',
-              'Hiểu về cơ sở dữ liệu quan hệ hoặc MongoDB']],
-
-            ['nashtech', 'Fresher Quality Engineer (Automation Test)', 'Kỹ thuật Phần mềm', true, 13,
-             ['Viết kịch bản kiểm thử tự động',
-              'Duy trì bộ kiểm thử hồi quy'],
-             ['Tốt nghiệp ngành CNTT',
-              'Có tư duy lập trình cơ bản',
-              'Tiếng Anh giao tiếp là lợi thế']],
-
-            ['savvycom', 'Thực tập sinh Lập trình Web Full-stack', 'Kỹ thuật Phần mềm', true, 16,
-             ['Tham gia phát triển sản phẩm trong lĩnh vực y tế số',
-              'Được kèm cặp 1-1 bởi kỹ sư cấp cao'],
-             ['Sinh viên năm cuối ngành CNTT',
-              'Biết ít nhất một framework backend và một framework frontend',
-              'Chủ động tìm hiểu công nghệ mới']],
-
-            ['savvycom', 'UI/UX Designer', 'Kỹ thuật Phần mềm', true, 7,
-             ['Thiết kế giao diện cho ứng dụng web và di động',
-              'Xây dựng hệ thống thiết kế dùng chung cho sản phẩm'],
-             ['Sử dụng thành thạo Figma',
-              'Có portfolio các sản phẩm đã thiết kế',
-              'Hiểu nguyên tắc thiết kế đáp ứng']],
-
-            ['vietmap', 'Kỹ sư Trắc địa - Bản đồ', 'Kỹ thuật Trắc địa - Bản đồ', true, 23,
-             ['Thực hiện đo đạc khảo sát địa hình phục vụ dự án hạ tầng',
+            // --- Thăng Long: Trắc địa - GIS - Đất đai ---
+            ['thanglong', 'Kỹ sư Trắc địa - Bản đồ', 'Kỹ thuật trắc địa - bản đồ', true, 23,
+             ['Đo đạc khảo sát địa hình phục vụ dự án hạ tầng',
               'Xử lý số liệu và biên tập bản đồ số',
               'Đi công tác tại các tỉnh phía Bắc theo dự án'],
-             ['Tốt nghiệp ngành Trắc địa - Bản đồ hoặc Kỹ thuật địa chất',
-              'Sử dụng thành thạo AutoCAD, MicroStation',
+             ['Tốt nghiệp ngành Kỹ thuật trắc địa - bản đồ',
+              'Thành thạo AutoCAD, MicroStation, máy toàn đạc/GNSS',
               'Có chứng chỉ hành nghề là lợi thế']],
 
-            ['vietmap', 'Chuyên viên GIS', 'Kỹ thuật Địa chất', true, 14,
-             ['Xây dựng và quản trị cơ sở dữ liệu không gian',
+            ['thanglong', 'Chuyên viên GIS - Địa tin học', 'Địa tin học', true, 14,
+             ['Xây dựng và quản trị cơ sở dữ liệu không gian (GIS)',
               'Phân tích dữ liệu địa lý phục vụ quy hoạch'],
-             ['Thành thạo ArcGIS hoặc QGIS',
-              'Hiểu về hệ tọa độ và phép chiếu bản đồ',
-              'Biết SQL cơ bản']],
+             ['Tốt nghiệp ngành Địa tin học hoặc Trắc địa - Bản đồ',
+              'Thành thạo ArcGIS hoặc QGIS',
+              'Hiểu về hệ tọa độ và phép chiếu bản đồ']],
 
-            // Đang chờ quản trị viên duyệt — để demo màn hình Kiểm duyệt tin
-            ['fpt', 'Kỹ sư Cầu nối (BrSE) thị trường Nhật Bản', 'Ngôn ngữ Nhật', false, 2,
-             ['Làm việc trực tiếp với khách hàng Nhật Bản',
-              'Chuyển hóa yêu cầu nghiệp vụ thành tài liệu cho đội phát triển'],
-             ['Tiếng Nhật N2 trở lên',
-              'Có kinh nghiệm lập trình từ 1 năm',
-              'Sẵn sàng công tác tại Nhật Bản']],
+            ['thanglong', 'Chuyên viên Quản lý đất đai', 'Quản lý đất đai', true, 10,
+             ['Lập hồ sơ địa chính, bản đồ địa chính',
+              'Hỗ trợ công tác đo đạc, cấp giấy chứng nhận'],
+             ['Tốt nghiệp ngành Quản lý đất đai',
+              'Biết MapInfo/GIS và nghiệp vụ địa chính',
+              'Cẩn thận, giao tiếp tốt']],
 
-            ['misa', 'Thực tập sinh Marketing sản phẩm phần mềm', 'Marketing', false, 1,
-             ['Hỗ trợ triển khai chiến dịch truyền thông sản phẩm',
-              'Viết nội dung cho website và mạng xã hội'],
-             ['Sinh viên năm 3, năm 4 ngành Marketing hoặc Truyền thông',
-              'Kỹ năng viết tốt',
-              'Biết dùng công cụ thiết kế cơ bản']],
+            // --- CONINCO: Xây dựng - Địa kỹ thuật - Quản lý xây dựng - Kinh doanh ---
+            ['coninco', 'Kỹ sư Xây dựng', 'Kỹ thuật xây dựng', true, 22,
+             ['Tham gia thiết kế, giám sát thi công công trình dân dụng/công nghiệp',
+              'Bóc tách khối lượng và lập hồ sơ kỹ thuật'],
+             ['Tốt nghiệp ngành Kỹ thuật xây dựng',
+              'Sử dụng AutoCAD, biết Revit/SAP2000 là lợi thế',
+              'Đọc hiểu bản vẽ kết cấu']],
 
-            ['rikkei', 'Kỹ sư Kiểm thử tự động (Automation Engineer)', 'Kỹ thuật Phần mềm', false, 3,
-             ['Xây dựng khung kiểm thử tự động cho sản phẩm web',
-              'Tích hợp bộ kiểm thử vào pipeline triển khai'],
-             ['Có kinh nghiệm kiểm thử tự động từ 1 năm',
-              'Biết Selenium hoặc Playwright',
-              'Hiểu về CI/CD']],
+            ['coninco', 'Kỹ sư Địa kỹ thuật công trình', 'Địa kỹ thuật xây dựng', true, 15,
+             ['Khảo sát địa chất công trình, thí nghiệm địa kỹ thuật',
+              'Phân tích ổn định nền móng'],
+             ['Tốt nghiệp ngành Địa kỹ thuật xây dựng',
+              'Biết phần mềm Plaxis là lợi thế',
+              'Sẵn sàng đi khảo sát hiện trường']],
+
+            ['coninco', 'Kỹ sư Quản lý xây dựng (QS)', 'Quản lý xây dựng', true, 19,
+             ['Lập dự toán, quản lý khối lượng và chi phí dự án',
+              'Theo dõi tiến độ và hồ sơ thanh quyết toán'],
+             ['Tốt nghiệp ngành Quản lý xây dựng',
+              'Thành thạo lập dự toán, Excel nâng cao',
+              'Tư duy mạch lạc, cẩn thận']],
+
+            ['coninco', 'Chuyên viên Kinh doanh - Phát triển dự án', 'Quản trị kinh doanh', true, 7,
+             ['Tìm kiếm, phát triển cơ hội hợp tác dự án tư vấn',
+              'Chuẩn bị hồ sơ năng lực và đấu thầu'],
+             ['Tốt nghiệp ngành Quản trị kinh doanh hoặc kỹ thuật',
+              'Kỹ năng giao tiếp, đàm phán tốt',
+              'Sử dụng tốt tin học văn phòng']],
+
+            // --- TN&MT: Môi trường - Quản lý tài nguyên ---
+            ['tnmt', 'Kỹ sư Môi trường', 'Kỹ thuật môi trường', true, 20,
+             ['Thực hiện quan trắc, lấy mẫu và phân tích môi trường',
+              'Tham gia lập báo cáo đánh giá tác động môi trường (ĐTM)'],
+             ['Tốt nghiệp ngành Kỹ thuật môi trường',
+              'Biết quy trình quan trắc, xử lý nước thải',
+              'Sẵn sàng đi hiện trường']],
+
+            ['tnmt', 'Chuyên viên Quản lý Tài nguyên & Môi trường', 'Quản lý tài nguyên và môi trường', true, 11,
+             ['Xây dựng, cập nhật cơ sở dữ liệu tài nguyên - môi trường',
+              'Hỗ trợ thẩm định hồ sơ môi trường'],
+             ['Tốt nghiệp ngành Quản lý tài nguyên và môi trường',
+              'Biết GIS là lợi thế',
+              'Kỹ năng phân tích và lập báo cáo tốt']],
+
+            // --- FPT / Viettel: CNTT - Khoa học dữ liệu - Tự động hoá ---
+            ['fpt', 'Fresher Developer (Java/.NET)', 'Công nghệ thông tin', true, 25,
+             ['Tham gia phát triển module phần mềm cho khách hàng trong và ngoài nước',
+              'Được đào tạo trước khi vào dự án chính thức'],
+             ['Sinh viên năm cuối hoặc đã tốt nghiệp ngành Công nghệ thông tin',
+              'Nắm lập trình hướng đối tượng và cơ sở dữ liệu',
+              'Tiếng Anh giao tiếp là lợi thế']],
+
+            ['fpt', 'Thực tập sinh Khoa học dữ liệu', 'Khoa học dữ liệu', true, 13,
+             ['Thu thập, làm sạch dữ liệu và xây dựng báo cáo trực quan',
+              'Hỗ trợ huấn luyện mô hình học máy cơ bản'],
+             ['Sinh viên năm cuối ngành Khoa học dữ liệu hoặc CNTT',
+              'Biết Python và SQL',
+              'Có kiến thức thống kê/Machine Learning cơ bản']],
+
+            ['viettel', 'Kỹ sư Điều khiển & Tự động hoá', 'Kỹ thuật điều khiển và tự động hoá', true, 16,
+             ['Thiết kế, lập trình hệ thống điều khiển tự động (PLC/SCADA)',
+              'Triển khai, vận hành thử tại hiện trường'],
+             ['Tốt nghiệp ngành Kỹ thuật điều khiển và tự động hoá',
+              'Biết lập trình PLC, SCADA',
+              'Có tư duy hệ thống, ham học hỏi']],
+
+            // --- Đang chờ quản trị viên duyệt — demo màn hình Kiểm duyệt tin ---
+            ['pvep', 'Kỹ sư Địa chất mỏ', 'Kỹ thuật địa chất', false, 2,
+             ['Nghiên cứu cấu trúc địa chất khu vực thăm dò',
+              'Lập bản đồ và mô hình địa chất'],
+             ['Tốt nghiệp ngành Kỹ thuật địa chất',
+              'Biết phần mềm mô hình địa chất là lợi thế',
+              'Sẵn sàng công tác thực địa']],
+
+            ['tnmt', 'Chuyên viên Quản lý tài nguyên khoáng sản', 'Quản lý tài nguyên khoáng sản', false, 1,
+             ['Thẩm định hồ sơ cấp phép thăm dò, khai thác khoáng sản',
+              'Theo dõi hoạt động khai thác theo giấy phép'],
+             ['Tốt nghiệp ngành Quản lý tài nguyên khoáng sản hoặc Địa chất',
+              'Nắm quy định pháp luật về khoáng sản',
+              'Kỹ năng soạn thảo văn bản tốt']],
+
+            ['fpt', 'Thực tập sinh Phát triển Web', 'Công nghệ thông tin', false, 3,
+             ['Phát triển giao diện và API cho ứng dụng web',
+              'Tham gia kiểm thử và sửa lỗi'],
+             ['Sinh viên năm 3, năm 4 ngành Công nghệ thông tin',
+              'Biết HTML/CSS, JavaScript',
+              'Chủ động, ham học hỏi']],
         ];
 
         $jobs = [];

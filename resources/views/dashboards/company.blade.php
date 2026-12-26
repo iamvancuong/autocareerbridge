@@ -1,30 +1,37 @@
 @extends('layouts.app')
 @section('content')
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2 class="text-dark mb-1">Dashboard - {{ auth()->user()->company->company_name ?? auth()->user()->name }}</h2>
-            <p class="text-muted mb-0 small">Tổng quan hoạt động tuyển dụng của bạn</p>
-        </div>
+    <div class="page-head p-4 mb-4">
+        <span class="section-eyebrow">Bảng điều khiển</span>
+        <h2 class="text-dark fw-bold mb-0 mt-1 h3">{{ auth()->user()->company->company_name ?? auth()->user()->name }}</h2>
+        <p class="text-muted mb-0 small">Tổng quan hoạt động tuyển dụng của bạn</p>
     </div>
 
     {{-- Stats --}}
     <div class="row g-3 mb-4">
-        <div class="col-md-3"><div class="glass-card p-4 border-start border-primary border-4">
-            <h3 class="text-dark mb-0">{{ $stats['total_jobs'] }}</h3>
-            <span class="text-muted small">Tin tuyển dụng</span>
+        <div class="col-md-3"><div class="glass-card p-4 hover-lift border-start border-primary border-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div><h3 class="text-dark fw-bold mb-0">{{ $stats['total_jobs'] }}</h3><span class="text-muted small">Tin tuyển dụng</span></div>
+                <i class="fa-solid fa-briefcase fa-2x text-primary opacity-25"></i>
+            </div>
         </div></div>
-        <div class="col-md-3"><div class="glass-card p-4 border-start border-warning border-4">
-            <h3 class="text-dark mb-0">{{ $stats['pending_jobs'] }}</h3>
-            <span class="text-muted small">Đang chờ duyệt</span>
+        <div class="col-md-3"><div class="glass-card p-4 hover-lift border-start border-warning border-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div><h3 class="text-dark fw-bold mb-0">{{ $stats['pending_jobs'] }}</h3><span class="text-muted small">Đang chờ duyệt</span></div>
+                <i class="fa-solid fa-hourglass-half fa-2x text-warning opacity-25"></i>
+            </div>
         </div></div>
-        <div class="col-md-3"><div class="glass-card p-4 border-start border-success border-4">
-            <h3 class="text-dark mb-0">{{ $stats['total_applications'] }}</h3>
-            <span class="text-muted small">Tổng ứng viên</span>
+        <div class="col-md-3"><div class="glass-card p-4 hover-lift border-start border-success border-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div><h3 class="text-dark fw-bold mb-0">{{ $stats['total_applications'] }}</h3><span class="text-muted small">Tổng ứng viên</span></div>
+                <i class="fa-solid fa-users fa-2x text-success opacity-25"></i>
+            </div>
         </div></div>
-        <div class="col-md-3"><div class="glass-card p-4 border-start border-info border-4">
-            <h3 class="text-dark mb-0">{{ $stats['collaborations'] }}</h3>
-            <span class="text-muted small">Trường đang hợp tác</span>
+        <div class="col-md-3"><div class="glass-card p-4 hover-lift border-start border-info border-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div><h3 class="text-dark fw-bold mb-0">{{ $stats['collaborations'] }}</h3><span class="text-muted small">Trường đang hợp tác</span></div>
+                <i class="fa-solid fa-handshake fa-2x text-info opacity-25"></i>
+            </div>
         </div></div>
     </div>
 

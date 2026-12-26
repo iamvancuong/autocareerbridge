@@ -17,14 +17,22 @@ class ProfileController extends Controller
             default => null,
         };
 
-        $universities = [];
-        $majors = [];
+        $universities = collect();
+        $universityMajors = [];   // [university_id => [{id, name}, ...]] cho dropdown ngành phụ thuộc trường
         if ($user->role === 'student') {
-            $universities = \App\Models\University::all();
-            $majors = \App\Models\Major::all();
+            // HUMG đứng đầu danh sách; mỗi trường chỉ kèm đúng các ngành mình đào tạo
+            // (pivot major_university) để sinh viên không chọn nhầm ngành ngoài trường.
+            $universities = \App\Models\University::with(['majors' => fn ($q) => $q->orderBy('name')])
+                ->orderBy('id')
+                ->get();
+            foreach ($universities as $uni) {
+                $universityMajors[$uni->id] = $uni->majors
+                    ->map(fn ($m) => ['id' => $m->id, 'name' => $m->name])
+                    ->values();
+            }
         }
 
-        return view('profile.show', compact('user', 'profile', 'universities', 'majors'));
+        return view('profile.show', compact('user', 'profile', 'universities', 'universityMajors'));
     }
 
     public function update(Request $request)

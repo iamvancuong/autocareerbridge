@@ -4,8 +4,12 @@
 <div class="container py-4">
     <div class="row justify-content-center">
         <div class="col-md-8">
+            <div class="page-head p-4 mb-4">
+                <span class="section-eyebrow">Chỉnh sửa tin</span>
+                <h2 class="text-dark fw-bold mb-0 mt-1 h3">Chỉnh sửa Tin Tuyển Dụng</h2>
+                <p class="text-muted mb-0 small">Cập nhật nội dung tin, tin sẽ chờ duyệt lại sau khi lưu</p>
+            </div>
             <div class="glass-card p-4">
-                <h3 class="mb-4">Chỉnh sửa Tin Tuyển Dụng</h3>
                 <form action="{{ route('company.jobs.update', $job->id) }}" method="POST">
                     @csrf
                     @method('PUT')

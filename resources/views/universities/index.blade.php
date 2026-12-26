@@ -2,8 +2,10 @@
 
 @section('content')
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Khám phá Trường Đại học</h2>
+    <div class="page-head p-4 mb-4">
+        <span class="section-eyebrow">Trường đại học</span>
+        <h2 class="text-dark fw-bold mb-0 mt-1 h3">Khám phá Trường Đại học</h2>
+        <p class="text-muted mb-0 small">Tìm kiếm và kết nối hợp tác với các trường đại học đào tạo ngành phù hợp.</p>
     </div>
 
     <!-- Search Form -->
@@ -22,7 +24,7 @@
     <div class="row g-4">
         @forelse($universities as $uni)
             <div class="col-md-6 col-lg-4">
-                <div class="glass-card p-4 h-100 d-flex flex-column">
+                <div class="glass-card hover-lift p-4 h-100 d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <h4 class="h5 mb-0 text-dark">{{ $uni->university_name }}</h4>
                         <i class="fa-solid fa-school text-primary fa-2x"></i>

@@ -1,8 +1,10 @@
 @extends('layouts.app')
 @section('content')
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="text-dark"><i class="fa-solid fa-chart-pie me-2 text-primary"></i>Báo cáo Thống kê</h2>
+    <div class="page-head p-4 mb-4">
+        <span class="section-eyebrow">Báo cáo</span>
+        <h2 class="text-dark fw-bold mb-0 mt-1 h3"><i class="fa-solid fa-chart-pie me-2 text-primary"></i>Báo cáo Thống kê</h2>
+        <p class="text-muted mb-0 small">Tổng quan tỷ lệ trạng thái CV, xu hướng nộp hồ sơ và tin tuyển dụng nổi bật</p>
     </div>
 
     <div class="row g-4">
@@ -43,11 +45,11 @@
 document.addEventListener('DOMContentLoaded', function() {
     // Colors
     const colors = {
-        primary: '#0d6efd',
-        success: '#198754',
-        warning: '#ffc107',
-        danger: '#dc3545',
-        info: '#0dcaf0'
+        primary: '#123a86',
+        success: '#10b981',
+        warning: '#e7a93b',
+        danger: '#94a3b8',
+        info: '#123a86'
     };
 
     // 1. Status Chart

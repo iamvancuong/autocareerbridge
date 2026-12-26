@@ -1,8 +1,11 @@
-# Auto Career Bridge
+# Cổng việc làm HUMG — Trường Đại học Mỏ - Địa chất
 
-Nền tảng kết nối Nhà trường – Sinh viên – Doanh nghiệp trong tuyển dụng và thực tập.
-Xây dựng bằng Laravel 12 (Blade + Bootstrap 5), MySQL 8, có tính năng chấm điểm
-độ phù hợp CV ↔ tin tuyển dụng bằng AI.
+Nền tảng kết nối **Nhà trường – Sinh viên – Doanh nghiệp** trong tuyển dụng và thực tập,
+định vị là cổng việc làm của **Trường Đại học Mỏ - Địa chất (HUMG)** (kiến trúc vẫn hỗ trợ
+đa-trường). Xây dựng bằng Laravel 12 (Blade + Bootstrap 5), MySQL 8, giao diện nhận diện
+HUMG (navy + gold), có tính năng chấm điểm độ phù hợp CV ↔ tin tuyển dụng bằng AI.
+
+> Phạm vi, dữ liệu thật và các thay đổi giao diện: xem [docs/PHAM-VI-HUMG.md](docs/PHAM-VI-HUMG.md).
 
 ## Cài đặt môi trường phát triển
 
@@ -25,16 +28,20 @@ php artisan serve
 
 ## Tài khoản demo
 
-Lệnh `--seed` nạp bộ dữ liệu trình diễn: 5 trường đại học và 8 doanh nghiệp khu vực
-Hà Nội, 42 sinh viên, 23 tin tuyển dụng và hơn 150 hồ sơ ứng tuyển đã được chấm điểm.
+Hệ thống phục vụ riêng **Trường Đại học Mỏ - Địa chất (HUMG)** (kiến trúc vẫn hỗ trợ
+nhiều trường, nhưng dữ liệu được dồn về HUMG). Lệnh `--seed` nạp danh mục **10 khoa / 47
+ngành đào tạo thật** của HUMG (theo tuyển sinh 2025) cùng bộ dữ liệu trình diễn: **1 trường
+(HUMG), 9 doanh nghiệp** đúng lĩnh vực (mỏ, dầu khí, trắc địa – GIS, xây dựng, môi trường,
+CNTT), **27 sinh viên** trải đều các khoa, **24 tin tuyển dụng** (3 tin chờ duyệt) và gần
+**100 hồ sơ ứng tuyển** đã được chấm điểm AI.
 **Mật khẩu của mọi tài khoản là `password`.**
 
 | Vai trò | Email | Ghi chú |
 |---|---|---|
 | Quản trị viên | `admin@demo.local` | Duyệt tin tuyển dụng và tài khoản tổ chức |
-| Doanh nghiệp | `hr.fpt@demo.local` | Còn có: `hr.viettel@`, `hr.misa@`, `hr.cmc@`, `hr.rikkei@`, `hr.nashtech@`, `hr.savvycom@`, `hr.thanglong@` |
-| Nhân viên tuyển dụng | `ts.fpt@demo.local` | Vai trò phụ `hiring`, dùng chung hồ sơ công ty |
-| Trường đại học | `humg@demo.local` | Còn có: `hust@`, `ptit@`, `uet@`, `tlu@` |
+| Doanh nghiệp | `hr.tkv@demo.local` | Còn có: `hr.pvep@`, `hr.pvd@`, `hr.thanglong@`, `hr.coninco@`, `hr.tnmt@`, `hr.fpt@`, `hr.viettel@` |
+| Nhân viên tuyển dụng | `ts.tkv@demo.local` | Vai trò phụ `hiring`, dùng chung hồ sơ công ty |
+| Trường đại học | `humg@demo.local` | Trường Đại học Mỏ - Địa chất |
 | Giáo vụ | `vp.humg@demo.local` | Vai trò phụ `academic_affairs` |
 | Sinh viên | `an.nv01@demo.local` | Email sinh theo mẫu `<tên>.<viết tắt><số thứ tự>@demo.local` |
 

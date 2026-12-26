@@ -59,6 +59,13 @@ class CollaborationUIController extends Controller
         $collaboration = Collaboration::findOrFail($id);
         $user = Auth::user();
 
+        // Chỉ bên liên quan tới quan hệ hợp tác này mới được duyệt/từ chối (chống IDOR).
+        $ownsAsCompany = $user->hasCompanyRole() && $user->active_company
+            && $collaboration->company_id === $user->active_company->id;
+        $ownsAsUniversity = $user->hasUniversityRole() && $user->active_university
+            && $collaboration->university_id === $user->active_university->id;
+        abort_unless($ownsAsCompany || $ownsAsUniversity, 403);
+
         if ($request->status == 'approved') {
             $service->approveRequest($collaboration);
             // Notify initiator
