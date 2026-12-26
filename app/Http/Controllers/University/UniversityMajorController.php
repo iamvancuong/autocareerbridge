@@ -4,6 +4,7 @@ namespace App\Http\Controllers\University;
 use App\Http\Controllers\Controller;
 use App\Models\Major;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class UniversityMajorController extends Controller
 {
@@ -35,9 +36,17 @@ class UniversityMajorController extends Controller
             return redirect()->route('profile.show')->with('error', 'Vui lòng cập nhật thông tin hồ sơ trường học trước khi quản lý ngành học.');
         }
 
-        $majors = $request->input('majors', []);
-        
-        $university->majors()->sync($majors);
+        // Không gửi mục nào nghĩa là trường bỏ chọn hết, nên không bắt buộc.
+        $data = $request->validate([
+            'majors' => 'array',
+            'majors.*' => 'integer|exists:majors,id',
+        ], [
+            'majors.*' => 'Danh sách ngành vừa thay đổi hoặc không hợp lệ. Vui lòng chọn lại.',
+        ]);
+
+        // sync() gỡ ngành cũ trước rồi mới thêm ngành mới. Nếu một ngành bị xóa đúng lúc
+        // này thì bước thêm sẽ lỗi, nên phải hoàn tác cả phần đã gỡ.
+        DB::transaction(fn () => $university->majors()->sync($data['majors'] ?? []));
         
         return redirect()->back()->with('success', 'Đã cập nhật danh sách chuyên ngành đào tạo.');
     }

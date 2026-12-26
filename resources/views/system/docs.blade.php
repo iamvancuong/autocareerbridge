@@ -464,7 +464,8 @@ FROM students WHERE university_id=? ORDER BY created_at DESC LIMIT 15 OFFSET 0;<
             <h4>Ngành đào tạo (N–N)</h4>
 <pre class="php">$allMajors = Major::all();
 $universityMajors = $university->majors->pluck('id')->toArray();
-$university->majors()->sync($majors);   // đồng bộ pivot major_university</pre>
+// mã ngành đã được kiểm tra tồn tại trước đó
+DB::transaction(fn () => $university->majors()->sync($majors));   // đồng bộ pivot major_university</pre>
             <h4>Workshop &amp; Nhân viên đào tạo</h4>
 <pre class="php">Workshop::where('university_id',$university->id)->latest()->get();
 AcademicAffair::where('university_id',$university->id)->with('user')->latest()->paginate(10);</pre>
