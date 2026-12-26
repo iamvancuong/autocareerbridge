@@ -38,7 +38,7 @@
                             </td>
                             <td class="text-end text-nowrap">
                                 <a href="{{ route('company.jobs.edit', $job->id) }}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen"></i></a>
-                                <form action="{{ route('company.jobs.destroy', $job->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa tin này?');">
+                                <form action="{{ route('company.jobs.destroy', $job->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Gỡ tin này? Hồ sơ đã nhận vẫn còn trong mục Ứng viên.');">
                                     @csrf
                                     @method('DELETE')
                                     <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>

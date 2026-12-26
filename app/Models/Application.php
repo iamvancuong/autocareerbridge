@@ -3,7 +3,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 class Application extends Model {
     protected $fillable = ['job_id', 'student_id', 'resume_id', 'consented_at', 'status', 'ai_score', 'ai_review', 'hr_feedback'];
-    public function job() { return $this->belongsTo(Job::class); }
+    /**
+     * Lấy cả tin đã gỡ (soft delete): hồ sơ đã nộp vẫn phải xem và quyết định được,
+     * nếu không hồ sơ chờ sẽ kẹt và chiếm mãi một lượt nộp của sinh viên.
+     */
+    public function job() { return $this->belongsTo(Job::class)->withTrashed(); }
     protected function casts(): array { return ['consented_at' => 'datetime']; }
     public function resume() { return $this->belongsTo(Resume::class); }
     public function student() { return $this->belongsTo(Student::class); }

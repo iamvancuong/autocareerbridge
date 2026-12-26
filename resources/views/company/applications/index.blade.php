@@ -56,7 +56,7 @@
                                 </div>
                             </div>
                         </td>
-                        <td>{{ $app->job->title }}</td>
+                        <td>{{ $app->job->title }}@if($app->job->trashed()) <span class="badge bg-secondary">Tin đã gỡ</span>@endif</td>
                         <td class="text-nowrap">
                             {{-- title giữ cả giờ phút để phân biệt các hồ sơ nộp cùng ngày. --}}
                             <span class="text-dark small" title="{{ $app->created_at->format('H:i:s d/m/Y') }}">{{ $app->created_at->format('d/m/Y') }}</span>

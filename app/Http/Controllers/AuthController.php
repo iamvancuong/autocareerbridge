@@ -8,9 +8,14 @@ use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
+    /** Số lần nhập sai liên tiếp trước khi phải chờ 60 giây. */
+    private const MAX_LOGIN_FAILURES = 5;
+
     /* ---- Mock helpers (kept for dev testing) ---- */
     public function mockLogin($role)
     {
@@ -32,7 +37,17 @@ class AuthController extends Controller
             'email' => 'required|email',
             'password' => 'required',
         ]);
+
+        // Đếm số lần SAI theo cặp email + IP. Không đếm theo riêng IP để nhiều người
+        // dùng chung mạng (phòng máy, buổi demo) không khóa lẫn nhau.
+        $throttleKey = 'login|' . Str::lower($credentials['email']) . '|' . $request->ip();
+        if (RateLimiter::tooManyAttempts($throttleKey, self::MAX_LOGIN_FAILURES)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+            return back()->with('error', "Bạn đã nhập sai quá nhiều lần. Vui lòng thử lại sau {$seconds} giây.")->withInput($request->only('email'));
+        }
+
         if (Auth::attempt($credentials)) {
+            RateLimiter::clear($throttleKey);
             $user = auth()->user();
             if (!$user->is_active) {
                 Auth::logout();
@@ -41,7 +56,8 @@ class AuthController extends Controller
             $request->session()->regenerate();
             return redirect()->route('dashboard');
         }
-        return back()->with('error', 'Email hoặc mật khẩu không đúng.')->withInput();
+        RateLimiter::hit($throttleKey, 60);
+        return back()->with('error', 'Email hoặc mật khẩu không đúng.')->withInput($request->only('email'));
     }
 
     public function logout(Request $request) { Auth::logout(); $request->session()->invalidate(); return redirect()->route('home'); }

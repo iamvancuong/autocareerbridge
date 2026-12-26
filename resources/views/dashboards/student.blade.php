@@ -54,12 +54,12 @@
                 <div class="py-2 border-bottom border-light">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            {{-- Tin đã bị doanh nghiệp gỡ (soft delete) thì quan hệ job trả về null;
-                                 khi đó không dựng liên kết vì trang chi tiết sẽ trả về 404. --}}
-                            @if($app->job)
+                            {{-- Tin đã bị doanh nghiệp gỡ (soft delete) thì không dựng liên kết vì
+                                 trang chi tiết sẽ trả về 404. --}}
+                            @if($app->job && !$app->job->trashed())
                             <a href="{{ route('jobs.show', $app->job->id) }}" class="d-block mb-0 text-dark small fw-semibold text-decoration-none hover-primary">{{ $app->job->title }}</a>
                             @else
-                            <p class="mb-0 text-muted small fw-semibold fst-italic">Tin tuyển dụng đã bị gỡ</p>
+                            <p class="mb-0 text-muted small fw-semibold fst-italic">{{ $app->job->title ?? 'Tin tuyển dụng' }} (tin đã bị gỡ)</p>
                             @endif
                             <span class="text-muted" style="font-size:0.75rem">{{ $app->job->company->company_name ?? '' }} · {{ $app->created_at->format('d/m/Y') }}</span>
                         </div>

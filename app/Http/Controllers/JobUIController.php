@@ -29,37 +29,23 @@ class JobUIController extends Controller
             $query->where('major_id', $majorId);
         }
 
-        $allJobs = $query->get();
         $majors = Major::all();
-
-        // Job Matching logic for Student
-        $matchedJobs = collect();
-        $otherJobs = collect();
         $partnerCompanyIds = [];
+        $studentMajorIdForView = null;
 
-        if (auth()->check() && auth()->user()->role == 'student' && auth()->user()->student) {
-            $student = auth()->user()->student;
-            $studentMajorId = $student->major_id;
-            
-            // Get partner companies
+        $student = auth()->user()?->role === 'student' ? auth()->user()->student : null;
+        if ($student) {
+            $studentMajorIdForView = $student->major_id;
             $partnerCompanyIds = \App\Models\Collaboration::where('university_id', $student->university_id)
                 ->where('status', 'approved')
                 ->pluck('company_id')->toArray();
 
-            foreach ($allJobs as $job) {
-                if ($job->major_id == $studentMajorId) {
-                    $matchedJobs->push($job);
-                } else {
-                    $otherJobs->push($job);
-                }
-            }
-            // Sort to show matched first
-            $jobs = $matchedJobs->merge($otherJobs);
-            $studentMajorIdForView = $studentMajorId;
-        } else {
-            $jobs = $allJobs;
-            $studentMajorIdForView = null;
+            // Tin đúng ngành lên đầu. Phải sắp xếp trong SQL, vì sắp xếp sau khi đã
+            // phân trang thì chỉ đúng trong phạm vi một trang.
+            $query->orderByRaw('CASE WHEN major_id = ? THEN 0 ELSE 1 END', [$student->major_id]);
         }
+
+        $jobs = $query->latest()->orderByDesc('id')->paginate(12)->withQueryString();
 
         return view('jobs.index', compact('jobs', 'majors', 'search', 'majorId', 'studentMajorIdForView', 'partnerCompanyIds'));
     }

@@ -141,7 +141,7 @@ Route::middleware('auth')->group(function () {
 
     // Company
     Route::prefix('company')->name('company.')->middleware('role:company,hiring')->group(function () {
-        Route::resource('jobs', CompanyJobController::class);
+        Route::resource('jobs', CompanyJobController::class)->except(['show']);
         Route::resource('applications', CompanyApplicationController::class)->only(['index', 'show', 'update']);
         Route::resource('hirings', HiringController::class)->only(['index', 'store', 'destroy']);
         Route::get('reports', [CompanyReportController::class, 'index'])->name('reports.index');
