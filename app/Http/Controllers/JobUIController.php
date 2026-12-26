@@ -16,7 +16,7 @@ class JobUIController extends Controller
         $search = $request->input('search');
         $majorId = $request->input('major_id');
 
-        $query = Job::with('company', 'major')->where('is_approved', true);
+        $query = Job::with('company', 'major')->open();
 
         if ($search) {
             $query->where(function ($q) use ($search) {
@@ -96,6 +96,10 @@ class JobUIController extends Controller
 
         if (!$job->is_approved) {
             return redirect()->back()->with('error', 'Tin tuyển dụng này chưa được duyệt nên chưa nhận hồ sơ.');
+        }
+
+        if ($job->isExpired()) {
+            return redirect()->back()->with('error', 'Tin tuyển dụng này đã hết hạn nộp hồ sơ.');
         }
 
         // Check if already applied

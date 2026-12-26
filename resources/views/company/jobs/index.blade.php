@@ -20,6 +20,7 @@
                     <tr class="text-muted small text-uppercase">
                         <th>Tiêu đề</th>
                         <th>Ngành</th>
+                        <th>Hạn nộp</th>
                         <th>Trạng thái</th>
                         <th class="text-end">Thao tác</th>
                     </tr>
@@ -29,8 +30,11 @@
                         <tr>
                             <td><strong class="text-dark">{{ $job->title }}</strong></td>
                             <td><span class="badge bg-navy-soft text-primary border">{{ $job->major->name }}</span></td>
+                            <td class="text-muted small">{{ $job->expires_at?->format('d/m/Y') ?? 'Không giới hạn' }}</td>
                             <td>
-                                @if($job->is_approved)
+                                @if($job->isExpired())
+                                    <span class="badge bg-secondary">Hết hạn</span>
+                                @elseif($job->is_approved)
                                     <span class="badge bg-success">Đã duyệt</span>
                                 @else
                                     <span class="badge bg-warning text-dark">Chờ duyệt</span>
@@ -47,7 +51,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="text-center py-4 text-muted">Bạn chưa đăng tin tuyển dụng nào.</td>
+                            <td colspan="5" class="text-center py-4 text-muted">Bạn chưa đăng tin tuyển dụng nào.</td>
                         </tr>
                     @endforelse
                 </tbody>

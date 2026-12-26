@@ -8,6 +8,7 @@ use App\Models\Resume;
 use App\Models\Application;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
 
 class ApplicationService
 {
@@ -80,7 +81,8 @@ class ApplicationService
     /** Số hồ sơ đang chờ nhà tuyển dụng phản hồi của một sinh viên. */
     public function pendingCount(Student $student): int
     {
-        return Application::where('student_id', $student->id)
+        return Application::active()
+                          ->where('student_id', $student->id)
                           ->where('status', 'pending')
                           ->count();
     }
@@ -92,6 +94,31 @@ class ApplicationService
     public function remainingQuota(Student $student): int
     {
         return max(0, $this->pendingLimit() - $this->pendingCount($student));
+    }
+
+    /**
+     * Rút hồ sơ đang chờ. Kiểm tra và ghi trong cùng một câu lệnh, để nếu nhà tuyển
+     * dụng ra quyết định cùng lúc thì chỉ một bên thành công.
+     */
+    public function withdraw(Application $application): bool
+    {
+        return Application::active()
+            ->whereKey($application->id)
+            ->where('status', 'pending')
+            ->update(['withdrawn_at' => now()]) === 1;
+    }
+
+    /** Giữ một lượt gọi AI trong hạn mức ngày; trả về false nếu đã hết. */
+    private function reserveDailyAiCall(Student $student): bool
+    {
+        $now = now(config('recruitment.timezone'));
+
+        return (bool) RateLimiter::attempt(
+            "ai-score|{$student->id}|{$now->toDateString()}",
+            (int) config('recruitment.max_daily_ai_calls'),
+            fn () => true,
+            (int) ceil(abs($now->diffInSeconds($now->copy()->endOfDay()))) + 1,
+        );
     }
 
     /**
@@ -145,6 +172,11 @@ class ApplicationService
                 return;
             }
 
+            if (!$this->reserveDailyAiCall($application->student)) {
+                $this->markEvaluationUnavailable($application, 'Đã đạt hạn mức chấm điểm AI trong ngày.');
+                return;
+            }
+
             $response = Http::connectTimeout(5)->timeout((int) config('services.openai.timeout'))->withHeaders([
                 'Authorization' => 'Bearer ' . $apiKey,
                 'Content-Type' => 'application/json',
@@ -160,6 +192,14 @@ class ApplicationService
             ]);
 
             if ($response->successful()) {
+                // Số token thật để tính chi phí; không ghi nội dung CV vào log.
+                Log::info('Lượt gọi AI chấm CV.', [
+                    'application_id' => $application->id,
+                    'model' => config('services.openai.model'),
+                    'prompt_tokens' => $response->json('usage.prompt_tokens'),
+                    'completion_tokens' => $response->json('usage.completion_tokens'),
+                ]);
+
                 $aiContent = (string) $response->json('choices.0.message.content');
                 $result = json_decode($aiContent, true);
                 $score = is_array($result) ? ($result['score'] ?? null) : null;

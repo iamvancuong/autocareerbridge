@@ -36,7 +36,8 @@ class CompanyJobController extends Controller
             'major_id' => 'required|exists:majors,id',
             'description' => 'required|string',
             'requirements' => 'required|string',
-        ]);
+            'expires_at' => 'nullable|date|after_or_equal:' . Job::today(),
+        ], $this->messages());
 
         $company = auth()->user()->active_company;
 
@@ -46,6 +47,7 @@ class CompanyJobController extends Controller
             'title' => $request->title,
             'description' => $request->description,
             'requirements' => $request->requirements,
+            'expires_at' => $request->expires_at,
             'is_approved' => false, // Require admin approval
         ]);
 
@@ -70,17 +72,27 @@ class CompanyJobController extends Controller
             'major_id' => 'required|exists:majors,id',
             'description' => 'required|string',
             'requirements' => 'required|string',
-        ]);
+            // Giữ nguyên hạn cũ thì cho qua, để tin quá hạn vẫn sửa được nội dung khác.
+            'expires_at' => $request->input('expires_at') === $job->expires_at?->toDateString()
+                ? 'nullable|date'
+                : 'nullable|date|after_or_equal:' . Job::today(),
+        ], $this->messages());
 
         $job->update([
             'title' => $request->title,
             'major_id' => $request->major_id,
             'description' => $request->description,
             'requirements' => $request->requirements,
+            'expires_at' => $request->expires_at,
             'is_approved' => false, // Reset approval on edit
         ]);
 
         return redirect()->route('company.jobs.index')->with('success', 'Cập nhật tin thành công. Đang chờ duyệt lại!');
+    }
+
+    private function messages(): array
+    {
+        return ['expires_at.after_or_equal' => 'Hạn nộp phải từ hôm nay trở đi.'];
     }
 
     /**

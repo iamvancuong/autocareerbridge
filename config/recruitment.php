@@ -22,4 +22,12 @@ return [
 
     'max_pending_applications' => (int) env('MAX_PENDING_APPLICATIONS', 5),
 
+    // Số lượt gọi AI tối đa cho mỗi sinh viên trong một ngày. Hạn mức hồ sơ chờ được
+    // hoàn lại khi nhà tuyển dụng xử lý, nên tự nó không chặn được tổng chi phí.
+    // Quá hạn mức này thì hồ sơ vẫn nộp được, chỉ không có điểm AI.
+    'max_daily_ai_calls' => (int) env('MAX_DAILY_AI_CALLS', 10),
+
+    // Mốc ngày dùng cho hạn nộp và hạn mức theo ngày (ứng dụng lưu giờ UTC).
+    'timezone' => 'Asia/Ho_Chi_Minh',
+
 ];

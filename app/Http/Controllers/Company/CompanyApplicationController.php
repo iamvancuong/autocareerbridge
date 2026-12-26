@@ -17,7 +17,7 @@ class CompanyApplicationController extends Controller
         $sort = $request->input('sort') === 'newest' ? 'newest' : 'ai_score';
 
         // Mọi đơn ứng tuyển vào các tin tuyển dụng của doanh nghiệp này
-        $baseQuery = fn() => Application::whereHas('job', function($q) use ($company) {
+        $baseQuery = fn() => Application::active()->whereHas('job', function($q) use ($company) {
             $q->where('company_id', $company->id);
         });
 
@@ -55,6 +55,9 @@ class CompanyApplicationController extends Controller
     {
         $company = auth()->user()->active_company;
         if ($application->job->company_id !== $company->id) abort(403);
+        if ($application->withdrawn_at) {
+            return redirect()->route('company.applications.index')->with('error', 'Ứng viên đã rút hồ sơ này.');
+        }
 
         $application->load('student.user', 'student.university', 'student.major', 'job', 'decisions.user', 'resume');
         
@@ -78,7 +81,10 @@ class CompanyApplicationController extends Controller
 
         // Cập nhật trạng thái và ghi nhật ký phải đi liền nhau: nếu chỉ một trong
         // hai thành công thì hồ sơ sẽ mang trạng thái không giải thích được.
-        \Illuminate\Support\Facades\DB::transaction(function () use ($application, $request, $actor, $previousStatus) {
+        $decided = \Illuminate\Support\Facades\DB::transaction(function () use ($application, $request, $actor, $previousStatus) {
+            // Khóa dòng rồi kiểm tra lại, phòng khi sinh viên rút hồ sơ cùng lúc.
+            if (!Application::active()->whereKey($application->id)->lockForUpdate()->first()) return false;
+
             $application->update([
                 'status' => $request->status,
                 'hr_feedback' => $request->hr_feedback
@@ -92,7 +98,13 @@ class CompanyApplicationController extends Controller
                 'status'          => $request->status,
                 'hr_feedback'     => $request->hr_feedback,
             ]);
+
+            return true;
         });
+
+        if (!$decided) {
+            return redirect()->route('company.applications.index')->with('error', 'Ứng viên đã rút hồ sơ này.');
+        }
 
         $jobTitle = $application->job->title;
         $companyName = auth()->user()->active_company->company_name;

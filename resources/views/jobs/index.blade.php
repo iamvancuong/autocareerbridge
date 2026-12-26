@@ -50,6 +50,9 @@
 
                     <h3 class="h5 fw-bold text-dark mb-2 clamp-2" style="min-height:2.7em;">{{ $job->title }}</h3>
                     <p class="text-muted small mb-2"><i class="fa-solid fa-building me-2 text-gold"></i>{{ $job->company->company_name ?? 'Doanh nghiệp' }}</p>
+                    @if($job->expires_at)
+                        <p class="text-muted small mb-2"><i class="fa-regular fa-calendar me-2 text-gold"></i>Hạn nộp: {{ $job->expires_at->format('d/m/Y') }}</p>
+                    @endif
                     <p class="text-muted small flex-grow-1 clamp-3">{{ Str::limit($job->plain_description, 120) }}</p>
 
                     <a href="{{ route('jobs.show', $job->id) }}" class="btn btn-outline-primary w-100 rounded-pill mt-2">

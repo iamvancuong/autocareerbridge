@@ -65,6 +65,13 @@
                         </div>
                         <span class="badge {{ $app->status_badge }}">{{ $app->status_label }}</span>
                     </div>
+                    @if($app->status === 'pending' && !$app->withdrawn_at)
+                    <form action="{{ route('student.applications.withdraw', $app) }}" method="POST" class="mt-1"
+                          onsubmit="return confirm('Rút hồ sơ này? Bạn sẽ KHÔNG nộp lại được vào vị trí này. Hệ thống không thu hồi được CV mà nhà tuyển dụng đã tải về.');">
+                        @csrf @method('PUT')
+                        <button class="btn btn-sm btn-link text-danger p-0">Rút hồ sơ</button>
+                    </form>
+                    @endif
                     @if($app->hr_feedback)
                     <div class="mt-2 p-2 bg-light rounded small text-muted border border-info" style="font-size: 0.8rem; white-space: pre-line;">
                         <strong><i class="fa-solid fa-comment-dots text-info me-1"></i>HR Nhận xét:</strong> {{ $app->hr_feedback }}

@@ -18,11 +18,11 @@ class UniversityReportController extends Controller
         // Stats
         $totalStudents = Student::where('university_id', $universityId)->count();
         
-        $totalApplications = Application::whereHas('student', function($q) use ($universityId) {
+        $totalApplications = Application::active()->whereHas('student', function($q) use ($universityId) {
             $q->where('university_id', $universityId);
         })->count();
 
-        $totalAccepted = Application::whereHas('student', function($q) use ($universityId) {
+        $totalAccepted = Application::active()->whereHas('student', function($q) use ($universityId) {
             $q->where('university_id', $universityId);
         })->where('status', 'accepted')->count();
 
@@ -38,7 +38,7 @@ class UniversityReportController extends Controller
         $majorCounts = $majorsData->map(fn($item) => $item->total)->toArray();
 
         // 2. Application Status Distribution
-        $statusData = Application::whereHas('student', function($q) use ($universityId) {
+        $statusData = Application::active()->whereHas('student', function($q) use ($universityId) {
             $q->where('university_id', $universityId);
         })
         ->selectRaw('status, count(*) as total')

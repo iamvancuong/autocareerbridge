@@ -16,7 +16,7 @@ class CompanyReportController extends Controller
         $company = auth()->user()->active_company;
         
         // 1. Status Distribution
-        $statusCounts = Application::whereHas('job', function($q) use ($company) {
+        $statusCounts = Application::active()->whereHas('job', function($q) use ($company) {
             $q->where('company_id', $company->id);
         })
         ->select('status', DB::raw('count(*) as total'))
@@ -33,7 +33,7 @@ class CompanyReportController extends Controller
 
         // 2. Applications Over Last 30 Days
         $thirtyDaysAgo = Carbon::now()->subDays(29)->startOfDay();
-        $dailyApps = Application::whereHas('job', function($q) use ($company) {
+        $dailyApps = Application::active()->whereHas('job', function($q) use ($company) {
             $q->where('company_id', $company->id);
         })
         ->where('created_at', '>=', $thirtyDaysAgo)
@@ -53,7 +53,7 @@ class CompanyReportController extends Controller
 
         // 3. Top Jobs by Applications
         $topJobs = Job::where('company_id', $company->id)
-            ->withCount('applications')
+            ->withCount(['applications' => fn ($q) => $q->active()])
             ->orderBy('applications_count', 'desc')
             ->take(5)
             ->get();

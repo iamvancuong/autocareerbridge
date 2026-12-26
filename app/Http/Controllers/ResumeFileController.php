@@ -24,7 +24,7 @@ class ResumeFileController extends Controller
         ]);
     }
 
-    /** Chỉ chủ CV và doanh nghiệp đã nhận chính CV đó qua một hồ sơ ứng tuyển. */
+    /** Chỉ chủ CV và doanh nghiệp đang giữ một hồ sơ chưa rút dùng chính CV đó. */
     private function canView(User $user, Resume $resume): bool
     {
         if ($user->role === 'student') {
@@ -33,7 +33,7 @@ class ResumeFileController extends Controller
 
         $companyId = $user->active_company?->id;
 
-        return $companyId && Application::where('resume_id', $resume->id)
+        return $companyId && Application::active()->where('resume_id', $resume->id)
             ->whereHas('job', fn ($q) => $q->where('company_id', $companyId))
             ->exists();
     }

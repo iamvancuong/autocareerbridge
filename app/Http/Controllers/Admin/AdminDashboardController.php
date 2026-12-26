@@ -17,7 +17,7 @@ class AdminDashboardController extends Controller
             'students' => User::where('role', 'student')->count(),
             'jobs_pending' => Job::where('is_approved', false)->count(),
             'jobs_approved' => Job::where('is_approved', true)->count(),
-            'applications' => Application::count(),
+            'applications' => Application::active()->count(),
             'collaborations' => Collaboration::where('status', 'approved')->count(),
             'pending_accounts' => User::where('is_active', false)->count(),
         ];

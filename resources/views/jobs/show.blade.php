@@ -17,6 +17,10 @@
                     @endif
                 </div>
                 
+                @if($job->expires_at)
+                    <p class="text-muted mb-0"><i class="fa-regular fa-calendar me-2"></i>Hạn nộp hồ sơ: {{ $job->expires_at->format('d/m/Y') }}</p>
+                @endif
+
                 <h5 class="mt-4 border-bottom border-secondary pb-2">Mô tả công việc</h5>
                 {{-- Nội dung soạn bằng CKEditor, đã được lọc bằng HTMLPurifier lúc lưu. --}}
                 <div class="text-muted">{!! $job->description !!}</div>
@@ -54,13 +58,21 @@
             <div class="glass-card p-4 sticky-top" style="top: 100px;">
                 <h4 class="mb-3">Ứng tuyển ngay</h4>
                 @if(auth()->check() && auth()->user()->role == 'student')
-                    @if(isset($application))
+                    @if($application?->withdrawn_at)
+                        <div class="alert alert-secondary border-0 text-center">
+                            Bạn đã rút hồ sơ khỏi vị trí này ngày {{ $application->withdrawn_at->timezone(config('recruitment.timezone'))->format('d/m/Y') }}. Mỗi vị trí chỉ nộp được một lần.
+                        </div>
+                    @elseif(isset($application))
                         <div class="alert alert-success border-0 bg-success bg-opacity-25 text-dark text-center">
                             <i class="fa-solid fa-circle-check me-2"></i> Bạn đã ứng tuyển vị trí này vào ngày {{ $application->created_at->format('d/m/Y') }}
                         </div>
                     @elseif(!$job->is_approved)
                         <div class="alert alert-warning border-0 bg-warning bg-opacity-25 text-dark mb-0">
                             <i class="fa-solid fa-hourglass-half me-2"></i>Tin đang chờ duyệt nên chưa nhận hồ sơ.
+                        </div>
+                    @elseif($job->isExpired())
+                        <div class="alert alert-secondary border-0 mb-0">
+                            <i class="fa-regular fa-calendar-xmark me-2"></i>Tin đã hết hạn nộp hồ sơ.
                         </div>
                     @elseif($remainingQuota === 0)
                         {{-- Đã đạt hạn mức: chặn ngay tại giao diện kèm giải thích, thay vì

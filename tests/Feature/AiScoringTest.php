@@ -104,4 +104,44 @@ class AiScoringTest extends TestCase
         $this->actingAs($application->student->user)->get(route('jobs.show', $application->job_id))->assertSee($label);
         $this->assertStringContainsString($label, (new NewApplicantMail($application))->render());
     }
+
+    /** N6 — Hết hạn mức ngày thì vẫn nhận hồ sơ nhưng không gọi AI nữa; hôm sau gọi lại được. */
+    public function test_daily_limit_stops_ai_calls_but_not_applications(): void
+    {
+        config(['recruitment.max_daily_ai_calls' => 2]);
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-09-10 03:00', 'UTC'));
+        Http::fake(['ai.test/*' => Http::response($this->reply('{"score": 70, "review": "ok"}'))]);
+        $student = $this->makeStudent();
+        $resume = $this->makeResume($student);
+        $company = $this->makeCompany();
+        $apply = fn () => app(ApplicationService::class)->apply($student, $this->makeJob($company), $resume)->fresh();
+
+        $this->assertNotNull($apply()->ai_score);
+        $this->assertNotNull($apply()->ai_score);
+        $third = $apply();
+
+        $this->assertNull($third->ai_score);
+        $this->assertStringContainsString('hạn mức chấm điểm AI', $third->ai_review);
+        Http::assertSentCount(2);
+
+        // Sinh viên khác có hạn mức riêng.
+        $this->assertNotNull($this->applyOnce()->ai_score);
+
+        $this->travel(1)->days();
+        $this->assertNotNull($apply()->ai_score);
+    }
+
+    public function test_token_usage_is_logged_without_cv_content(): void
+    {
+        \Illuminate\Support\Facades\Log::spy();
+        Http::fake(['ai.test/*' => Http::response($this->reply('{"score": 70, "review": "ok"}') + ['usage' => ['prompt_tokens' => 321, 'completion_tokens' => 45]])]);
+
+        $this->applyOnce(['content' => 'BI-MAT']);
+
+        \Illuminate\Support\Facades\Log::shouldHaveReceived('info')->withArgs(
+            fn ($message, $context = []) => ($context['prompt_tokens'] ?? null) === 321
+                && $context['completion_tokens'] === 45
+                && ! str_contains(json_encode($context), 'BI-MAT')
+        );
+    }
 }

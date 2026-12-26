@@ -25,6 +25,11 @@
                         </select>
                     </div>
                     <div class="mb-3">
+                        <label class="form-label text-muted" for="expires_at">Hạn nộp hồ sơ (không bắt buộc)</label>
+                        <input type="date" name="expires_at" id="expires_at" class="form-control form-control-glass" value="{{ old('expires_at') }}" min="{{ \App\Models\Job::today() }}">
+                        <small class="text-muted">Hết ngày này tin tự ngừng nhận hồ sơ. Để trống nếu không giới hạn.</small>
+                    </div>
+                    <div class="mb-3">
                         <label class="form-label text-muted">Mô tả công việc</label>
                         <textarea name="description" rows="5" class="form-control form-control-glass rich-editor" required></textarea>
                     </div>

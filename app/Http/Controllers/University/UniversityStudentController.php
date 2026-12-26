@@ -33,7 +33,7 @@ class UniversityStudentController extends Controller
                 });
             })
             ->with(['user', 'major.field'])
-            ->withCount(['resumes', 'applications'])
+            ->withCount(['resumes', 'applications' => fn ($q) => $q->active()])
             ->latest()
             ->paginate(15)
             ->withQueryString();

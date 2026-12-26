@@ -10,7 +10,7 @@ class HomeController extends Controller
     public function index()
     {
         $featuredJobs = Job::with('company', 'major')
-            ->where('is_approved', true)
+            ->open()
             ->latest()
             ->take(3)
             ->get();
@@ -34,13 +34,13 @@ class HomeController extends Controller
             $stats = [
                 'total_jobs' => \App\Models\Job::where('company_id', $company->id)->count(),
                 'pending_jobs' => \App\Models\Job::where('company_id', $company->id)->where('is_approved', false)->count(),
-                'total_applications' => \App\Models\Application::whereHas('job', function($q) use ($company) {
+                'total_applications' => \App\Models\Application::active()->whereHas('job', function($q) use ($company) {
                     $q->where('company_id', $company->id);
                 })->count(),
                 'collaborations' => \App\Models\Collaboration::where('company_id', $company->id)->where('status', 'approved')->count(),
             ];
             $recentJobs = \App\Models\Job::where('company_id', $company->id)->latest()->take(5)->get();
-            $recentApps = \App\Models\Application::whereHas('job', function($q) use ($company) {
+            $recentApps = \App\Models\Application::active()->whereHas('job', function($q) use ($company) {
                     $q->where('company_id', $company->id);
                 })->with('student.user', 'job')->latest()->take(5)->get();
             return view('dashboards.company', compact('stats', 'recentJobs', 'recentApps'));
@@ -64,14 +64,14 @@ class HomeController extends Controller
             $applications = \App\Models\Application::where('student_id', $student->id)->with('job.company')->latest()->get();
             $stats = [
                 'total_apps' => $applications->count(),
-                'pending' => $applications->where('status', 'pending')->count(),
+                'pending' => $applications->where('status', 'pending')->whereNull('withdrawn_at')->count(),
                 'accepted' => $applications->where('status', 'accepted')->count(),
                 'resumes' => \App\Models\Resume::where('student_id', $student->id)->count(),
                 // Hạn mức hồ sơ được phép chờ cùng lúc, để sinh viên biết còn nộp
                 // được bao nhiêu mà không phải đếm thủ công.
                 'pending_limit' => app(\App\Services\ApplicationService::class)->pendingLimit(),
             ];
-            $suggestedJobs = \App\Models\Job::where('major_id', $student->major_id)->where('is_approved', true)->with('company')->latest()->take(5)->get();
+            $suggestedJobs = \App\Models\Job::where('major_id', $student->major_id)->open()->with('company')->latest()->take(5)->get();
             return view('dashboards.student', compact('stats', 'applications', 'suggestedJobs'));
         }
         

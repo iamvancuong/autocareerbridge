@@ -137,6 +137,7 @@ Route::middleware('auth')->group(function () {
     Route::prefix('student')->name('student.')->middleware('role:student')->group(function () {
         Route::resource('resumes', StudentResumeController::class)->only(['index', 'store', 'destroy']);
         Route::put('resumes/{resume}/set-default', [StudentResumeController::class, 'setDefault'])->name('resumes.setDefault');
+        Route::put('applications/{application}/withdraw', [\App\Http\Controllers\Student\StudentApplicationController::class, 'withdraw'])->name('applications.withdraw');
     });
 
     // Company
