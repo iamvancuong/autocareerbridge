@@ -59,7 +59,7 @@ class StudentResumeController extends Controller
         $extension = strtolower($file->getClientOriginalExtension());
 
         if ($extension !== 'pdf') {
-            return "[Chưa trích xuất được nội dung] Hệ thống hiện chỉ đọc được tệp PDF, "
+            return Resume::UNREADABLE . " Hệ thống hiện chỉ đọc được tệp PDF, "
                  . "tệp tải lên có định dạng .{$extension}. Vui lòng xem trực tiếp tệp CV đính kèm.";
         }
 
@@ -68,7 +68,7 @@ class StudentResumeController extends Controller
             $text = trim(preg_replace('/\s+/u', ' ', $text));
 
             if ($text === '') {
-                return '[Chưa trích xuất được nội dung] Tệp PDF không chứa lớp văn bản '
+                return Resume::UNREADABLE . ' Tệp PDF không chứa lớp văn bản '
                      . '(có thể là bản scan thành ảnh). Vui lòng xem trực tiếp tệp CV đính kèm.';
             }
 
@@ -80,7 +80,7 @@ class StudentResumeController extends Controller
                 'error' => $e->getMessage(),
             ]);
 
-            return '[Chưa trích xuất được nội dung] Không đọc được tệp PDF này. '
+            return Resume::UNREADABLE . ' Không đọc được tệp PDF này. '
                  . 'Vui lòng xem trực tiếp tệp CV đính kèm.';
         }
     }

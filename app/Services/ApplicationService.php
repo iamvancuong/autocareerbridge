@@ -126,6 +126,12 @@ class ApplicationService
      */
     public function evaluateWithAI(Application $application, Resume $resume): void
     {
+        // Không có văn bản của CV thì điểm nào cũng vô nghĩa: không gọi AI, không trừ hạn mức.
+        if (!$resume->hasReadableContent()) {
+            $this->markEvaluationUnavailable($application, 'Không đọc được nội dung CV (chỉ đọc được tệp PDF có lớp văn bản).');
+            return;
+        }
+
         $job = $application->job;
 
         // Mô tả công việc được soạn bằng CKEditor nên chứa thẻ HTML. Bỏ thẻ đi
