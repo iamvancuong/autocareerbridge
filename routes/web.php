@@ -130,6 +130,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/collaborations', [CollaborationUIController::class, 'store'])->name('collaborations.store');
     Route::put('/collaborations/{id}', [CollaborationUIController::class, 'update'])->name('collaborations.update');
 
+    // Tệp CV: mở cho chủ CV và doanh nghiệp đã nhận CV đó
+    Route::get('/resumes/{resume}/file', \App\Http\Controllers\ResumeFileController::class)->name('resumes.file');
+
     // Student
     Route::prefix('student')->name('student.')->middleware('role:student')->group(function () {
         Route::resource('resumes', StudentResumeController::class)->only(['index', 'store', 'destroy']);

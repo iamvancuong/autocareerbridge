@@ -18,6 +18,8 @@ return [
         'key' => env('OPENAI_API_KEY'),
         'base' => env('OPENAI_API_BASE', 'https://api.openai.com/v1'),
         'model' => env('OPENAI_MODEL', 'gpt-3.5-turbo'),
+        // Gọi đồng bộ trong lúc sinh viên chờ nên phải có trần thời gian (giây).
+        'timeout' => env('OPENAI_TIMEOUT', 30),
     ],
 
     'postmark' => [

@@ -63,7 +63,7 @@
                             <small class="text-muted d-block" style="font-size:0.72rem">{{ $app->created_at->diffForHumans() }}</small>
                         </td>
                         <td>
-                            @if($app->ai_score)
+                            @if(!is_null($app->ai_score))
                                 <span class="badge {{ $app->ai_score > 70 ? 'bg-success' : 'bg-warning text-dark' }} p-2"><i class="fa-solid fa-robot me-1"></i>{{ $app->ai_score }}/100</span>
                             @else
                                 <span class="badge bg-navy-soft text-muted border p-2">Chưa phân tích</span>
@@ -84,6 +84,7 @@
                 </tbody>
             </table>
         </div>
+        @include('partials.ai-disclaimer')
         <div class="mt-4">{{ $applications->links('pagination::bootstrap-5') }}</div>
     </div>
 </div>

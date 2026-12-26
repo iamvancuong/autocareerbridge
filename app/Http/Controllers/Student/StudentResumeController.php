@@ -28,7 +28,7 @@ class StudentResumeController extends Controller
 
         $file = $request->file('cv_file');
         $originalName = $file->getClientOriginalName();
-        $path = $file->store('resumes', 'public');
+        $path = $file->store('resumes', Resume::DISK);
         $isDefault = $request->has('is_default');
 
         if ($isDefault) {
@@ -99,7 +99,7 @@ class StudentResumeController extends Controller
     {
         if ($resume->student_id !== auth()->user()->student->id) abort(403);
         
-        Storage::disk('public')->delete($resume->file_path);
+        Storage::disk(Resume::DISK)->delete($resume->file_path);
         $resume->delete();
         
         return redirect()->back()->with('success', 'Đã xóa CV.');

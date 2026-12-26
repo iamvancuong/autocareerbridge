@@ -56,12 +56,10 @@ class CompanyApplicationController extends Controller
         $company = auth()->user()->active_company;
         if ($application->job->company_id !== $company->id) abort(403);
 
-        $application->load('student.user', 'student.university', 'student.major', 'job', 'decisions.user');
+        $application->load('student.user', 'student.university', 'student.major', 'job', 'decisions.user', 'resume');
         
-        // Find the resume the student used to apply. For now, assume default resume.
-        $resume = \App\Models\Resume::where('student_id', $application->student_id)
-            ->where('is_default', true)->first() 
-            ?? \App\Models\Resume::where('student_id', $application->student_id)->latest()->first();
+        // Đúng CV đã nộp (cũng là CV AI đã chấm); null nếu sinh viên đã xóa CV đó.
+        $resume = $application->resume;
 
         return view('company.applications.show', compact('application', 'resume'));
     }

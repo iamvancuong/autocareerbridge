@@ -440,7 +440,7 @@ class DemoDataSeeder extends Seeder
         ];
 
         $skillIds = Skill::pluck('id', 'name')->all();
-        Storage::disk('public')->makeDirectory('resumes');
+        Storage::disk(Resume::DISK)->makeDirectory('resumes');
 
         $students = [];
         foreach ($rows as $i => [$name, $uniKey, $majorName, $code, $gpa, $skills]) {
@@ -483,7 +483,7 @@ class DemoDataSeeder extends Seeder
     private function makeResume(Student $st, string $name, string $major, string $uniName, float $gpa, array $skills): void
     {
         $file = 'resumes/cv_' . $st->student_code . '_' . Str::random(8) . '.pdf';
-        Storage::disk('public')->put($file, $this->buildPdf($name, $major, $uniName, $gpa, $skills));
+        Storage::disk(Resume::DISK)->put($file, $this->buildPdf($name, $major, $uniName, $gpa, $skills));
 
         $content = "HỒ SƠ ỨNG VIÊN\n"
             . "Họ và tên: {$name}\n"
@@ -860,6 +860,7 @@ class DemoDataSeeder extends Seeder
                 Application::create([
                     'job_id'      => $job->id,
                     'student_id'  => $st->id,
+                    'resume_id'   => $st->resumes()->where('is_default', true)->value('id'),
                     'status'      => $status,
                     'ai_score'    => $unscored ? null : $score,
                     'ai_review'   => $unscored

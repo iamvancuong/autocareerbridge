@@ -118,6 +118,11 @@ class JobUIController extends Controller
             return redirect()->back()->with('error', 'Bạn đã nộp đơn vào vị trí này rồi!');
         }
 
+        // Phải có đồng ý trước khi CV được chuyển cho doanh nghiệp và dịch vụ AI.
+        $request->validate(['consent' => 'accepted'], [
+            'consent.accepted' => 'Bạn cần đồng ý cho xử lý dữ liệu CV trước khi ứng tuyển.',
+        ]);
+
         // Use student's default CV
         $resume = Resume::where('student_id', $student->id)->where('is_default', true)->first()
             ?? Resume::where('student_id', $student->id)->latest()->first();
@@ -127,7 +132,7 @@ class JobUIController extends Controller
         }
 
         try {
-            $application = $applicationService->apply($student, $job, $resume);
+            $application = $applicationService->apply($student, $job, $resume, now());
 
             // Notify the company
             $notifService->send(

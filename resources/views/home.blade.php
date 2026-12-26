@@ -137,7 +137,7 @@
                 <div class="position-absolute bottom-0 start-0 bg-white p-3 rounded-4 shadow-lg m-3 d-none d-md-block">
                     <div class="d-flex align-items-center gap-3">
                         <div class="bg-gold-soft p-3 rounded-circle text-gold"><i class="fa-solid fa-robot fa-lg"></i></div>
-                        <div><h5 class="mb-0 fw-bold text-dark">AI chấm CV</h5><span class="text-muted small">Sàng lọc hồ sơ tự động</span></div>
+                        <div><h5 class="mb-0 fw-bold text-dark">AI chấm CV</h5><span class="text-muted small">Điểm gợi ý để tham khảo</span></div>
                     </div>
                 </div>
             </div>

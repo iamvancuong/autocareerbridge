@@ -11,16 +11,20 @@ use Illuminate\Support\Facades\Log;
 
 class ApplicationService
 {
+    public function __construct(private CvRedactor $redactor = new CvRedactor) {}
+
     /**
      * Student applies for a job with a specific resume
+     *
+     * @param \DateTimeInterface|null $consentedAt Thời điểm sinh viên đồng ý xử lý dữ liệu CV.
      */
-    public function apply(Student $student, Job $job, Resume $resume): Application
+    public function apply(Student $student, Job $job, Resume $resume, ?\DateTimeInterface $consentedAt = null): Application
     {
         // Việc kiểm tra điều kiện và tạo hồ sơ phải nằm trong cùng một giao dịch,
         // nếu không hai request song song đều đọc ra "chưa đạt hạn mức" rồi cùng
         // ghi. Lời gọi dịch vụ AI được đặt NGOÀI giao dịch vì đó là lời gọi mạng
         // kéo dài, không được phép giữ khóa cơ sở dữ liệu trong lúc chờ.
-        $application = \Illuminate\Support\Facades\DB::transaction(function () use ($student, $job) {
+        $application = \Illuminate\Support\Facades\DB::transaction(function () use ($student, $job, $resume, $consentedAt) {
             // Khóa bản ghi sinh viên để mọi lượt nộp của cùng một sinh viên phải
             // xếp hàng lần lượt.
             Student::whereKey($student->id)->lockForUpdate()->first();
@@ -47,6 +51,8 @@ class ApplicationService
                 return Application::create([
                     'student_id' => $student->id,
                     'job_id' => $job->id,
+                    'resume_id' => $resume->id,
+                    'consented_at' => $consentedAt,
                     'status' => 'pending',
                 ]);
             } catch (\Illuminate\Database\QueryException $e) {
@@ -100,6 +106,18 @@ class ApplicationService
         $jobDescription  = $job->plain_description;
         $jobRequirements = $job->plain_requirements;
 
+        try {
+            $cvText = $this->redactor->redact(
+                (string) $resume->content,
+                $resume->student?->user?->name,
+                $resume->student?->student_code,
+            );
+        } catch (\RuntimeException $e) {
+            Log::warning($e->getMessage(), ['application_id' => $application->id]);
+            $this->markEvaluationUnavailable($application, 'Không xử lý được nội dung CV.');
+            return;
+        }
+
         $prompt = "Bạn là một chuyên gia Tuyển dụng (HR) và Hệ thống ATS (Applicant Tracking System) khắt khe và công tâm.\n\n" .
                   "Nhiệm vụ của bạn là đánh giá mức độ phù hợp của Ứng viên so với công việc dựa trên HỒ SƠ (CV) của họ và YÊU CẦU CÔNG VIỆC.\n\n" .
                   "--- THÔNG TIN CÔNG VIỆC ---\n" .
@@ -107,7 +125,7 @@ class ApplicationService
                   "- Mô tả: {$jobDescription}\n" .
                   "- Yêu cầu bắt buộc: {$jobRequirements}\n\n" .
                   "--- HỒ SƠ ỨNG VIÊN (CV) ---\n" .
-                  "{$resume->content}\n\n" .
+                  "{$cvText}\n\n" .
                   "--- HƯỚNG DẪN ĐÁNH GIÁ ---\n" .
                   "1. Đối chiếu sát sao các kỹ năng, kinh nghiệm trong CV với 'Yêu cầu bắt buộc' của công việc.\n" .
                   "2. Chỉ chấm điểm cao (trên 80) nếu ứng viên thực sự có các kỹ năng hoặc kinh nghiệm cốt lõi được yêu cầu.\n" .
@@ -127,7 +145,7 @@ class ApplicationService
                 return;
             }
 
-            $response = Http::withHeaders([
+            $response = Http::connectTimeout(5)->timeout((int) config('services.openai.timeout'))->withHeaders([
                 'Authorization' => 'Bearer ' . $apiKey,
                 'Content-Type' => 'application/json',
                 'HTTP-Referer' => config('app.url'), // OpenRouter requirement
@@ -142,18 +160,19 @@ class ApplicationService
             ]);
 
             if ($response->successful()) {
-                $data = $response->json();
-                $aiContent = $data['choices'][0]['message']['content'];
-                
+                $aiContent = (string) $response->json('choices.0.message.content');
                 $result = json_decode($aiContent, true);
-                
-                if (json_last_error() === JSON_ERROR_NONE && isset($result['score']) && isset($result['review'])) {
+                $score = is_array($result) ? ($result['score'] ?? null) : null;
+                $review = is_array($result) ? ($result['review'] ?? null) : null;
+
+                // Điểm ngoài thang 0–100 là kết quả sai, không cắt gọt cho vừa thang.
+                if (is_numeric($score) && $score >= 0 && $score <= 100 && is_string($review) && trim($review) !== '') {
                     $application->update([
-                        'ai_score' => $result['score'],
-                        'ai_review' => $result['review'],
+                        'ai_score' => (int) round($score),
+                        'ai_review' => $review,
                     ]);
                 } else {
-                    Log::error('OpenAI response was not valid JSON.', ['content' => $aiContent]);
+                    Log::error('Kết quả AI không đúng định dạng.', ['application_id' => $application->id, 'content' => $aiContent]);
                     $this->markEvaluationUnavailable($application, 'Dịch vụ AI trả về dữ liệu không hợp lệ.');
                 }
             } else {

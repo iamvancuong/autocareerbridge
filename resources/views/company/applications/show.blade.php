@@ -28,7 +28,8 @@
                     <h1 class="display-1 fw-bold mb-0 {{ ($application->ai_score ?? 0) > 70 ? 'text-success' : 'text-primary' }}">{{ $application->ai_score ?? '--' }}</h1>
                     <span class="text-muted">/ 100 Điểm</span>
                 </div>
-                <div class="alert bg-light text-dark border border-secondary small shadow-sm">
+                @include('partials.ai-disclaimer')
+                <div class="alert mt-3 bg-light text-dark border border-secondary small shadow-sm">
                     {!! nl2br(e($application->ai_review ?? 'Chưa có dữ liệu phân tích từ AI.')) !!}
                 </div>
             </div>
@@ -52,17 +53,20 @@
         <!-- Right: PDF Viewer Mock -->
         <div class="col-lg-8">
             <div class="glass-card p-4 h-100 d-flex flex-column">
-                <h5 class="border-bottom border-secondary pb-2 mb-4 text-dark"><i class="fa-regular fa-file-pdf text-danger me-2"></i>Hồ sơ ứng viên ({{ $resume->original_name ?? 'CV_Document.pdf' }})</h5>
+                <h5 class="border-bottom border-secondary pb-2 mb-4 text-dark"><i class="fa-regular fa-file-pdf text-danger me-2"></i>Hồ sơ ứng viên ({{ $resume->original_name ?? 'không còn tệp' }})</h5>
                 
                 <div class="bg-light flex-grow-1 rounded d-flex flex-column align-items-center justify-content-center text-muted" style="min-height: 500px; border: 1px dashed #475569;">
-                    @if($resume && file_exists(storage_path('app/public/' . $resume->file_path)))
-                        <iframe src="{{ Storage::url($resume->file_path) }}" width="100%" height="600px" style="border: none;"></iframe>
+                    @if($resume?->fileExists())
+                        @if(strtolower(pathinfo($resume->file_path, PATHINFO_EXTENSION)) === 'pdf')
+                            <iframe src="{{ route('resumes.file', $resume) }}" title="CV ứng viên" width="100%" height="600px" style="border: none;"></iframe>
+                        @else
+                            <i class="fa-solid fa-file-word fa-4x mb-3 opacity-50"></i>
+                            <p>Trình duyệt không xem trước được tệp Word, vui lòng tải về.</p>
+                        @endif
+                        <a href="{{ route('resumes.file', $resume) }}" target="_blank" class="btn btn-sm btn-outline-primary mt-3"><i class="fa-solid fa-download me-2"></i>Mở / tải CV</a>
                     @else
                         <i class="fa-solid fa-file-pdf fa-4x mb-3 opacity-50"></i>
-                        <p>Không tìm thấy file CV đính kèm.</p>
-                    @endif
-                    @if($resume)
-                        <a href="{{ Storage::url($resume->file_path) }}" target="_blank" class="btn btn-sm btn-outline-primary mt-3"><i class="fa-solid fa-download me-2"></i>Tải CV Về máy</a>
+                        <p>{{ $resume ? 'Không tìm thấy file CV đính kèm.' : 'Ứng viên đã xóa CV này khỏi hệ thống.' }}</p>
                     @endif
                 </div>
             </div>

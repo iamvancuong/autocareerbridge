@@ -30,14 +30,14 @@
                     <p class="text-muted text-center small mb-3">Tải lên: {{ $resume->created_at->format('d/m/Y') }}</p>
                     
                     <div class="d-flex justify-content-center gap-2 mt-auto">
-                        <a href="{{ Storage::url($resume->file_path) }}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-eye"></i> Xem</a>
+                        <a href="{{ route('resumes.file', $resume) }}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-eye"></i> Xem</a>
                         @if(!$resume->is_default)
                             <form action="{{ route('student.resumes.setDefault', $resume->id) }}" method="POST" class="d-inline">
                                 @csrf @method('PUT')
                                 <button type="submit" class="btn btn-sm btn-outline-success" title="Đặt làm mặc định"><i class="fa-solid fa-check"></i></button>
                             </form>
                         @endif
-                        <form action="{{ route('student.resumes.destroy', $resume->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Xác nhận xóa CV này?');">
+                        <form action="{{ route('student.resumes.destroy', $resume->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Xóa CV này? Nhà tuyển dụng đã nhận CV sẽ không mở được trên hệ thống nữa, nhưng hệ thống không thu hồi được bản họ đã tải về.');">
                             @csrf @method('DELETE')
                             <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
                         </form>
@@ -76,6 +76,10 @@
                         <input name="is_default" class="form-check-input" type="checkbox" id="is_default" value="1" checked>
                         <label class="form-check-label" for="is_default">Đặt làm CV mặc định</label>
                     </div>
+                    <p class="text-muted small">
+                        <i class="fa-solid fa-shield-halved me-1"></i>CV được lưu ở vùng riêng tư. Chỉ bạn và doanh nghiệp bạn
+                        nộp hồ sơ mới mở được. Khi ứng tuyển, bạn sẽ được hỏi ý kiến trước khi CV được gửi đi.
+                    </p>
                     <button type="submit" class="btn btn-gradient w-100">Tải lên</button>
                 </form>
             </div>
