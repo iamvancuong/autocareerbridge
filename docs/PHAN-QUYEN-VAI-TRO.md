@@ -12,7 +12,7 @@ Danh sách vai trò được khai báo cứng ở tầng cơ sở dữ liệu:
 ```php
 $table->enum('role', ['admin', 'company', 'university', 'student', 'hiring', 'academic_affairs']);
 ```
-📍 `database/migrations/0001_01_01_000000_create_users_table.php:14`
+📍 `database/migrations/0001_01_01_000000_create_users_table.php:17`
 
 | Vai trò | Tên tiếng Việt | Ai tạo ra | Cần Admin duyệt? | Bảng hồ sơ đi kèm |
 |---|---|---|---|---|
@@ -28,10 +28,10 @@ $table->enum('role', ['admin', 'company', 'university', 'student', 'hiring', 'ac
 ```php
 $isActive = $request->role === 'student';
 ```
-📍 `app/Http/Controllers/AuthController.php:60`
+📍 `app/Http/Controllers/AuthController.php:104`
 
 Chỉ ba vai trò được phép tự đăng ký (`company`, `university`, `student` —
-📍 `AuthController.php:57`). Trong đó sinh viên dùng được ngay, còn hai vai trò
+📍 `AuthController.php:101`). Trong đó sinh viên dùng được ngay, còn hai vai trò
 tổ chức phải chờ xác minh là pháp nhân có thật.
 
 Hai vai trò phụ (`hiring`, `academic_affairs`) **không đi qua form đăng ký** mà do
@@ -46,7 +46,7 @@ Hàng chờ duyệt lọc đúng hai vai trò đó:
 User::where('is_active', false)->whereNull('rejected_at')
     ->whereIn('role', ['company', 'university'])
 ```
-📍 `app/Http/Controllers/Admin/AdminUserController.php:19`
+📍 `app/Http/Controllers/Admin/AdminUserController.php:21`
 
 ---
 
@@ -76,7 +76,7 @@ public function getActiveCompanyAttribute() {
          : ($this->role === 'hiring' ? $this->hiring->company : null);
 }
 ```
-📍 `app/Models/User.php:37` (và `getActiveUniversityAttribute()` tại dòng 41)
+📍 `app/Models/User.php:63` (và `getActiveUniversityAttribute()` tại dòng 68)
 
 Nhờ vậy mọi controller chỉ cần gọi `auth()->user()->active_company` là lấy đúng
 doanh nghiệp, **không cần biết** người đang đăng nhập là chủ hay nhân viên.
@@ -86,13 +86,14 @@ Hai hàm hỗ trợ kiểm tra nhóm:
 public function hasCompanyRole()    { return in_array($this->role, ['company', 'hiring']); }
 public function hasUniversityRole() { return in_array($this->role, ['university', 'academic_affairs']); }
 ```
-📍 `app/Models/User.php:45` và `:49`
+📍 `app/Models/User.php:73` và `:78`
 
 ---
 
 ## 3. Vai trò chính khác vai trò phụ ở điểm nào?
 
-Câu hỏi hội đồng rất hay hỏi. Trả lời: **đúng một khác biệt duy nhất** cho mỗi cặp.
+Câu hỏi hội đồng rất hay hỏi. Trả lời: **hai khác biệt** cho mỗi cặp: chỉ tài khoản chủ quản lý
+tài khoản cấp dưới và chỉ tài khoản chủ sửa được thông tin tổ chức (`ProfileUpdateTest`).
 
 | | `company` (chủ) | `hiring` (nhân viên) |
 |---|---|---|
@@ -100,9 +101,10 @@ Câu hỏi hội đồng rất hay hỏi. Trả lời: **đúng một khác bi�
 | Duyệt ứng viên, xem CV, ra quyết định | ✅ | ✅ |
 | Gửi & duyệt yêu cầu hợp tác với trường | ✅ | ✅ |
 | Xem báo cáo thống kê | ✅ | ✅ |
+| Sửa thông tin doanh nghiệp | ✅ | ❌ Chỉ sửa tên và ảnh của mình |
 | **Quản lý tài khoản Nhân sự HR** | ✅ | ❌ **Bị chặn** |
 
-📍 `app/Http/Controllers/Company/HiringController.php:14, 23, 52`
+📍 `app/Http/Controllers/Company/HiringController.php:15, 27, 58`
 ```php
 if (auth()->check() && auth()->user()->role !== 'company')
     abort(403, 'Chỉ tài khoản chủ Doanh nghiệp mới có quyền quản lý Nhân sự.');
@@ -115,9 +117,10 @@ if (auth()->check() && auth()->user()->role !== 'company')
 | Chọn ngành đào tạo của trường | ✅ | ✅ |
 | Gửi & duyệt yêu cầu hợp tác với doanh nghiệp | ✅ | ✅ |
 | Xem báo cáo thống kê | ✅ | ✅ |
+| Sửa thông tin trường | ✅ | ❌ Chỉ sửa tên và ảnh của mình |
 | **Quản lý tài khoản Giáo vụ** | ✅ | ❌ **Bị chặn** |
 
-📍 `app/Http/Controllers/University/AcademicAffairController.php:14, 23, 52`
+📍 `app/Http/Controllers/University/AcademicAffairController.php:15, 27, 58`
 
 **Lý do thiết kế:** nếu vai trò phụ tự tạo được vai trò phụ khác, một nhân viên
 có thể tự nhân bản quyền truy cập vô hạn mà chủ tổ chức không hay biết. Quyền tạo
@@ -144,10 +147,10 @@ Khai báo nhóm route tương ứng — 📍 `routes/web.php`:
 
 | Dòng | Khai báo |
 |---|---|
-| `:125` | `Route::prefix('student')->middleware('role:student')` |
-| `:131` | `Route::prefix('company')->middleware('role:company,hiring')` |
-| `:139` | `Route::prefix('university')->middleware('role:university,academic_affairs')` |
-| `:149` | `Route::prefix('admin')->middleware('role:admin')` |
+| `:148` | `Route::prefix('student')->middleware('role:student')` |
+| `:155` | `Route::prefix('company')->middleware('role:company,hiring')` |
+| `:163` | `Route::prefix('university')->middleware('role:university,academic_affairs')` |
+| `:173` | `Route::prefix('admin')->middleware('role:admin')` |
 
 Lưu ý cách đọc: middleware cho **cả cặp** vai trò vào chung khu vực; hạn chế
 riêng của vai trò phụ được siết thêm **bên trong controller** (mục 3).
@@ -160,7 +163,7 @@ Khi hội đồng hỏi *"phân quyền của em nằm ở đâu?"*, trả lời
 
 ### Tầng 1 — Xác thực
 Middleware `auth` bọc toàn bộ nhóm route cần đăng nhập.
-📍 `routes/web.php:105`
+📍 `routes/web.php:125`
 
 ### Tầng 2 — Vai trò
 Middleware tự viết `EnsureUserHasRole`, dùng dạng `role:admin` hoặc `role:company,hiring`:
@@ -171,7 +174,7 @@ if (! $user || ! in_array($user->role, $roles, true)) {
 }
 ```
 📍 `app/Http/Middleware/EnsureUserHasRole.php:19`
-Đăng ký bí danh `role` tại 📍 `bootstrap/app.php:15`
+Đăng ký bí danh `role` tại 📍 `bootstrap/app.php:16`
 
 ### Tầng 3 — Quyền sở hữu dữ liệu
 Vào được khu vực chưa đủ — còn phải đúng dữ liệu của tổ chức mình:
@@ -194,7 +197,7 @@ if ($job->company_id !== auth()->user()->active_company->id) abort(403);
 
 ## 6. Kiểm chứng bằng test tự động
 
-📍 `tests/Feature/RoleAccessControlTest.php` — 9 test phủ ma trận ở mục 4:
+📍 `tests/Feature/RoleAccessControlTest.php` — 27 trường hợp:
 
 | Test | Khẳng định |
 |---|---|
@@ -206,6 +209,7 @@ if ($job->company_id !== auth()->user()->active_company->id) abort(403);
 | `student_cannot_access_company_area` | Sinh viên không vào được `/company` |
 | `company_cannot_access_university_area` | Doanh nghiệp không vào được `/university` |
 | `hiring_role_can_still_access_company_area` | **Vai trò phụ vẫn vào được khu vực của tổ chức** |
+| `role_is_forbidden_outside_its_own_area` (18 trường hợp) | Mọi vai trò không thuộc khu vực quản trị, sinh viên, doanh nghiệp, nhà trường đều nhận 403 |
 | `mock_login_route_does_not_exist_outside_local` | Route đăng nhập giả không tồn tại ngoài môi trường local |
 
 Chạy riêng nhóm này khi demo:
@@ -245,13 +249,13 @@ chung được hồ sơ tổ chức qua accessor `active_company`.
 
 | Hội đồng hỏi | Mở tệp | Dòng |
 |---|---|---|
-| "Hệ thống có mấy vai trò?" | `database/migrations/0001_01_01_000000_create_users_table.php` | 14 |
-| "Ai cần được duyệt tài khoản?" | `app/Http/Controllers/AuthController.php` | 60 |
-| "Danh sách chờ duyệt lọc thế nào?" | `app/Http/Controllers/Admin/AdminUserController.php` | 19 |
-| "Nhân viên HR dùng chung dữ liệu công ty kiểu gì?" | `app/Models/User.php` | 37 |
+| "Hệ thống có mấy vai trò?" | `database/migrations/0001_01_01_000000_create_users_table.php` | 17 |
+| "Ai cần được duyệt tài khoản?" | `app/Http/Controllers/AuthController.php` | 104 |
+| "Danh sách chờ duyệt lọc thế nào?" | `app/Http/Controllers/Admin/AdminUserController.php` | 21 |
+| "Nhân viên HR dùng chung dữ liệu công ty kiểu gì?" | `app/Models/User.php` | 63 |
 | "Phân quyền cài ở đâu?" | `app/Http/Middleware/EnsureUserHasRole.php` | 19 |
-| "Middleware đăng ký ở đâu?" | `bootstrap/app.php` | 15 |
-| "Khu vực nào chặn vai trò nào?" | `routes/web.php` | 125, 131, 139, 149 |
-| "Vai trò phụ bị hạn chế gì?" | `app/Http/Controllers/Company/HiringController.php` | 14 |
-| | `app/Http/Controllers/University/AcademicAffairController.php` | 14 |
+| "Middleware đăng ký ở đâu?" | `bootstrap/app.php` | 16 |
+| "Khu vực nào chặn vai trò nào?" | `routes/web.php` | 148, 155, 163, 173 |
+| "Vai trò phụ bị hạn chế gì?" | `app/Http/Controllers/Company/HiringController.php` | 15 |
+| | `app/Http/Controllers/University/AcademicAffairController.php` | 15 |
 | "Có kiểm thử phân quyền không?" | `tests/Feature/RoleAccessControlTest.php` | toàn bộ |

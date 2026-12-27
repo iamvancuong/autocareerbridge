@@ -68,7 +68,7 @@ class ApplicationService
             }
         });
 
-        // Trigger AI evaluation asynchronously (in a real app, dispatch a Job here)
+        // Chấm điểm đồng bộ, đặt ngoài giao dịch để không giữ khóa trong lúc chờ dịch vụ AI
         $this->evaluateWithAI($application, $resume);
 
         return $application;

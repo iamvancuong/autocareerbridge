@@ -6,6 +6,7 @@ use App\Models\Company;
 use App\Models\Hiring;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class RoleAccessControlTest extends TestCase
@@ -93,5 +94,32 @@ class RoleAccessControlTest extends TestCase
         // Bộ test chạy với APP_ENV=testing, giống môi trường production.
         $this->get('/mock-login/admin')->assertNotFound();
         $this->assertGuest();
+    }
+
+    /** Mọi vai trò không thuộc khu vực đều bị chặn, kể cả khi gõ thẳng địa chỉ. */
+    #[DataProvider('forbiddenAreas')]
+    public function test_role_is_forbidden_outside_its_own_area(string $role, string $url): void
+    {
+        $this->actingAs($this->userWithRole($role))->get($url)->assertForbidden();
+    }
+
+    public static function forbiddenAreas(): array
+    {
+        $areas = [
+            '/admin' => ['admin'],
+            '/student/resumes' => ['student'],
+            '/company/applications' => ['company', 'hiring'],
+            '/university/students' => ['university', 'academic_affairs'],
+        ];
+        $cases = [];
+        foreach ($areas as $url => $allowed) {
+            foreach (['admin', 'student', 'company', 'hiring', 'university', 'academic_affairs'] as $role) {
+                if (! in_array($role, $allowed, true)) {
+                    $cases["{$role} -> {$url}"] = [$role, $url];
+                }
+            }
+        }
+
+        return $cases;
     }
 }

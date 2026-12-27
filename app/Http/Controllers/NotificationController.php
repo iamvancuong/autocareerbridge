@@ -18,9 +18,8 @@ class NotificationController extends Controller
 
     public function markRead(Notification $notification)
     {
-        if ($notification->user_id === auth()->id()) {
-            $notification->update(['is_read' => true]);
-        }
+        abort_unless($notification->user_id === auth()->id(), 403);
+        $notification->update(['is_read' => true]);
 
         return redirect($notification->url ?? route('notifications.index'));
     }

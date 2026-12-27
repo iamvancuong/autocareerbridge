@@ -80,13 +80,13 @@
     <div class="container py-4">
         <div class="row align-items-center g-5">
             <div class="col-lg-6">
-                <span class="hero-eyebrow mb-4"><i class="fa-solid fa-graduation-cap"></i> Cổng việc làm chính thức — HUMG</span>
+                <span class="hero-eyebrow mb-4"><i class="fa-solid fa-graduation-cap"></i> Nhà trường – Sinh viên – Doanh nghiệp</span>
                 <h1 class="hero-title display-4 text-dark mb-3">
-                    Từ giảng đường <span class="text-primary">HUMG</span><br>
+                    Từ <span class="text-primary">giảng đường</span><br>
                     đến <span class="ac">doanh nghiệp</span>.
                 </h1>
                 <p class="lead text-muted mb-4" style="max-width: 540px;">
-                    Nơi sinh viên Trường Đại học Mỏ - Địa chất tìm việc làm, thực tập đúng ngành — Mỏ, Địa chất, Dầu khí, Trắc địa, Cơ điện, Xây dựng, Môi trường, CNTT và Kinh tế — với hồ sơ được AI chấm điểm và mạng lưới doanh nghiệp đối tác.
+                    Nơi sinh viên tìm việc làm, thực tập đúng ngành — Mỏ, Địa chất, Dầu khí, Trắc địa, Cơ điện, Xây dựng, Môi trường, CNTT và Kinh tế — với điểm phù hợp do AI gợi ý và quan hệ hợp tác giữa nhà trường, doanh nghiệp.
                 </p>
                 <div class="d-flex gap-3 flex-wrap">
                     <a href="{{ route('jobs.index') }}" class="btn btn-primary btn-lg rounded-pill px-4 hover-lift">
@@ -101,7 +101,7 @@
             </div>
             <div class="col-lg-6">
                 <div class="hero-photo mx-auto" style="max-width: 460px;">
-                    <img src="{{ $heroImg }}" alt="Sinh viên và nhà tuyển dụng HUMG">
+                    <img src="{{ $heroImg }}" alt="Sinh viên và nhà tuyển dụng">
                 </div>
             </div>
         </div>
@@ -117,11 +117,11 @@
                     <div class="lbl">Ngành đào tạo</div></div>
             </div>
             <div class="col-6 col-lg-3">
-                <div class="stat-item"><span class="num">{{ $soDN }}</span><span class="text-gold fw-bold">+</span>
-                    <div class="lbl">Doanh nghiệp đối tác</div></div>
+                <div class="stat-item"><span class="num">{{ $soDN }}</span>
+                    <div class="lbl">Doanh nghiệp tham gia</div></div>
             </div>
             <div class="col-6 col-lg-3">
-                <div class="stat-item"><span class="num">{{ $soSV }}</span><span class="text-gold fw-bold">+</span>
+                <div class="stat-item"><span class="num">{{ $soSV }}</span>
                     <div class="lbl">Sinh viên tham gia</div></div>
             </div>
         </div>
@@ -133,7 +133,7 @@
     <div class="row align-items-center g-5">
         <div class="col-lg-6 order-lg-2">
             <div class="position-relative">
-                <img src="{{ $whyImg }}" alt="Kỹ sư HUMG" class="img-fluid rounded-4 shadow-lg" style="height: 420px; width: 100%; object-fit: cover;">
+                <img src="{{ $whyImg }}" alt="Kỹ sư tại nơi làm việc" class="img-fluid rounded-4 shadow-lg" style="height: 420px; width: 100%; object-fit: cover;">
                 <div class="position-absolute bottom-0 start-0 bg-white p-3 rounded-4 shadow-lg m-3 d-none d-md-block">
                     <div class="d-flex align-items-center gap-3">
                         <div class="bg-gold-soft p-3 rounded-circle text-gold"><i class="fa-solid fa-robot fa-lg"></i></div>
@@ -143,7 +143,7 @@
             </div>
         </div>
         <div class="col-lg-6 order-lg-1">
-            <span class="section-eyebrow">Vì sao chọn HUMG</span>
+            <span class="section-eyebrow">Vì sao chọn Auto Career Bridge</span>
             <h2 class="fw-bold text-dark mt-2 mb-4">Một hệ sinh thái việc làm gắn liền với nhà trường</h2>
 
             <div class="d-flex gap-3 mb-4">
@@ -159,7 +159,7 @@
             <div class="d-flex gap-3">
                 <div class="evi-num">03</div>
                 <div><h5 class="h6 fw-bold text-dark mb-1">Mạng lưới doanh nghiệp đối tác</h5>
-                    <p class="text-muted small mb-0">Nhà trường và doanh nghiệp kết nối trực tiếp, tổ chức workshop và ngày hội việc làm cho sinh viên năm cuối.</p></div>
+                    <p class="text-muted small mb-0">Nhà trường và doanh nghiệp thiết lập hợp tác ngay trên hệ thống; nhà trường đăng thông tin hội thảo cho sinh viên.</p></div>
             </div>
         </div>
     </div>
@@ -196,7 +196,7 @@
     <div class="cta-band p-4 p-md-5">
         <div class="row align-items-center g-3 position-relative" style="z-index:1;">
             <div class="col-md-8">
-                <h3 class="fw-bold mb-1">Bạn là sinh viên HUMG đang tìm việc?</h3>
+                <h3 class="fw-bold mb-1">Bạn là sinh viên đang tìm việc?</h3>
                 <p class="mb-0 opacity-75">Tạo hồ sơ, tải CV và ứng tuyển vào các vị trí đúng ngành chỉ trong vài phút.</p>
             </div>
             <div class="col-md-4 text-md-end">

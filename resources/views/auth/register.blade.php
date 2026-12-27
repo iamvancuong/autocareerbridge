@@ -8,9 +8,9 @@
                     {{-- Panel thương hiệu --}}
                     <div class="col-md-5 auth-brand p-4 p-lg-5 d-flex flex-column justify-content-center"
                          style="background-image: linear-gradient(145deg, rgba(10,36,86,.92), rgba(27,85,189,.82)), url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
-                        <img src="{{ asset('images/humg-logo.svg') }}" alt="HUMG" width="56" height="56" class="mb-3">
-                        <h4 class="fw-bold mb-1">Tham gia cổng việc làm HUMG</h4>
-                        <p class="opacity-75 mb-4">Trường Đại học Mỏ - Địa chất</p>
+                        <img src="{{ asset('images/logo.svg') }}" alt="Auto Career Bridge" width="56" height="56" class="mb-3">
+                        <h4 class="fw-bold mb-1">Tham gia Auto Career Bridge</h4>
+                        <p class="opacity-75 mb-4">Kết nối nhà trường, sinh viên và doanh nghiệp</p>
                         <ul class="list-unstyled small mb-0" style="position:relative; z-index:1;">
                             <li class="mb-2"><i class="fa-solid fa-user-graduate text-warning me-2"></i><strong>Sinh viên:</strong> tạo CV & ứng tuyển</li>
                             <li class="mb-2"><i class="fa-solid fa-briefcase text-warning me-2"></i><strong>Doanh nghiệp:</strong> đăng tin tuyển dụng</li>

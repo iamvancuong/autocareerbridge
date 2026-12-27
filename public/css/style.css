@@ -1,12 +1,12 @@
 /* ============================================================================
-   HỆ THỐNG NHẬN DIỆN — Cổng việc làm HUMG (Trường Đại học Mỏ - Địa chất)
+   HỆ THỐNG NHẬN DIỆN — Auto Career Bridge
    Bảng màu thương hiệu: navy (xanh học thuật) + gold (vàng nhấn).
-   Giữ Bootstrap 5, phủ lên một "lớp thương hiệu HUMG" qua biến CSS.
+   Giữ Bootstrap 5, phủ lên một "lớp nhận diện" qua biến CSS.
    ============================================================================ */
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-    /* --- Tokens thương hiệu HUMG --- */
+    /* --- Màu nhận diện --- */
     --humg-navy: #123a86;          /* xanh chủ đạo */
     --humg-navy-dark: #0d2a63;
     --humg-navy-700: #0a2456;
@@ -55,7 +55,7 @@ h1, h2, h3, h4, h5, h6, .navbar-brand {
 .bg-gold-soft { background-color: rgba(231, 169, 59, 0.14) !important; }
 .border-gold { border-color: var(--humg-gold) !important; }
 
-/* Dải nhấn vàng mảnh — gợi nhận diện HUMG */
+/* Dải nhấn vàng mảnh — nhấn nhận diện */
 .humg-accent-bar {
     height: 3px;
     background: linear-gradient(90deg, var(--humg-navy), var(--humg-gold));

@@ -115,6 +115,7 @@ CREATE TABLE `jobs` (
   `description` text NOT NULL,
   `requirements` text NOT NULL,
   `is_approved` tinyint(1) NOT NULL DEFAULT '0',
+  `expires_at` date DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
@@ -123,20 +124,37 @@ CREATE TABLE `jobs` (
   CONSTRAINT `jobs_major_id_foreign` FOREIGN KEY (`major_id`) REFERENCES `majors` (`id`) ON DELETE CASCADE
 );
 
+CREATE TABLE `resumes` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `student_id` bigint unsigned NOT NULL,
+  `file_path` varchar(255) NOT NULL,
+  `original_name` varchar(255) DEFAULT NULL,
+  `content` text,
+  `is_default` tinyint(1) NOT NULL DEFAULT '0',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  CONSTRAINT `resumes_student_id_foreign` FOREIGN KEY (`student_id`) REFERENCES `students` (`id`) ON DELETE CASCADE
+);
+
 CREATE TABLE `applications` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `job_id` bigint unsigned NOT NULL,
   `student_id` bigint unsigned NOT NULL,
+  `resume_id` bigint unsigned DEFAULT NULL,
   `status` enum('pending','reviewed','accepted','rejected') NOT NULL DEFAULT 'pending',
   `ai_score` int DEFAULT NULL,
   `ai_review` text,
   `hr_feedback` text,
+  `consented_at` timestamp NULL DEFAULT NULL,
+  `withdrawn_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `applications_job_student_unique` (`job_id`,`student_id`),
   CONSTRAINT `applications_job_id_foreign` FOREIGN KEY (`job_id`) REFERENCES `jobs` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `applications_student_id_foreign` FOREIGN KEY (`student_id`) REFERENCES `students` (`id`) ON DELETE CASCADE
+  CONSTRAINT `applications_student_id_foreign` FOREIGN KEY (`student_id`) REFERENCES `students` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `applications_resume_id_foreign` FOREIGN KEY (`resume_id`) REFERENCES `resumes` (`id`) ON DELETE SET NULL
 );
 
 CREATE TABLE `application_decisions` (
@@ -153,19 +171,6 @@ CREATE TABLE `application_decisions` (
   PRIMARY KEY (`id`),
   CONSTRAINT `application_decisions_application_id_foreign` FOREIGN KEY (`application_id`) REFERENCES `applications` (`id`) ON DELETE CASCADE,
   CONSTRAINT `application_decisions_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
-);
-
-CREATE TABLE `resumes` (
-  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `student_id` bigint unsigned NOT NULL,
-  `file_path` varchar(255) NOT NULL,
-  `original_name` varchar(255) DEFAULT NULL,
-  `content` text,
-  `is_default` tinyint(1) NOT NULL DEFAULT '0',
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  CONSTRAINT `resumes_student_id_foreign` FOREIGN KEY (`student_id`) REFERENCES `students` (`id`) ON DELETE CASCADE
 );
 
 CREATE TABLE `collaborations` (
@@ -261,4 +266,11 @@ CREATE TABLE `cache_locks` (
   `owner` varchar(255) NOT NULL,
   `expiration` int NOT NULL,
   PRIMARY KEY (`key`)
+);
+
+CREATE TABLE `migrations` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `migration` varchar(255) NOT NULL,
+  `batch` int NOT NULL,
+  PRIMARY KEY (`id`)
 );

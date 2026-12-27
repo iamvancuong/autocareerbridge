@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cổng việc làm HUMG — Trường Đại học Mỏ - Địa chất</title>
+    <title>Auto Career Bridge — Kết nối nhà trường, sinh viên và doanh nghiệp</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/humg-logo.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
 </head>
 <body class="d-flex flex-column min-vh-100">
 
 <nav class="navbar navbar-expand-lg navbar-light navbar-glass sticky-top">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center gap-2 py-1" href="{{ route('home') }}">
-            <img src="{{ asset('images/humg-logo.svg') }}" alt="Logo HUMG" width="40" height="40">
+            <img src="{{ asset('images/logo.svg') }}" alt="Logo Auto Career Bridge" width="40" height="40">
             <span class="d-flex flex-column lh-1">
-                <span class="fw-bold text-primary">Cổng việc làm HUMG</span>
-                <span class="text-muted" style="font-size:.68rem;">Trường Đại học Mỏ - Địa chất</span>
+                <span class="fw-bold text-primary">Auto Career Bridge</span>
+                <span class="text-muted" style="font-size:.68rem;">Kết nối nhà trường, sinh viên và doanh nghiệp</span>
             </span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -165,9 +165,9 @@
     <div class="container">
         <div class="row gy-4">
             <div class="col-lg-4 col-md-6">
-                <h5 class="text-white mb-3 fw-bold d-flex align-items-center gap-2"><img src="{{ asset('images/humg-logo.svg') }}" alt="Logo HUMG" width="34" height="34"> Trường Đại học Mỏ - Địa chất</h5>
+                <h5 class="text-white mb-3 fw-bold d-flex align-items-center gap-2"><img src="{{ asset('images/logo.svg') }}" alt="Logo Auto Career Bridge" width="34" height="34"> Auto Career Bridge</h5>
                 <p class="text-secondary small" style="line-height: 1.8;">
-                    Cổng việc làm chính thức của Trường Đại học Mỏ - Địa chất (HUMG), kết nối sinh viên với mạng lưới doanh nghiệp đối tác và tích hợp AI để tối ưu hóa quy trình tuyển dụng.
+                    Nền tảng kết nối cơ hội thực tập, việc làm giữa nhà trường, sinh viên và doanh nghiệp, có AI gợi ý mức phù hợp giữa CV và công việc.
                 </p>
                 <div class="d-flex gap-3 mt-3">
                     <a href="#" class="text-secondary text-decoration-none hover-primary"><i class="fa-brands fa-facebook fa-lg"></i></a>
@@ -192,18 +192,18 @@
                 </ul>
             </div>
             <div class="col-lg-4 col-md-6">
-                <h6 class="text-white mb-3">Liên hệ</h6>
+                <h6 class="text-white mb-3">Về hệ thống</h6>
                 <ul class="list-unstyled text-secondary small">
-                    <li class="mb-2"><i class="fa-solid fa-location-dot me-2 text-primary"></i>Số 18 Phố Viên, Đức Thắng, Bắc Từ Liêm, Hà Nội</li>
-                    <li class="mb-2"><i class="fa-solid fa-envelope me-2 text-primary"></i>vieclam@humg.edu.vn</li>
-                    <li class="mb-2"><i class="fa-solid fa-phone me-2 text-primary"></i>(024) 38 389 633</li>
+                    <li class="mb-2"><i class="fa-solid fa-graduation-cap me-2 text-primary"></i>Sản phẩm đồ án tốt nghiệp, đang thử nghiệm</li>
+                    <li class="mb-2"><i class="fa-solid fa-database me-2 text-primary"></i>Tài khoản, tin tuyển dụng và hồ sơ là dữ liệu minh họa</li>
+                    <li class="mb-2"><i class="fa-solid fa-circle-info me-2 text-primary"></i>Không phải kênh thông tin chính thức của tổ chức nào</li>
                 </ul>
             </div>
         </div>
         <hr class="border-secondary mt-4 mb-3">
         <div class="row text-secondary small">
             <div class="col-md-6 text-center text-md-start">
-                &copy; {{ date('Y') }} Trường Đại học Mỏ - Địa chất (HUMG). All rights reserved.
+                &copy; {{ date('Y') }} Auto Career Bridge
             </div>
             <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
                 Phát triển đồ án bởi <i class="fa-solid fa-heart text-danger mx-1"></i> Sinh viên IT

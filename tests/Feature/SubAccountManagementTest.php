@@ -155,4 +155,24 @@ class SubAccountManagementTest extends TestCase
             $this->assertGuest();
         }
     }
+
+    public function test_sub_account_password_needs_at_least_eight_characters(): void
+    {
+        $owners = [
+            [$this->makeCompany()->user, 'company.hirings.store'],
+            [$this->makeUniversity()->user, 'university.academic_affairs.store'],
+        ];
+
+        foreach ($owners as $i => [$owner, $route]) {
+            $email = "nhanvien{$i}@example.com";
+            $this->actingAs($owner);
+            $this->post(route($route), $this->payload(['email' => $email, 'password' => '1234567']))
+                ->assertSessionHasErrors('password');
+            $this->assertDatabaseMissing('users', ['email' => $email]);
+
+            $this->post(route($route), $this->payload(['email' => $email, 'password' => '12345678']))
+                ->assertSessionHasNoErrors();
+            $this->assertDatabaseHas('users', ['email' => $email]);
+        }
+    }
 }

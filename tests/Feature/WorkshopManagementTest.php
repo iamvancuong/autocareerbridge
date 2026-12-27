@@ -72,4 +72,26 @@ class WorkshopManagementTest extends TestCase
         $response->assertSessionHasErrors('date');
         $this->assertDatabaseCount('workshops', 0);
     }
+
+    public function test_university_can_delete_only_its_own_workshop()
+    {
+        $owner = $this->universityUser();
+        $workshop = Workshop::create([
+            'university_id' => $owner->university->id,
+            'title' => 'Hội thảo hướng nghiệp',
+            'description' => 'Chia sẻ kinh nghiệm phỏng vấn.',
+            'date' => '2026-10-15',
+            'scheduled_at' => '2026-10-15',
+        ]);
+
+        $this->actingAs($this->universityUser())
+            ->delete(route('university.workshops.destroy', $workshop))
+            ->assertForbidden();
+        $this->assertModelExists($workshop);
+
+        $this->actingAs($owner)
+            ->delete(route('university.workshops.destroy', $workshop))
+            ->assertSessionHas('success');
+        $this->assertModelMissing($workshop);
+    }
 }

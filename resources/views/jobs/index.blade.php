@@ -6,7 +6,7 @@
     <div class="page-head p-4 mb-4">
         <span class="section-eyebrow">Cơ hội nghề nghiệp</span>
         <h1 class="text-dark fw-bold mb-1 mt-1 h3">Danh sách việc làm</h1>
-        <p class="text-muted mb-0">Các vị trí đang tuyển từ doanh nghiệp đối tác của Trường Đại học Mỏ - Địa chất</p>
+        <p class="text-muted mb-0">Các vị trí thực tập, việc làm đã được duyệt và còn hạn nộp hồ sơ</p>
     </div>
 
     {{-- Bộ lọc --}}

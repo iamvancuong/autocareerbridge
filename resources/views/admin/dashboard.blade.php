@@ -4,7 +4,7 @@
     <div class="page-head p-4 mb-4">
         <span class="section-eyebrow">Quản trị hệ thống</span>
         <h2 class="text-dark fw-bold mb-0 mt-1 h3">Bảng điều khiển Admin</h2>
-        <p class="text-muted mb-0 small">Tổng quan toàn hệ thống Cổng việc làm HUMG</p>
+        <p class="text-muted mb-0 small">Tổng quan toàn hệ thống Auto Career Bridge</p>
     </div>
     <div class="row g-3 mb-5">
         <div class="col-md-3"><div class="glass-card p-4 hover-lift border-start border-primary border-4">

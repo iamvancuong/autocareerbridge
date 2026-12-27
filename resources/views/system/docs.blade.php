@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AutoCareerBridge — Tài liệu hệ thống (Bảo vệ đồ án)</title>
+    <title>Auto Career Bridge — Tài liệu hệ thống (Bảo vệ đồ án)</title>
     <style>
         :root{
             --bg:#0f172a; --panel:#111c33; --panel2:#0b1526; --line:#1e2b45;
@@ -82,7 +82,7 @@
 @verbatim
 <header class="top">
     <div class="wrap">
-        <h1>AutoCareerBridge — Tài liệu hệ thống</h1>
+        <h1>Auto Career Bridge — Tài liệu hệ thống</h1>
         <p>Nền tảng kết nối <b>Trường Đại học — Doanh nghiệp — Sinh viên</b> · Laravel · Tài liệu chuẩn bị bảo vệ đồ án (demo &amp; phản biện hội đồng)</p>
     </div>
 </header>
@@ -102,7 +102,7 @@
 <!-- ============ TAB 1: OVERVIEW ============ -->
 <section class="tab active" id="tab-overview">
     <h2>1. Hệ thống làm gì?</h2>
-    <p>AutoCareerBridge là sàn kết nối tuyển dụng thực tập/việc làm giữa 3 nhóm đối tượng, có <b>AI chấm điểm hồ sơ (ATS)</b> và cơ chế <b>hợp tác Trường–Doanh nghiệp</b>.</p>
+    <p>Auto Career Bridge là sàn kết nối tuyển dụng thực tập/việc làm giữa 3 nhóm đối tượng, có <b>AI chấm điểm hồ sơ (ATS)</b> và cơ chế <b>hợp tác Trường–Doanh nghiệp</b>.</p>
 
     <div class="grid cols-3">
         <div class="card"><h4>Sinh viên</h4>Tạo hồ sơ/CV, tìm việc theo ngành, nộp đơn (có hạn mức), nhận kết quả + email.</div>
@@ -146,7 +146,7 @@
 <!-- ============ TAB 2: ERD ============ -->
 <section class="tab" id="tab-erd">
     <h2>Sơ đồ quan hệ thực thể (ERD)</h2>
-    <p class="muted">20 bảng. Trung tâm là <code class="inline">users</code> (1 dòng / 1 tài khoản, phân biệt bằng cột <code class="inline">role</code>). Mỗi vai trò có 1 bảng hồ sơ 1–1.</p>
+    <p class="muted">23 bảng: 18 bảng nghiệp vụ và 5 bảng kỹ thuật của Laravel. Trung tâm là <code class="inline">users</code> (1 dòng / 1 tài khoản, phân biệt bằng cột <code class="inline">role</code>). Mỗi vai trò có 1 bảng hồ sơ 1–1.</p>
 
     <div class="card erd">
 <pre class="php">                         ┌───────────────┐
@@ -185,7 +185,7 @@
         <tr><td><b>companies / universities</b></td><td>user_id (FK), *_name, website, description, address</td><td>Hồ sơ 1–1 với user.</td></tr>
         <tr><td><b>students</b></td><td>user_id, university_id <span class="tag">nullable</span>, major_id <span class="tag">nullable</span>, student_code <span class="tag">nullable</span>, gpa</td><td>Cho phép hoàn thiện hồ sơ dần.</td></tr>
         <tr><td><b>hirings / academic_affairs</b></td><td>user_id, company_id / university_id, position / department</td><td>Nhân viên uỷ quyền.</td></tr>
-        <tr><td><b>jobs</b></td><td>company_id, major_id, title, description, requirements, is_approved <span class="tag">bool</span>, deleted_at</td><td>SoftDeletes. <code class="inline">is_approved</code> quyết định hiển thị.</td></tr>
+        <tr><td><b>jobs</b></td><td>company_id, major_id, title, description, requirements, is_approved <span class="tag">bool</span>, expires_at <span class="tag">nullable</span>, deleted_at</td><td>SoftDeletes. <code class="inline">is_approved</code> quyết định hiển thị; <code class="inline">expires_at</code> là ngày cuối nhận hồ sơ.</td></tr>
         <tr><td><b>applications</b></td><td>job_id, student_id, resume_id <span class="tag">nullable</span>, status, ai_score <span class="tag">nullable</span>, ai_review, hr_feedback, consented_at, withdrawn_at</td><td><span class="tag">UNIQUE(job_id, student_id)</span> — chống nộp trùng ở tầng DB.</td></tr>
         <tr><td><b>application_decisions</b></td><td>application_id, user_id <span class="tag">nullOnDelete</span>, decided_by_role, decided_by_name, previous_status, status, hr_feedback</td><td>Nhật ký <b>chỉ ghi thêm</b>. Snapshot vai trò/tên tại thời điểm quyết định.</td></tr>
         <tr><td><b>resumes</b></td><td>student_id, file_path, original_name, content, is_default <span class="tag">bool</span></td><td><code class="inline">content</code> = text CV trích xuất để gửi AI.</td></tr>
@@ -194,7 +194,7 @@
         <tr><td><b>notifications</b></td><td>user_id, title, message, type, url, is_read <span class="tag">bool</span></td><td>Thông báo in-app.</td></tr>
         <tr><td><b>fields / majors / skills</b></td><td>majors.field_id; pivot major_university, skill_student</td><td>Danh mục do Admin quản lý.</td></tr>
     </table>
-    <p class="muted">FK đều <code class="inline">cascadeOnDelete</code>, ngoại trừ <code class="inline">application_decisions.user_id</code> (<code class="inline">nullOnDelete</code> để giữ nhật ký). SoftDeletes chỉ ở <b>users</b> và <b>jobs</b>.</p>
+    <p class="muted">FK đều <code class="inline">cascadeOnDelete</code>, ngoại trừ <code class="inline">application_decisions.user_id</code> và <code class="inline">applications.resume_id</code> (<code class="inline">nullOnDelete</code> để giữ nhật ký và hồ sơ). SoftDeletes chỉ ở <b>users</b> và <b>jobs</b>.</p>
 </section>
 
 <!-- ============ TAB 3: QUERIES ============ -->
@@ -654,7 +654,7 @@ SELECT * FROM universities u WHERE EXISTS (SELECT 1 FROM collaborations c
     </div>
     <div class="q"><div class="qt">Gọi AI đồng bộ — sinh viên phải chờ bao lâu?</div>
         <div class="probe">Điểm yếu về hiệu năng — họ muốn xem bạn có nhận ra không.</div>
-        <div class="ans">Thừa nhận: hiện gọi đồng bộ trong request (comment code đã ghi "in a real app, dispatch a Job"). Hướng cải tiến: đẩy vào <b>Queue/Job</b> chạy nền, giao diện báo "AI đang phân tích".</div>
+        <div class="ans">Thừa nhận: hiện gọi đồng bộ trong request (đặt ngoài giao dịch để không giữ khóa). Hướng cải tiến: đẩy vào <b>Queue/Job</b> chạy nền, giao diện báo "AI đang phân tích".</div>
     </div>
 
     <h3>C. Nghiệp vụ &amp; Bảo mật</h3>
@@ -721,7 +721,7 @@ SELECT * FROM universities u WHERE EXISTS (SELECT 1 FROM collaborations c
 </main>
 
 <footer class="footer wrap">
-    AutoCareerBridge · Tài liệu hệ thống sinh cho mục đích bảo vệ đồ án · Route <code class="inline">/system</code>
+    Auto Career Bridge · Tài liệu hệ thống sinh cho mục đích bảo vệ đồ án · Route <code class="inline">/system</code>
 </footer>
 
 <script>

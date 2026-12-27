@@ -30,7 +30,7 @@ class AcademicAffairController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users',
-            'password' => 'required|min:6',
+            'password' => 'required|min:8',
             'department' => 'required|string|max:255',
         ]);
 

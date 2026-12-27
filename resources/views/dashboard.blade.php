@@ -10,7 +10,7 @@
         <div class="col-md-12">
             <div class="glass-card p-4">
                 <h4>Xin chào, {{ auth()->user()->name }}!</h4>
-                <p class="text-muted mb-0">Chào mừng bạn đến với Cổng việc làm HUMG — Trường Đại học Mỏ - Địa chất.</p>
+                <p class="text-muted mb-0">Chào mừng bạn đến với Auto Career Bridge.</p>
                 <hr class="border-secondary my-4">
                 @if(auth()->user()->role == 'student')
                     <a href="{{ route('jobs.index') }}" class="btn btn-gradient">Xem việc làm phù hợp</a>

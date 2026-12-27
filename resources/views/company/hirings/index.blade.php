@@ -75,7 +75,7 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label text-dark">Mật khẩu</label>
-                        <input type="password" name="password" class="form-control form-control-glass" required minlength="6">
+                        <input type="password" name="password" class="form-control form-control-glass" required minlength="8">
                     </div>
                     <div class="mb-3">
                         <label class="form-label text-dark">Vị trí (Ví dụ: Chuyên viên Tuyển dụng)</label>

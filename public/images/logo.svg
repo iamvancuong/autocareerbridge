@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Auto Career Bridge">
+  <circle cx="64" cy="64" r="62" fill="#123a86"/>
+  <path d="M14 78 Q64 22 114 78" fill="none" stroke="#e7a93b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M40 58 V80 M64 50 V80 M88 58 V80" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M12 82 H116" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+</svg>

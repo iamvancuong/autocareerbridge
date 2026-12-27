@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Application;
+use App\Models\ApplicationDecision;
 use App\Models\Company;
 use App\Models\Field;
 use App\Models\Hiring;
@@ -138,5 +139,19 @@ class ApplicationDecisionLogTest extends TestCase
             ->assertSuccessful()
             ->assertSee('Lịch sử quyết định tuyển dụng')
             ->assertSee('Chủ doanh nghiệp');
+    }
+
+    public function test_status_is_rolled_back_when_the_log_cannot_be_written()
+    {
+        ApplicationDecision::creating(fn () => throw new \RuntimeException('Không ghi được nhật ký'));
+
+        $this->actingAs($this->owner)
+            ->put(route('company.applications.update', $this->application), ['status' => 'accepted'])
+            ->assertServerError();
+
+        $this->assertSame('pending', $this->application->fresh()->status);
+        $this->assertDatabaseCount('application_decisions', 0);
+        $this->assertDatabaseCount('notifications', 0);
+        Mail::assertNothingOutgoing();
     }
 }

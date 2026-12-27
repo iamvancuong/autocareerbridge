@@ -1,9 +1,11 @@
-# Cổng việc làm HUMG — Trường Đại học Mỏ - Địa chất
+# Auto Career Bridge
 
-Nền tảng kết nối **Nhà trường – Sinh viên – Doanh nghiệp** trong tuyển dụng và thực tập,
-định vị là cổng việc làm của **Trường Đại học Mỏ - Địa chất (HUMG)** (kiến trúc vẫn hỗ trợ
-đa-trường). Xây dựng bằng Laravel 12 (Blade + Bootstrap 5), MySQL 8, giao diện nhận diện
-HUMG (navy + gold), có tính năng chấm điểm độ phù hợp CV ↔ tin tuyển dụng bằng AI.
+Nền tảng kết nối cơ hội nghề nghiệp cho sinh viên: **Nhà trường – Sinh viên – Doanh nghiệp** cùng
+tham gia một quy trình hợp tác, đăng tin, ứng tuyển và phản hồi kết quả. Xây dựng bằng Laravel 12
+(Blade + Bootstrap 5), MySQL 8, có tính năng gợi ý độ phù hợp CV ↔ tin tuyển dụng bằng AI.
+
+> Đây là sản phẩm đồ án tốt nghiệp đang thử nghiệm, **không phải kênh thông tin chính thức** của
+> Trường Đại học Mỏ - Địa chất hay doanh nghiệp nào được nhắc tên trong dữ liệu mẫu.
 
 ## Cài đặt môi trường phát triển
 
@@ -33,12 +35,12 @@ php artisan resumes:secure    # chuyển tệp CV sang storage/app/private
 
 ## Tài khoản demo
 
-Hệ thống phục vụ riêng **Trường Đại học Mỏ - Địa chất (HUMG)** (kiến trúc vẫn hỗ trợ
-nhiều trường, nhưng dữ liệu được dồn về HUMG). Lệnh `--seed` nạp danh mục **10 khoa / 47
-ngành đào tạo thật** của HUMG (theo tuyển sinh 2025) cùng bộ dữ liệu trình diễn: **1 trường
+Hệ thống hỗ trợ nhiều trường; dữ liệu mẫu tập trung vào **Trường Đại học Mỏ - Địa chất (HUMG)**.
+Lệnh `--seed` nạp danh mục **10 khoa / 47 ngành đào tạo thật** của HUMG (theo tuyển sinh 2025) cùng bộ dữ liệu trình diễn: **1 trường
 (HUMG), 9 doanh nghiệp** đúng lĩnh vực (mỏ, dầu khí, trắc địa – GIS, xây dựng, môi trường,
-CNTT), **27 sinh viên** trải đều các khoa, **24 tin tuyển dụng** (3 tin chờ duyệt) và gần
-**100 hồ sơ ứng tuyển** đã được chấm điểm AI.
+CNTT), **27 sinh viên** trải đều các khoa, **24 tin tuyển dụng** (3 tin chờ duyệt) và
+**96 hồ sơ ứng tuyển**. Điểm phù hợp trong dữ liệu mẫu do seeder sinh theo công thức,
+**không phải kết quả chấm của AI**.
 **Mật khẩu của mọi tài khoản là `password`.**
 
 | Vai trò | Email | Ghi chú |
@@ -68,64 +70,7 @@ email, số điện thoại, mã sinh viên và họ tên đã đăng ký; các 
 php artisan test
 ```
 
----
+## Giấy phép thành phần bên thứ ba
 
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Hệ thống xây dựng trên [Laravel](https://laravel.com) (giấy phép MIT) cùng các thư viện mã nguồn mở
+khai báo trong `composer.json`. OpenAI API là dịch vụ trả phí duy nhất và không bắt buộc.
