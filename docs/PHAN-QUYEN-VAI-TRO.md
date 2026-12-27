@@ -3,8 +3,6 @@
 Tài liệu tra cứu nhanh cho buổi bảo vệ. Mỗi khẳng định đều kèm **vị trí chính xác
 trong mã nguồn** (`đường/dẫn/tệp.php:dòng`) để mở đúng chỗ khi hội đồng hỏi.
 
-> Xem thêm: [Báo cáo kỹ thuật](BAO-CAO-KY-THUAT.md) — các quyết định thiết kế khác.
-
 ---
 
 ## 1. Sáu vai trò trong hệ thống
