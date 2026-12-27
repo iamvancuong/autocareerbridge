@@ -5,8 +5,6 @@ Nền tảng kết nối **Nhà trường – Sinh viên – Doanh nghiệp** tr
 đa-trường). Xây dựng bằng Laravel 12 (Blade + Bootstrap 5), MySQL 8, giao diện nhận diện
 HUMG (navy + gold), có tính năng chấm điểm độ phù hợp CV ↔ tin tuyển dụng bằng AI.
 
-> Phạm vi, dữ liệu thật và các thay đổi giao diện: xem [docs/PHAM-VI-HUMG.md](docs/PHAM-VI-HUMG.md).
-
 ## Cài đặt môi trường phát triển
 
 Cần **Docker Desktop** (chạy MySQL và hộp thư ảo Mailpit) và **PHP 8.2+**.
