@@ -21,7 +21,7 @@ class NewApplicantMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Ứng viên mới cho vị trí ' . $this->application->job->title,
+            subject: 'Ứng viên mới cho vị trí '.$this->application->job->title,
         );
     }
 
@@ -30,11 +30,11 @@ class NewApplicantMail extends Mailable
         return new Content(
             markdown: 'emails.new-applicant',
             with: [
-                'studentName'    => $this->application->student->user->name ?? 'Ứng viên',
+                'studentName' => $this->application->student->user->name ?? 'Ứng viên',
                 'universityName' => $this->application->student->university->university_name ?? null,
-                'jobTitle'       => $this->application->job->title,
-                'aiScore'        => $this->application->ai_score,
-                'reviewUrl'      => route('company.applications.index'),
+                'jobTitle' => $this->application->job->title,
+                'aiScore' => $this->application->ai_score,
+                'reviewUrl' => route('company.applications.index'),
             ],
         );
     }

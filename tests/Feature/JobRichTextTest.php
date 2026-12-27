@@ -2,9 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\Field;
 use App\Models\Job;
 use App\Models\Major;
-use App\Models\Field;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -34,9 +34,9 @@ class JobRichTextTest extends TestCase
         [$user, $major] = $this->companyUserAndMajor();
 
         $this->actingAs($user)->post('/company/jobs', [
-            'title'        => 'Lập trình viên PHP',
-            'major_id'     => $major->id,
-            'description'  => '<p onclick="steal()">Mô tả <strong>hợp lệ</strong></p><script>alert(1)</script>',
+            'title' => 'Lập trình viên PHP',
+            'major_id' => $major->id,
+            'description' => '<p onclick="steal()">Mô tả <strong>hợp lệ</strong></p><script>alert(1)</script>',
             'requirements' => '<img src=x onerror=alert(1)><ul><li>PHP</li></ul>',
         ]);
 
@@ -59,9 +59,9 @@ class JobRichTextTest extends TestCase
 
         // CKEditor gửi lên "<p>&nbsp;</p>" khi người dùng không gõ gì cả.
         $response = $this->actingAs($user)->post('/company/jobs', [
-            'title'        => 'Tin rỗng',
-            'major_id'     => $major->id,
-            'description'  => '<p>&nbsp;</p>',
+            'title' => 'Tin rỗng',
+            'major_id' => $major->id,
+            'description' => '<p>&nbsp;</p>',
             'requirements' => '<p>&nbsp;</p>',
         ]);
 

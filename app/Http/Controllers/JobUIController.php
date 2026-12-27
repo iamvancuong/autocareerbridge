@@ -1,12 +1,16 @@
 <?php
+
 namespace App\Http\Controllers;
 
-use App\Models\Job;
-use App\Models\Student;
-use App\Models\Resume;
+use App\Mail\NewApplicantMail;
 use App\Models\Application;
+use App\Models\Collaboration;
+use App\Models\Job;
 use App\Models\Major;
+use App\Models\Resume;
+use App\Models\Student;
 use App\Services\ApplicationService;
+use App\Services\NotificationService;
 use Illuminate\Http\Request;
 
 class JobUIController extends Controller
@@ -21,7 +25,7 @@ class JobUIController extends Controller
         if ($search) {
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%");
+                    ->orWhere('description', 'like', "%{$search}%");
             });
         }
 
@@ -36,7 +40,7 @@ class JobUIController extends Controller
         $student = auth()->user()?->role === 'student' ? auth()->user()->student : null;
         if ($student) {
             $studentMajorIdForView = $student->major_id;
-            $partnerCompanyIds = \App\Models\Collaboration::where('university_id', $student->university_id)
+            $partnerCompanyIds = Collaboration::where('university_id', $student->university_id)
                 ->where('status', 'approved')
                 ->pluck('company_id')->toArray();
 
@@ -70,7 +74,7 @@ class JobUIController extends Controller
                 ->where('student_id', $student->id)
                 ->first();
 
-            $isPartner = \App\Models\Collaboration::where('university_id', $student->university_id)
+            $isPartner = Collaboration::where('university_id', $student->university_id)
                 ->where('company_id', $job->company_id)
                 ->where('status', 'approved')
                 ->exists();
@@ -81,20 +85,20 @@ class JobUIController extends Controller
         return view('jobs.show', compact('job', 'application', 'isPartner', 'remainingQuota', 'pendingLimit'));
     }
 
-    public function apply(Request $request, $id, ApplicationService $applicationService, \App\Services\NotificationService $notifService)
+    public function apply(Request $request, $id, ApplicationService $applicationService, NotificationService $notifService)
     {
-        if (!auth()->check() || auth()->user()->role != 'student') {
+        if (! auth()->check() || auth()->user()->role != 'student') {
             return redirect()->back()->with('error', 'Chỉ sinh viên mới có quyền ứng tuyển.');
         }
 
         $job = Job::findOrFail($id);
         $student = auth()->user()->student;
 
-        if (!$student) {
+        if (! $student) {
             return redirect()->back()->with('error', 'Không tìm thấy thông tin sinh viên.');
         }
 
-        if (!$job->is_approved) {
+        if (! $job->is_approved) {
             return redirect()->back()->with('error', 'Tin tuyển dụng này chưa được duyệt nên chưa nhận hồ sơ.');
         }
 
@@ -117,7 +121,7 @@ class JobUIController extends Controller
         $resume = Resume::where('student_id', $student->id)->where('is_default', true)->first()
             ?? Resume::where('student_id', $student->id)->latest()->first();
 
-        if (!$resume) {
+        if (! $resume) {
             return redirect()->back()->with('error', 'Vui lòng tải lên ít nhất một CV trước khi ứng tuyển.');
         }
 
@@ -135,11 +139,11 @@ class JobUIController extends Controller
 
             // Gửi kèm email cho nhà tuyển dụng, có sẵn điểm AI để sàng lọc nhanh.
             $application->load('student.user', 'student.university', 'job');
-            $notifService->mail($job->company->user->email ?? null, new \App\Mail\NewApplicantMail($application));
+            $notifService->mail($job->company->user->email ?? null, new NewApplicantMail($application));
 
             return redirect()->back()->with('success', 'Đã nộp CV thành công!');
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Đã xảy ra lỗi: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Đã xảy ra lỗi: '.$e->getMessage());
         }
     }
 }

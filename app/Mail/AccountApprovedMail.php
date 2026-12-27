@@ -28,7 +28,7 @@ class AccountApprovedMail extends Mailable
         return new Content(
             markdown: 'emails.account-approved',
             with: [
-                'name'     => $this->user->name,
+                'name' => $this->user->name,
                 'roleName' => $this->user->role === 'company' ? 'Doanh nghiệp' : 'Trường đại học',
                 'loginUrl' => route('login'),
             ],

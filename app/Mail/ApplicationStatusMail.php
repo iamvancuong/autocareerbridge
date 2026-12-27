@@ -38,10 +38,10 @@ class ApplicationStatusMail extends Mailable
             markdown: 'emails.application-status',
             with: [
                 'studentName' => $this->application->student->user->name ?? 'bạn',
-                'jobTitle'    => $this->application->job->title,
+                'jobTitle' => $this->application->job->title,
                 'companyName' => $this->companyName,
-                'isAccepted'  => $this->application->status === 'accepted',
-                'feedback'    => $this->application->hr_feedback,
+                'isAccepted' => $this->application->status === 'accepted',
+                'feedback' => $this->application->hr_feedback,
             ],
         );
     }

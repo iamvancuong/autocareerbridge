@@ -1,10 +1,11 @@
 <?php
+
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use App\Models\Company;
-use App\Models\University;
 use App\Models\Student;
+use App\Models\University;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -23,13 +24,27 @@ class AuthController extends Controller
         abort_unless(app()->environment('local'), 404);
 
         $user = User::where('role', $role)->first();
-        if ($user) { Auth::login($user); return redirect()->route('dashboard'); }
-        return redirect()->route('home')->with('error', 'Không tìm thấy user role ' . $role);
+        if ($user) {
+            Auth::login($user);
+
+            return redirect()->route('dashboard');
+        }
+
+        return redirect()->route('home')->with('error', 'Không tìm thấy user role '.$role);
     }
-    public function mockLogout() { Auth::logout(); return redirect()->route('home'); }
+
+    public function mockLogout()
+    {
+        Auth::logout();
+
+        return redirect()->route('home');
+    }
 
     /* ---- Real Auth ---- */
-    public function showLogin() { return view('auth.login'); }
+    public function showLogin()
+    {
+        return view('auth.login');
+    }
 
     public function login(Request $request)
     {
@@ -40,29 +55,42 @@ class AuthController extends Controller
 
         // Đếm số lần SAI theo cặp email + IP. Không đếm theo riêng IP để nhiều người
         // dùng chung mạng (phòng máy, buổi demo) không khóa lẫn nhau.
-        $throttleKey = 'login|' . Str::lower($credentials['email']) . '|' . $request->ip();
+        $throttleKey = 'login|'.Str::lower($credentials['email']).'|'.$request->ip();
         if (RateLimiter::tooManyAttempts($throttleKey, self::MAX_LOGIN_FAILURES)) {
             $seconds = RateLimiter::availableIn($throttleKey);
+
             return back()->with('error', "Bạn đã nhập sai quá nhiều lần. Vui lòng thử lại sau {$seconds} giây.")->withInput($request->only('email'));
         }
 
         if (Auth::attempt($credentials)) {
             RateLimiter::clear($throttleKey);
             $user = auth()->user();
-            if (!$user->is_active) {
+            if (! $user->is_active) {
                 Auth::logout();
+
                 return back()->with('error', 'Tài khoản của bạn đang chờ Admin phê duyệt.');
             }
             $request->session()->regenerate();
+
             return redirect()->route('dashboard');
         }
         RateLimiter::hit($throttleKey, 60);
+
         return back()->with('error', 'Email hoặc mật khẩu không đúng.')->withInput($request->only('email'));
     }
 
-    public function logout(Request $request) { Auth::logout(); $request->session()->invalidate(); return redirect()->route('home'); }
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
 
-    public function showRegister() { return view('auth.register'); }
+        return redirect()->route('home');
+    }
+
+    public function showRegister()
+    {
+        return view('auth.register');
+    }
 
     public function register(Request $request)
     {
@@ -94,8 +122,10 @@ class AuthController extends Controller
 
         if ($isActive) {
             Auth::login($user);
+
             return redirect()->route('dashboard')->with('success', 'Đăng ký thành công!');
         }
+
         return redirect()->route('login')->with('success', 'Đăng ký thành công! Vui lòng chờ Admin phê duyệt tài khoản của bạn.');
     }
 }

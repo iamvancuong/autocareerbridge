@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Company;
 
 use App\Http\Controllers\Controller;
@@ -12,15 +13,19 @@ class CompanyJobController extends Controller
     public function index()
     {
         $company = auth()->user()->active_company;
-        if (!$company) return redirect()->back()->with('error', 'Không tìm thấy thông tin doanh nghiệp.');
-        
+        if (! $company) {
+            return redirect()->back()->with('error', 'Không tìm thấy thông tin doanh nghiệp.');
+        }
+
         $jobs = Job::where('company_id', $company->id)->with('major')->latest()->paginate(10);
+
         return view('company.jobs.index', compact('jobs'));
     }
 
     public function create()
     {
         $majors = Major::all();
+
         return view('company.jobs.create', compact('majors'));
     }
 
@@ -36,7 +41,7 @@ class CompanyJobController extends Controller
             'major_id' => 'required|exists:majors,id',
             'description' => 'required|string',
             'requirements' => 'required|string',
-            'expires_at' => 'nullable|date|after_or_equal:' . Job::today(),
+            'expires_at' => 'nullable|date|after_or_equal:'.Job::today(),
         ], $this->messages());
 
         $company = auth()->user()->active_company;
@@ -56,14 +61,19 @@ class CompanyJobController extends Controller
 
     public function edit(Job $job)
     {
-        if ($job->company_id !== auth()->user()->active_company->id) abort(403);
+        if ($job->company_id !== auth()->user()->active_company->id) {
+            abort(403);
+        }
         $majors = Major::all();
+
         return view('company.jobs.edit', compact('job', 'majors'));
     }
 
     public function update(Request $request, Job $job)
     {
-        if ($job->company_id !== auth()->user()->active_company->id) abort(403);
+        if ($job->company_id !== auth()->user()->active_company->id) {
+            abort(403);
+        }
 
         $this->purifyRichTextInput($request);
 
@@ -75,7 +85,7 @@ class CompanyJobController extends Controller
             // Giữ nguyên hạn cũ thì cho qua, để tin quá hạn vẫn sửa được nội dung khác.
             'expires_at' => $request->input('expires_at') === $job->expires_at?->toDateString()
                 ? 'nullable|date'
-                : 'nullable|date|after_or_equal:' . Job::today(),
+                : 'nullable|date|after_or_equal:'.Job::today(),
         ], $this->messages());
 
         $job->update([
@@ -113,8 +123,11 @@ class CompanyJobController extends Controller
 
     public function destroy(Job $job)
     {
-        if ($job->company_id !== auth()->user()->active_company->id) abort(403);
+        if ($job->company_id !== auth()->user()->active_company->id) {
+            abort(403);
+        }
         $job->delete();
+
         return redirect()->route('company.jobs.index')->with('success', 'Đã xóa tin tuyển dụng.');
     }
 }

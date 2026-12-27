@@ -26,7 +26,7 @@ class AdminAccountRejectionTest extends TestCase
     private function pendingCompany(): User
     {
         return User::factory()->create([
-            'role'      => 'company',
+            'role' => 'company',
             'is_active' => false,
         ]);
     }

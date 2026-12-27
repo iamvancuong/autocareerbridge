@@ -1,14 +1,35 @@
 <?php
+
 namespace App\Models;
+
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-class Job extends Model {
+
+class Job extends Model
+{
     use SoftDeletes;
+
     protected $fillable = ['company_id', 'major_id', 'title', 'description', 'requirements', 'is_approved', 'expires_at'];
-    protected function casts(): array { return ['is_approved' => 'boolean', 'expires_at' => 'date']; }
-    public function company() { return $this->belongsTo(Company::class); }
-    public function major() { return $this->belongsTo(Major::class); }
-    public function applications() { return $this->hasMany(Application::class); }
+
+    protected function casts(): array
+    {
+        return ['is_approved' => 'boolean', 'expires_at' => 'date'];
+    }
+
+    public function company()
+    {
+        return $this->belongsTo(Company::class);
+    }
+
+    public function major()
+    {
+        return $this->belongsTo(Major::class);
+    }
+
+    public function applications()
+    {
+        return $this->hasMany(Application::class);
+    }
 
     /** Ngày hôm nay theo giờ Việt Nam, dạng Y-m-d. */
     public static function today(): string
@@ -36,10 +57,18 @@ class Job extends Model {
      */
     public function isViewableBy(?User $user): bool
     {
-        if ($this->is_approved) return true;
-        if (!$user) return false;
-        if ($user->role === 'admin') return true;
-        if ($user->hasCompanyRole()) return $user->active_company?->id === $this->company_id;
+        if ($this->is_approved) {
+            return true;
+        }
+        if (! $user) {
+            return false;
+        }
+        if ($user->role === 'admin') {
+            return true;
+        }
+        if ($user->hasCompanyRole()) {
+            return $user->active_company?->id === $this->company_id;
+        }
 
         return $user->role === 'student' && $user->student
             && $this->applications()->where('student_id', $user->student->id)->exists();

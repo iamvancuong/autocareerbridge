@@ -2,10 +2,12 @@
 
 namespace App\Services;
 
-use App\Models\Job;
-use App\Models\Student;
-use App\Models\Resume;
 use App\Models\Application;
+use App\Models\Job;
+use App\Models\Resume;
+use App\Models\Student;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
@@ -17,7 +19,7 @@ class ApplicationService
     /**
      * Student applies for a job with a specific resume
      *
-     * @param \DateTimeInterface|null $consentedAt Thời điểm sinh viên đồng ý xử lý dữ liệu CV.
+     * @param  \DateTimeInterface|null  $consentedAt  Thời điểm sinh viên đồng ý xử lý dữ liệu CV.
      */
     public function apply(Student $student, Job $job, Resume $resume, ?\DateTimeInterface $consentedAt = null): Application
     {
@@ -25,26 +27,26 @@ class ApplicationService
         // nếu không hai request song song đều đọc ra "chưa đạt hạn mức" rồi cùng
         // ghi. Lời gọi dịch vụ AI được đặt NGOÀI giao dịch vì đó là lời gọi mạng
         // kéo dài, không được phép giữ khóa cơ sở dữ liệu trong lúc chờ.
-        $application = \Illuminate\Support\Facades\DB::transaction(function () use ($student, $job, $resume, $consentedAt) {
+        $application = DB::transaction(function () use ($student, $job, $resume, $consentedAt) {
             // Khóa bản ghi sinh viên để mọi lượt nộp của cùng một sinh viên phải
             // xếp hàng lần lượt.
             Student::whereKey($student->id)->lockForUpdate()->first();
 
             $alreadyApplied = Application::where('student_id', $student->id)
-                                         ->where('job_id', $job->id)
-                                         ->exists();
+                ->where('job_id', $job->id)
+                ->exists();
 
             if ($alreadyApplied) {
                 throw new \Exception('Bạn đã nộp đơn vào vị trí này rồi.');
             }
 
-            $limit   = $this->pendingLimit();
+            $limit = $this->pendingLimit();
             $pending = $this->pendingCount($student);
 
             if ($pending >= $limit) {
                 throw new \Exception(
                     "Bạn đang có {$pending} hồ sơ chờ nhà tuyển dụng phản hồi (tối đa {$limit}). "
-                    . 'Hãy chờ có kết quả trước khi nộp thêm hồ sơ mới.'
+                    .'Hãy chờ có kết quả trước khi nộp thêm hồ sơ mới.'
                 );
             }
 
@@ -56,7 +58,7 @@ class ApplicationService
                     'consented_at' => $consentedAt,
                     'status' => 'pending',
                 ]);
-            } catch (\Illuminate\Database\QueryException $e) {
+            } catch (QueryException $e) {
                 // Ràng buộc UNIQUE (job_id, student_id) chặn trường hợp hai request
                 // song song cùng vượt qua bước kiểm tra ở trên.
                 if ($e->getCode() === '23000') {
@@ -82,9 +84,9 @@ class ApplicationService
     public function pendingCount(Student $student): int
     {
         return Application::active()
-                          ->where('student_id', $student->id)
-                          ->where('status', 'pending')
-                          ->count();
+            ->where('student_id', $student->id)
+            ->where('status', 'pending')
+            ->count();
     }
 
     /**
@@ -127,8 +129,9 @@ class ApplicationService
     public function evaluateWithAI(Application $application, Resume $resume): void
     {
         // Không có văn bản của CV thì điểm nào cũng vô nghĩa: không gọi AI, không trừ hạn mức.
-        if (!$resume->hasReadableContent()) {
+        if (! $resume->hasReadableContent()) {
             $this->markEvaluationUnavailable($application, 'Không đọc được nội dung CV (chỉ đọc được tệp PDF có lớp văn bản).');
+
             return;
         }
 
@@ -136,7 +139,7 @@ class ApplicationService
 
         // Mô tả công việc được soạn bằng CKEditor nên chứa thẻ HTML. Bỏ thẻ đi
         // để prompt gửi sang AI là văn bản thuần, không lãng phí token vào markup.
-        $jobDescription  = $job->plain_description;
+        $jobDescription = $job->plain_description;
         $jobRequirements = $job->plain_requirements;
 
         try {
@@ -148,23 +151,24 @@ class ApplicationService
         } catch (\RuntimeException $e) {
             Log::warning($e->getMessage(), ['application_id' => $application->id]);
             $this->markEvaluationUnavailable($application, 'Không xử lý được nội dung CV.');
+
             return;
         }
 
-        $prompt = "Bạn là một chuyên gia Tuyển dụng (HR) và Hệ thống ATS (Applicant Tracking System) khắt khe và công tâm.\n\n" .
-                  "Nhiệm vụ của bạn là đánh giá mức độ phù hợp của Ứng viên so với công việc dựa trên HỒ SƠ (CV) của họ và YÊU CẦU CÔNG VIỆC.\n\n" .
-                  "--- THÔNG TIN CÔNG VIỆC ---\n" .
-                  "- Vị trí: {$job->title}\n" .
-                  "- Mô tả: {$jobDescription}\n" .
-                  "- Yêu cầu bắt buộc: {$jobRequirements}\n\n" .
-                  "--- HỒ SƠ ỨNG VIÊN (CV) ---\n" .
-                  "{$cvText}\n\n" .
-                  "--- HƯỚNG DẪN ĐÁNH GIÁ ---\n" .
-                  "1. Đối chiếu sát sao các kỹ năng, kinh nghiệm trong CV với 'Yêu cầu bắt buộc' của công việc.\n" .
-                  "2. Chỉ chấm điểm cao (trên 80) nếu ứng viên thực sự có các kỹ năng hoặc kinh nghiệm cốt lõi được yêu cầu.\n" .
-                  "3. Nếu CV không liên quan hoặc thiếu quá nhiều kỹ năng quan trọng, hãy chấm điểm thấp (dưới 50).\n\n" .
-                  "Vui lòng trả về kết quả định dạng JSON chuẩn (không chứa code block markdown) với đúng 2 key sau:\n" .
-                  "- 'score': Một số nguyên từ 0 đến 100 thể hiện phần trăm độ khít (match) giữa CV và Công việc.\n" .
+        $prompt = "Bạn là một chuyên gia Tuyển dụng (HR) và Hệ thống ATS (Applicant Tracking System) khắt khe và công tâm.\n\n".
+                  "Nhiệm vụ của bạn là đánh giá mức độ phù hợp của Ứng viên so với công việc dựa trên HỒ SƠ (CV) của họ và YÊU CẦU CÔNG VIỆC.\n\n".
+                  "--- THÔNG TIN CÔNG VIỆC ---\n".
+                  "- Vị trí: {$job->title}\n".
+                  "- Mô tả: {$jobDescription}\n".
+                  "- Yêu cầu bắt buộc: {$jobRequirements}\n\n".
+                  "--- HỒ SƠ ỨNG VIÊN (CV) ---\n".
+                  "{$cvText}\n\n".
+                  "--- HƯỚNG DẪN ĐÁNH GIÁ ---\n".
+                  "1. Đối chiếu sát sao các kỹ năng, kinh nghiệm trong CV với 'Yêu cầu bắt buộc' của công việc.\n".
+                  "2. Chỉ chấm điểm cao (trên 80) nếu ứng viên thực sự có các kỹ năng hoặc kinh nghiệm cốt lõi được yêu cầu.\n".
+                  "3. Nếu CV không liên quan hoặc thiếu quá nhiều kỹ năng quan trọng, hãy chấm điểm thấp (dưới 50).\n\n".
+                  "Vui lòng trả về kết quả định dạng JSON chuẩn (không chứa code block markdown) với đúng 2 key sau:\n".
+                  "- 'score': Một số nguyên từ 0 đến 100 thể hiện phần trăm độ khít (match) giữa CV và Công việc.\n".
                   "- 'review': Một đoạn nhận xét ngắn gọn, súc tích (tiếng Việt, khoảng 50-100 từ) giải thích lý do cho số điểm này. Nêu rõ ứng viên có điểm mạnh gì và đang thiếu hụt yêu cầu cốt lõi nào.";
 
         try {
@@ -172,27 +176,29 @@ class ApplicationService
             $apiKey = config('services.openai.key');
             $apiBase = config('services.openai.base');
 
-            if (!$apiKey || $apiKey == '') {
+            if (! $apiKey || $apiKey == '') {
                 Log::warning('Bỏ qua chấm điểm AI: chưa cấu hình OPENAI_API_KEY.', ['application_id' => $application->id]);
                 $this->markEvaluationUnavailable($application, 'Chưa cấu hình API key cho dịch vụ AI.');
+
                 return;
             }
 
-            if (!$this->reserveDailyAiCall($application->student)) {
+            if (! $this->reserveDailyAiCall($application->student)) {
                 $this->markEvaluationUnavailable($application, 'Đã đạt hạn mức chấm điểm AI trong ngày.');
+
                 return;
             }
 
             $response = Http::connectTimeout(5)->timeout((int) config('services.openai.timeout'))->withHeaders([
-                'Authorization' => 'Bearer ' . $apiKey,
+                'Authorization' => 'Bearer '.$apiKey,
                 'Content-Type' => 'application/json',
                 'HTTP-Referer' => config('app.url'), // OpenRouter requirement
                 'X-Title' => 'Auto Career Bridge', // OpenRouter requirement
-            ])->post($apiBase . '/chat/completions', [
+            ])->post($apiBase.'/chat/completions', [
                 'model' => config('services.openai.model'),
                 'messages' => [
                     ['role' => 'system', 'content' => 'You are a strict and objective ATS (Applicant Tracking System).'],
-                    ['role' => 'user', 'content' => $prompt]
+                    ['role' => 'user', 'content' => $prompt],
                 ],
                 'temperature' => 0.3,
             ]);
@@ -226,7 +232,7 @@ class ApplicationService
                 $this->markEvaluationUnavailable($application, 'Không gọi được dịch vụ AI.');
             }
         } catch (\Exception $e) {
-            Log::error('Error during AI Evaluation: ' . $e->getMessage());
+            Log::error('Error during AI Evaluation: '.$e->getMessage());
             $this->markEvaluationUnavailable($application, 'Lỗi hệ thống khi chấm điểm.');
         }
     }

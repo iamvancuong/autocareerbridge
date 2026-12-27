@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Company;
+use App\Models\Hiring;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -69,13 +71,13 @@ class RoleAccessControlTest extends TestCase
         // Role phụ 'hiring' phải đi kèm bản ghi Hiring trỏ về Company,
         // vì User::getActiveCompanyAttribute() resolve công ty qua quan hệ này.
         $owner = $this->userWithRole('company');
-        $company = \App\Models\Company::create([
+        $company = Company::create([
             'user_id' => $owner->id,
             'company_name' => 'Test Corp',
         ]);
 
         $hr = $this->userWithRole('hiring');
-        \App\Models\Hiring::create([
+        Hiring::create([
             'user_id' => $hr->id,
             'company_id' => $company->id,
             'position' => 'Recruiter',

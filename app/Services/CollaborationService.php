@@ -2,9 +2,9 @@
 
 namespace App\Services;
 
+use App\Models\Collaboration;
 use App\Models\Company;
 use App\Models\University;
-use App\Models\Collaboration;
 use Illuminate\Database\Eloquent\Collection;
 
 class CollaborationService
@@ -12,14 +12,14 @@ class CollaborationService
     /**
      * Gửi yêu cầu hợp tác.
      *
-     * @param string $initiatedBy Bên gửi: 'company' hoặc 'university' (không phải tên vai trò).
+     * @param  string  $initiatedBy  Bên gửi: 'company' hoặc 'university' (không phải tên vai trò).
      */
     public function sendRequest(Company $company, University $university, string $initiatedBy): Collaboration
     {
         // Check if a request already exists
         $existing = Collaboration::where('company_id', $company->id)
-                                ->where('university_id', $university->id)
-                                ->first();
+            ->where('university_id', $university->id)
+            ->first();
 
         if ($existing) {
             if ($existing->status === 'approved') {
@@ -29,13 +29,14 @@ class CollaborationService
                 throw new \Exception('Đã có yêu cầu hợp tác đang chờ xử lý.');
             }
             if ($existing->status === 'rejected') {
-                if (!$existing->canBeResent()) {
+                if (! $existing->canBeResent()) {
                     $cooldownEnd = $existing->resendAvailableAt();
                     $daysLeft = (int) ceil(now()->diffInDays($cooldownEnd, false));
                     throw new \Exception("Yêu cầu đã bị từ chối. Bạn có thể gửi lại sau {$daysLeft} ngày nữa (sau {$cooldownEnd->vnFormat('d/m/Y')}).");
                 }
                 // Cooldown passed — reuse the record
                 $existing->update(['status' => 'pending', 'initiated_by' => $initiatedBy]);
+
                 return $existing;
             }
         }
@@ -78,9 +79,9 @@ class CollaborationService
     public function isCollaborating(Company $company, University $university): bool
     {
         return Collaboration::where('company_id', $company->id)
-                            ->where('university_id', $university->id)
-                            ->where('status', 'approved')
-                            ->exists();
+            ->where('university_id', $university->id)
+            ->where('status', 'approved')
+            ->exists();
     }
 
     /**
@@ -90,7 +91,7 @@ class CollaborationService
     {
         return University::whereHas('collaborations', function ($query) use ($company) {
             $query->where('company_id', $company->id)
-                  ->where('status', 'approved');
+                ->where('status', 'approved');
         })->get();
     }
 }

@@ -1,9 +1,8 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Notification;
-use App\Services\NotificationService;
-use Illuminate\Http\Request;
 
 class NotificationController extends Controller
 {
@@ -13,6 +12,7 @@ class NotificationController extends Controller
             ->latest()->paginate(15);
         // Mark all as read when visiting the page
         Notification::where('user_id', auth()->id())->where('is_read', false)->update(['is_read' => true]);
+
         return view('notifications.index', compact('notifications'));
     }
 
@@ -21,6 +21,7 @@ class NotificationController extends Controller
         if ($notification->user_id === auth()->id()) {
             $notification->update(['is_read' => true]);
         }
+
         return redirect($notification->url ?? route('notifications.index'));
     }
 }

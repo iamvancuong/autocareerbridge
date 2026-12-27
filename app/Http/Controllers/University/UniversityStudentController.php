@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\University;
 
 use App\Http\Controllers\Controller;
@@ -10,7 +11,9 @@ class UniversityStudentController extends Controller
     public function index(Request $request)
     {
         $university = auth()->user()->active_university;
-        if (!$university) abort(403);
+        if (! $university) {
+            abort(403);
+        }
 
         // Danh sách chuyên ngành của trường (để lọc) — chỉ các ngành trường đào tạo.
         $majors = $university->majors()->orderBy('name')->get();
@@ -28,8 +31,8 @@ class UniversityStudentController extends Controller
                 $term = $request->search;
                 $q->where(function ($w) use ($term) {
                     $w->where('student_code', 'like', "%{$term}%")
-                      ->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%{$term}%")
-                                                        ->orWhere('email', 'like', "%{$term}%"));
+                        ->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%{$term}%")
+                            ->orWhere('email', 'like', "%{$term}%"));
                 });
             })
             ->with(['user', 'major.field'])

@@ -84,10 +84,10 @@ class DemoDataSeeder extends Seeder
     private function user(string $name, string $email, string $role, bool $active = true): User
     {
         return User::create([
-            'name'      => $name,
-            'email'     => $email,
-            'password'  => $this->pw,
-            'role'      => $role,
+            'name' => $name,
+            'email' => $email,
+            'password' => $this->pw,
+            'role' => $role,
             'is_active' => $active,
         ]);
     }
@@ -148,15 +148,15 @@ class DemoDataSeeder extends Seeder
         // hỗ trợ nhiều trường, nhưng dữ liệu được dồn về HUMG để demo mạch lạc.
         $data = [
             [
-                'key'   => 'humg',
-                'name'  => 'Trường Đại học Mỏ - Địa chất',
+                'key' => 'humg',
+                'name' => 'Trường Đại học Mỏ - Địa chất',
                 'email' => 'humg@demo.local',
-                'web'   => 'https://humg.edu.vn',
-                'addr'  => 'Số 18 Phố Viên, phường Đức Thắng, quận Bắc Từ Liêm, Hà Nội',
-                'desc'  => 'Trường đại học kỹ thuật đa ngành với thế mạnh truyền thống về Mỏ, Địa chất, '
-                         . 'Dầu khí, Trắc địa - Bản đồ, bên cạnh Công nghệ thông tin, Cơ điện, Xây dựng, '
-                         . 'Môi trường và Kinh tế. Trung tâm Quan hệ doanh nghiệp của trường thường xuyên '
-                         . 'tổ chức ngày hội việc làm và kết nối thực tập cho sinh viên năm cuối.',
+                'web' => 'https://humg.edu.vn',
+                'addr' => 'Số 18 Phố Viên, phường Đức Thắng, quận Bắc Từ Liêm, Hà Nội',
+                'desc' => 'Trường đại học kỹ thuật đa ngành với thế mạnh truyền thống về Mỏ, Địa chất, '
+                         .'Dầu khí, Trắc địa - Bản đồ, bên cạnh Công nghệ thông tin, Cơ điện, Xây dựng, '
+                         .'Môi trường và Kinh tế. Trung tâm Quan hệ doanh nghiệp của trường thường xuyên '
+                         .'tổ chức ngày hội việc làm và kết nối thực tập cho sinh viên năm cuối.',
                 'affair' => ['Nguyễn Thị Hồng Vân', 'vp.humg@demo.local', 'Trung tâm Quan hệ doanh nghiệp & Hỗ trợ sinh viên'],
             ],
         ];
@@ -167,11 +167,11 @@ class DemoDataSeeder extends Seeder
         foreach ($data as $row) {
             $u = $this->user($row['name'], $row['email'], 'university');
             $uni = University::create([
-                'user_id'         => $u->id,
+                'user_id' => $u->id,
                 'university_name' => $row['name'],
-                'website'         => $row['web'],
-                'description'     => $row['desc'],
-                'address'         => $row['addr'],
+                'website' => $row['web'],
+                'description' => $row['desc'],
+                'address' => $row['addr'],
             ]);
 
             // HUMG đào tạo toàn bộ 47 ngành trong danh mục (pivot major_university)
@@ -181,9 +181,9 @@ class DemoDataSeeder extends Seeder
             [$affName, $affEmail, $dept] = $row['affair'];
             $affUser = $this->user($affName, $affEmail, 'academic_affairs');
             AcademicAffair::create([
-                'user_id'       => $affUser->id,
+                'user_id' => $affUser->id,
                 'university_id' => $uni->id,
-                'department'    => $dept,
+                'department' => $dept,
             ]);
 
             $out[$row['key']] = $uni;
@@ -202,85 +202,85 @@ class DemoDataSeeder extends Seeder
         // thật để màn hình demo gần thực tế; mọi tài khoản/tin tuyển dụng là hư cấu.
         $data = [
             [
-                'key'   => 'tkv',
-                'name'  => 'Tập đoàn Công nghiệp Than - Khoáng sản Việt Nam (TKV)',
+                'key' => 'tkv',
+                'name' => 'Tập đoàn Công nghiệp Than - Khoáng sản Việt Nam (TKV)',
                 'email' => 'hr.tkv@demo.local',
-                'web'   => 'https://www.vinacomin.vn',
-                'addr'  => 'Số 226 Lê Duẩn, phường Trung Phụng, quận Đống Đa, Hà Nội',
-                'desc'  => 'Tập đoàn nhà nước hàng đầu về khai thác than và khoáng sản. Tuyển dụng kỹ sư '
-                         . 'khai thác mỏ, tuyển khoáng, cơ điện mỏ và cán bộ an toàn cho các công ty '
-                         . 'thành viên vùng Quảng Ninh và Tây Nguyên.',
-                'hr'    => ['Hoàng Minh Đức', 'ts.tkv@demo.local', 'Ban Tổ chức Nhân sự'],
+                'web' => 'https://www.vinacomin.vn',
+                'addr' => 'Số 226 Lê Duẩn, phường Trung Phụng, quận Đống Đa, Hà Nội',
+                'desc' => 'Tập đoàn nhà nước hàng đầu về khai thác than và khoáng sản. Tuyển dụng kỹ sư '
+                         .'khai thác mỏ, tuyển khoáng, cơ điện mỏ và cán bộ an toàn cho các công ty '
+                         .'thành viên vùng Quảng Ninh và Tây Nguyên.',
+                'hr' => ['Hoàng Minh Đức', 'ts.tkv@demo.local', 'Ban Tổ chức Nhân sự'],
             ],
             [
-                'key'   => 'pvep',
-                'name'  => 'Tổng Công ty Thăm dò Khai thác Dầu khí (PVEP)',
+                'key' => 'pvep',
+                'name' => 'Tổng Công ty Thăm dò Khai thác Dầu khí (PVEP)',
                 'email' => 'hr.pvep@demo.local',
-                'web'   => 'https://www.pvep.com.vn',
-                'addr'  => 'Tòa nhà Viện Dầu khí, số 167 Trung Kính, quận Cầu Giấy, Hà Nội',
-                'desc'  => 'Đơn vị nòng cốt của Petrovietnam trong thăm dò và khai thác dầu khí. Tuyển kỹ sư '
-                         . 'địa vật lý, công nghệ mỏ - dầu khí và quản lý mỏ cho các dự án trong và ngoài nước.',
-                'hr'    => ['Nguyễn Thu Trang', 'ts.pvep@demo.local', 'Chuyên viên Tuyển dụng'],
+                'web' => 'https://www.pvep.com.vn',
+                'addr' => 'Tòa nhà Viện Dầu khí, số 167 Trung Kính, quận Cầu Giấy, Hà Nội',
+                'desc' => 'Đơn vị nòng cốt của Petrovietnam trong thăm dò và khai thác dầu khí. Tuyển kỹ sư '
+                         .'địa vật lý, công nghệ mỏ - dầu khí và quản lý mỏ cho các dự án trong và ngoài nước.',
+                'hr' => ['Nguyễn Thu Trang', 'ts.pvep@demo.local', 'Chuyên viên Tuyển dụng'],
             ],
             [
-                'key'   => 'pvd',
-                'name'  => 'Tổng Công ty CP Khoan và Dịch vụ Khoan Dầu khí (PV Drilling)',
+                'key' => 'pvd',
+                'name' => 'Tổng Công ty CP Khoan và Dịch vụ Khoan Dầu khí (PV Drilling)',
                 'email' => 'hr.pvd@demo.local',
-                'web'   => 'https://www.pvdrilling.com.vn',
-                'addr'  => 'Số 105 Láng Hạ, phường Láng Hạ, quận Đống Đa, Hà Nội',
-                'desc'  => 'Doanh nghiệp cung cấp dịch vụ khoan và kỹ thuật giếng khoan dầu khí. Tuyển kỹ sư '
-                         . 'khoan, cơ khí thiết bị khoan và kỹ thuật dầu khí cho các giàn khoan.',
-                'hr'    => ['Đặng Hải Nam', 'ts.pvd@demo.local', 'Phòng Nhân sự'],
+                'web' => 'https://www.pvdrilling.com.vn',
+                'addr' => 'Số 105 Láng Hạ, phường Láng Hạ, quận Đống Đa, Hà Nội',
+                'desc' => 'Doanh nghiệp cung cấp dịch vụ khoan và kỹ thuật giếng khoan dầu khí. Tuyển kỹ sư '
+                         .'khoan, cơ khí thiết bị khoan và kỹ thuật dầu khí cho các giàn khoan.',
+                'hr' => ['Đặng Hải Nam', 'ts.pvd@demo.local', 'Phòng Nhân sự'],
             ],
             [
-                'key'   => 'thanglong',
-                'name'  => 'Công ty Cổ phần Tư vấn Trắc địa và Bản đồ Thăng Long',
+                'key' => 'thanglong',
+                'name' => 'Công ty Cổ phần Tư vấn Trắc địa và Bản đồ Thăng Long',
                 'email' => 'hr.thanglong@demo.local',
-                'web'   => null,
-                'addr'  => 'Số 25 Nguyễn Xiển, phường Hạ Đình, quận Thanh Xuân, Hà Nội',
-                'desc'  => 'Doanh nghiệp tư vấn khảo sát địa hình, trắc địa công trình và xây dựng cơ sở '
-                         . 'dữ liệu GIS, quản lý đất đai cho các dự án hạ tầng khu vực phía Bắc.',
-                'hr'    => ['Lý Văn Cường', 'ts.thanglong@demo.local', 'Trưởng phòng Hành chính - Nhân sự'],
+                'web' => null,
+                'addr' => 'Số 25 Nguyễn Xiển, phường Hạ Đình, quận Thanh Xuân, Hà Nội',
+                'desc' => 'Doanh nghiệp tư vấn khảo sát địa hình, trắc địa công trình và xây dựng cơ sở '
+                         .'dữ liệu GIS, quản lý đất đai cho các dự án hạ tầng khu vực phía Bắc.',
+                'hr' => ['Lý Văn Cường', 'ts.thanglong@demo.local', 'Trưởng phòng Hành chính - Nhân sự'],
             ],
             [
-                'key'   => 'coninco',
-                'name'  => 'Công ty CP Tư vấn Công nghệ, Thiết bị và Kiểm định Xây dựng (CONINCO)',
+                'key' => 'coninco',
+                'name' => 'Công ty CP Tư vấn Công nghệ, Thiết bị và Kiểm định Xây dựng (CONINCO)',
                 'email' => 'hr.coninco@demo.local',
-                'web'   => 'https://coninco.com.vn',
-                'addr'  => 'Số 4 Tôn Thất Tùng, phường Kim Liên, quận Đống Đa, Hà Nội',
-                'desc'  => 'Doanh nghiệp tư vấn thiết kế, địa kỹ thuật và kiểm định chất lượng công trình '
-                         . 'xây dựng. Tuyển kỹ sư xây dựng, địa kỹ thuật và quản lý xây dựng.',
-                'hr'    => ['Trịnh Quốc Khánh', 'ts.coninco@demo.local', 'Phòng Tổ chức - Hành chính'],
+                'web' => 'https://coninco.com.vn',
+                'addr' => 'Số 4 Tôn Thất Tùng, phường Kim Liên, quận Đống Đa, Hà Nội',
+                'desc' => 'Doanh nghiệp tư vấn thiết kế, địa kỹ thuật và kiểm định chất lượng công trình '
+                         .'xây dựng. Tuyển kỹ sư xây dựng, địa kỹ thuật và quản lý xây dựng.',
+                'hr' => ['Trịnh Quốc Khánh', 'ts.coninco@demo.local', 'Phòng Tổ chức - Hành chính'],
             ],
             [
-                'key'   => 'tnmt',
-                'name'  => 'Tổng Công ty Tài nguyên và Môi trường Việt Nam (TMV)',
+                'key' => 'tnmt',
+                'name' => 'Tổng Công ty Tài nguyên và Môi trường Việt Nam (TMV)',
                 'email' => 'hr.tnmt@demo.local',
-                'web'   => 'https://tnmt.com.vn',
-                'addr'  => 'Số 85 Nguyễn Chí Thanh, phường Láng Hạ, quận Đống Đa, Hà Nội',
-                'desc'  => 'Doanh nghiệp hoạt động trong đo đạc bản đồ, quản lý tài nguyên, đánh giá và '
-                         . 'quan trắc môi trường. Tuyển kỹ sư môi trường, quản lý đất đai và tài nguyên khoáng sản.',
-                'hr'    => ['Vũ Thị Ngọc Ánh', 'ts.tnmt@demo.local', 'Chuyên viên Nhân sự'],
+                'web' => 'https://tnmt.com.vn',
+                'addr' => 'Số 85 Nguyễn Chí Thanh, phường Láng Hạ, quận Đống Đa, Hà Nội',
+                'desc' => 'Doanh nghiệp hoạt động trong đo đạc bản đồ, quản lý tài nguyên, đánh giá và '
+                         .'quan trắc môi trường. Tuyển kỹ sư môi trường, quản lý đất đai và tài nguyên khoáng sản.',
+                'hr' => ['Vũ Thị Ngọc Ánh', 'ts.tnmt@demo.local', 'Chuyên viên Nhân sự'],
             ],
             [
-                'key'   => 'fpt',
-                'name'  => 'Công ty TNHH Phần mềm FPT (FPT Software)',
+                'key' => 'fpt',
+                'name' => 'Công ty TNHH Phần mềm FPT (FPT Software)',
                 'email' => 'hr.fpt@demo.local',
-                'web'   => 'https://fptsoftware.com',
-                'addr'  => 'Tòa nhà FPT, Khu Công nghệ cao Hòa Lạc, huyện Thạch Thất, Hà Nội',
-                'desc'  => 'Công ty phần mềm lớn nhất Việt Nam. Chương trình FPT Fresher tuyển sinh viên '
-                         . 'khối Công nghệ thông tin và Khoa học dữ liệu mới tốt nghiệp theo nhiều đợt trong năm.',
-                'hr'    => ['Bùi Thị Phương Thảo', 'ts.fpt@demo.local', 'Chuyên viên Tuyển dụng'],
+                'web' => 'https://fptsoftware.com',
+                'addr' => 'Tòa nhà FPT, Khu Công nghệ cao Hòa Lạc, huyện Thạch Thất, Hà Nội',
+                'desc' => 'Công ty phần mềm lớn nhất Việt Nam. Chương trình FPT Fresher tuyển sinh viên '
+                         .'khối Công nghệ thông tin và Khoa học dữ liệu mới tốt nghiệp theo nhiều đợt trong năm.',
+                'hr' => ['Bùi Thị Phương Thảo', 'ts.fpt@demo.local', 'Chuyên viên Tuyển dụng'],
             ],
             [
-                'key'   => 'viettel',
-                'name'  => 'Tổng Công ty Giải pháp Doanh nghiệp Viettel',
+                'key' => 'viettel',
+                'name' => 'Tổng Công ty Giải pháp Doanh nghiệp Viettel',
                 'email' => 'hr.viettel@demo.local',
-                'web'   => 'https://viettelsolutions.vn',
-                'addr'  => 'Số 1 Trần Hữu Dực, phường Mỹ Đình 2, quận Nam Từ Liêm, Hà Nội',
-                'desc'  => 'Đơn vị thành viên của Tập đoàn Viettel, cung cấp giải pháp chuyển đổi số, tự động '
-                         . 'hoá và IoT cho khối chính phủ và doanh nghiệp. Tuyển kỹ sư CNTT và điều khiển tự động hoá.',
-                'hr'    => ['Ngô Thị Lan Hương', 'ts.viettel@demo.local', 'Phụ trách Tuyển dụng khối Kỹ thuật'],
+                'web' => 'https://viettelsolutions.vn',
+                'addr' => 'Số 1 Trần Hữu Dực, phường Mỹ Đình 2, quận Nam Từ Liêm, Hà Nội',
+                'desc' => 'Đơn vị thành viên của Tập đoàn Viettel, cung cấp giải pháp chuyển đổi số, tự động '
+                         .'hoá và IoT cho khối chính phủ và doanh nghiệp. Tuyển kỹ sư CNTT và điều khiển tự động hoá.',
+                'hr' => ['Ngô Thị Lan Hương', 'ts.viettel@demo.local', 'Phụ trách Tuyển dụng khối Kỹ thuật'],
             ],
         ];
 
@@ -288,20 +288,20 @@ class DemoDataSeeder extends Seeder
         foreach ($data as $row) {
             $u = $this->user($row['name'], $row['email'], 'company');
             $co = Company::create([
-                'user_id'      => $u->id,
+                'user_id' => $u->id,
                 'company_name' => $row['name'],
-                'website'      => $row['web'],
-                'description'  => $row['desc'],
-                'address'      => $row['addr'],
+                'website' => $row['web'],
+                'description' => $row['desc'],
+                'address' => $row['addr'],
             ]);
 
             // Tài khoản nhân viên tuyển dụng — minh hoạ vai trò phụ hiring
             [$hrName, $hrEmail, $position] = $row['hr'];
             $hrUser = $this->user($hrName, $hrEmail, 'hiring');
             Hiring::create([
-                'user_id'    => $hrUser->id,
+                'user_id' => $hrUser->id,
                 'company_id' => $co->id,
-                'position'   => $position,
+                'position' => $position,
             ]);
 
             $out[$row['key']] = $co;
@@ -310,10 +310,10 @@ class DemoDataSeeder extends Seeder
         // Một hồ sơ doanh nghiệp đang chờ quản trị viên phê duyệt — để demo màn hình Duyệt tài khoản
         $p1 = $this->user('Công ty CP Địa chất và Khoáng sản Đông Dương', 'hr.dongduong@demo.local', 'company', false);
         Company::create([
-            'user_id'      => $p1->id,
+            'user_id' => $p1->id,
             'company_name' => 'Công ty CP Địa chất và Khoáng sản Đông Dương',
-            'address'      => 'Số 67 Phố Vọng, phường Phương Liệt, quận Thanh Xuân, Hà Nội',
-            'description'  => 'Tư vấn thăm dò địa chất, đánh giá trữ lượng và khai thác khoáng sản.',
+            'address' => 'Số 67 Phố Vọng, phường Phương Liệt, quận Thanh Xuân, Hà Nội',
+            'description' => 'Tư vấn thăm dò địa chất, đánh giá trữ lượng và khai thác khoáng sản.',
         ]);
 
         return $out;
@@ -343,12 +343,12 @@ class DemoDataSeeder extends Seeder
         foreach ($rows as [$c, $u, $status, $by, $days]) {
             $at = now()->subDays($days);
             Collaboration::create([
-                'company_id'    => $co[$c]->id,
+                'company_id' => $co[$c]->id,
                 'university_id' => $uni[$u]->id,
-                'status'        => $status,
-                'initiated_by'  => $by,
-                'created_at'    => $at,
-                'updated_at'    => $at->copy()->addDays(min(3, $days)),
+                'status' => $status,
+                'initiated_by' => $by,
+                'created_at' => $at,
+                'updated_at' => $at->copy()->addDays(min(3, $days)),
             ]);
         }
     }
@@ -360,35 +360,35 @@ class DemoDataSeeder extends Seeder
         // Toàn bộ sự kiện do HUMG tổ chức.
         $rows = [
             ['humg', 'tkv', 'Ngày hội Việc làm & Kết nối Doanh nghiệp HUMG 2026',
-             'Sự kiện thường niên quy tụ hơn 40 doanh nghiệp khối Mỏ - Địa chất - Dầu khí - Xây dựng '
-             . 'tuyển dụng trực tiếp tại sân trường. Sinh viên năm 3, năm 4 mang theo CV để phỏng vấn nhanh.', 14],
+                'Sự kiện thường niên quy tụ hơn 40 doanh nghiệp khối Mỏ - Địa chất - Dầu khí - Xây dựng '
+                .'tuyển dụng trực tiếp tại sân trường. Sinh viên năm 3, năm 4 mang theo CV để phỏng vấn nhanh.', 14],
             ['humg', 'pvep', 'Hội thảo: Cơ hội nghề nghiệp ngành Dầu khí và Địa vật lý',
-             'Chia sẻ từ kỹ sư đang làm việc tại doanh nghiệp về lộ trình nghề nghiệp, các kỹ năng '
-             . 'cần chuẩn bị và cách viết CV thuyết phục cho khối dầu khí.', 27],
+                'Chia sẻ từ kỹ sư đang làm việc tại doanh nghiệp về lộ trình nghề nghiệp, các kỹ năng '
+                .'cần chuẩn bị và cách viết CV thuyết phục cho khối dầu khí.', 27],
             ['humg', null, 'Workshop: Kỹ năng phỏng vấn và đàm phán lương cho sinh viên mới ra trường',
-             'Buổi thực hành phỏng vấn thử với phản hồi trực tiếp từ chuyên viên nhân sự.', 41],
+                'Buổi thực hành phỏng vấn thử với phản hồi trực tiếp từ chuyên viên nhân sự.', 41],
             ['humg', 'thanglong', 'Tech Talk: Ứng dụng GIS và viễn thám trong quản lý tài nguyên',
-             'Giới thiệu các công cụ ArcGIS, QGIS và quy trình xây dựng cơ sở dữ liệu không gian '
-             . 'trong các dự án hạ tầng và quản lý đất đai.', 9],
+                'Giới thiệu các công cụ ArcGIS, QGIS và quy trình xây dựng cơ sở dữ liệu không gian '
+                .'trong các dự án hạ tầng và quản lý đất đai.', 9],
             ['humg', 'coninco', 'Seminar: Địa kỹ thuật và an toàn trong công trình ngầm đô thị',
-             'Chia sẻ kinh nghiệm khảo sát địa chất công trình và thiết kế công trình ngầm.', 20],
+                'Chia sẻ kinh nghiệm khảo sát địa chất công trình và thiết kế công trình ngầm.', 20],
             // Sự kiện đã diễn ra
             ['humg', 'tnmt', 'Hội thảo: Chuyển đổi số trong quan trắc và quản lý môi trường',
-             'Tổng kết chương trình đã diễn ra với hơn 200 sinh viên tham dự.', -18],
+                'Tổng kết chương trình đã diễn ra với hơn 200 sinh viên tham dự.', -18],
             ['humg', 'fpt', 'FPT Software Career Day tại HUMG 2026',
-             'Chương trình tuyển dụng Fresher khối Công nghệ thông tin đợt 1 năm 2026.', -35],
+                'Chương trình tuyển dụng Fresher khối Công nghệ thông tin đợt 1 năm 2026.', -35],
         ];
 
         foreach ($rows as [$u, $c, $title, $desc, $inDays]) {
             $date = now()->addDays($inDays)->startOfDay();
             Workshop::create([
                 'university_id' => $uni[$u]->id,
-                'company_id'    => $c ? $co[$c]->id : null,
-                'title'         => $title,
-                'description'   => $desc,
-                'date'          => $date,
-                'scheduled_at'  => $date->copy()->setTime(8, 30),
-                'created_at'    => now()->subDays(max(1, abs($inDays) + 10)),
+                'company_id' => $c ? $co[$c]->id : null,
+                'title' => $title,
+                'description' => $desc,
+                'date' => $date,
+                'scheduled_at' => $date->copy()->setTime(8, 30),
+                'created_at' => now()->subDays(max(1, abs($inDays) + 10)),
             ]);
         }
     }
@@ -448,14 +448,14 @@ class DemoDataSeeder extends Seeder
             $u = $this->user($name, $email, 'student');
 
             $st = Student::create([
-                'user_id'       => $u->id,
+                'user_id' => $u->id,
                 'university_id' => $uni[$uniKey]->id,
-                'major_id'      => $this->majorId($majorName),
-                'student_code'  => $code,
-                'gpa'           => $gpa,
+                'major_id' => $this->majorId($majorName),
+                'student_code' => $code,
+                'gpa' => $gpa,
             ]);
 
-            $ids = array_values(array_filter(array_map(fn($s) => $skillIds[$s] ?? null, $skills)));
+            $ids = array_values(array_filter(array_map(fn ($s) => $skillIds[$s] ?? null, $skills)));
             $st->skills()->sync($ids);
 
             $this->makeResume($st, $name, $majorName, $uni[$uniKey]->university_name, $gpa, $skills);
@@ -471,7 +471,7 @@ class DemoDataSeeder extends Seeder
     {
         $parts = explode(' ', Str::lower(Str::ascii($name)));
         $given = array_pop($parts);
-        $initials = implode('', array_map(fn($p) => $p[0] ?? '', $parts));
+        $initials = implode('', array_map(fn ($p) => $p[0] ?? '', $parts));
 
         return sprintf('%s.%s%02d@demo.local', $given, $initials, $i + 1);
     }
@@ -482,32 +482,32 @@ class DemoDataSeeder extends Seeder
      */
     private function makeResume(Student $st, string $name, string $major, string $uniName, float $gpa, array $skills): void
     {
-        $file = 'resumes/cv_' . $st->student_code . '_' . Str::random(8) . '.pdf';
+        $file = 'resumes/cv_'.$st->student_code.'_'.Str::random(8).'.pdf';
         Storage::disk(Resume::DISK)->put($file, $this->buildPdf($name, $major, $uniName, $gpa, $skills));
 
         $content = "HỒ SƠ ỨNG VIÊN\n"
-            . "Họ và tên: {$name}\n"
-            . "Trường: {$uniName}\n"
-            . "Chuyên ngành: {$major} — Điểm trung bình tích lũy: {$gpa}/4.0\n\n"
-            . "MỤC TIÊU NGHỀ NGHIỆP\n"
-            . "Tìm kiếm vị trí thực tập sinh hoặc kỹ sư mới tốt nghiệp đúng chuyên ngành "
-            . "{$major}, mong muốn được tham gia dự án thực tế để tích lũy kinh nghiệm và "
-            . "phát triển lên vị trí kỹ sư chính thức trong 2 năm tới.\n\n"
-            . "KỸ NĂNG CHUYÊN MÔN\n- " . implode("\n- ", $skills) . "\n\n"
-            . "DỰ ÁN ĐÃ THỰC HIỆN\n"
-            . "- Đồ án môn học: xây dựng ứng dụng web quản lý theo mô hình MVC, có phân quyền "
-            . "người dùng và kết nối cơ sở dữ liệu quan hệ.\n"
-            . "- Bài tập lớn nhóm 4 thành viên: phân tích yêu cầu, thiết kế cơ sở dữ liệu và "
-            . "lập trình các chức năng chính; sử dụng Git để quản lý mã nguồn.\n\n"
-            . "HOẠT ĐỘNG\nThành viên câu lạc bộ Tin học của trường, tham gia hỗ trợ tổ chức "
-            . "ngày hội việc làm thường niên.\n";
+            ."Họ và tên: {$name}\n"
+            ."Trường: {$uniName}\n"
+            ."Chuyên ngành: {$major} — Điểm trung bình tích lũy: {$gpa}/4.0\n\n"
+            ."MỤC TIÊU NGHỀ NGHIỆP\n"
+            .'Tìm kiếm vị trí thực tập sinh hoặc kỹ sư mới tốt nghiệp đúng chuyên ngành '
+            ."{$major}, mong muốn được tham gia dự án thực tế để tích lũy kinh nghiệm và "
+            ."phát triển lên vị trí kỹ sư chính thức trong 2 năm tới.\n\n"
+            ."KỸ NĂNG CHUYÊN MÔN\n- ".implode("\n- ", $skills)."\n\n"
+            ."DỰ ÁN ĐÃ THỰC HIỆN\n"
+            .'- Đồ án môn học: xây dựng ứng dụng web quản lý theo mô hình MVC, có phân quyền '
+            ."người dùng và kết nối cơ sở dữ liệu quan hệ.\n"
+            .'- Bài tập lớn nhóm 4 thành viên: phân tích yêu cầu, thiết kế cơ sở dữ liệu và '
+            ."lập trình các chức năng chính; sử dụng Git để quản lý mã nguồn.\n\n"
+            ."HOẠT ĐỘNG\nThành viên câu lạc bộ Tin học của trường, tham gia hỗ trợ tổ chức "
+            ."ngày hội việc làm thường niên.\n";
 
         Resume::create([
-            'student_id'    => $st->id,
-            'file_path'     => $file,
-            'original_name' => 'CV_' . str_replace(' ', '_', Str::ascii($name)) . '.pdf',
-            'content'       => $content,
-            'is_default'    => true,
+            'student_id' => $st->id,
+            'file_path' => $file,
+            'original_name' => 'CV_'.str_replace(' ', '_', Str::ascii($name)).'.pdf',
+            'content' => $content,
+            'is_default' => true,
         ]);
     }
 
@@ -515,18 +515,18 @@ class DemoDataSeeder extends Seeder
     private function buildPdf(string $name, string $major, string $uniName, float $gpa, array $skills): string
     {
         // Font chuẩn của PDF không có sẵn dấu tiếng Việt nên bỏ dấu cho phần hiển thị.
-        $esc = fn($s) => str_replace(['\\', '(', ')'], ['\\\\', '\\(', '\\)'], Str::ascii($s));
+        $esc = fn ($s) => str_replace(['\\', '(', ')'], ['\\\\', '\\(', '\\)'], Str::ascii($s));
 
         $lines = [
             [24, 'CURRICULUM VITAE'],
             [14, $esc($name)],
-            [11, 'Truong: ' . $esc($uniName)],
-            [11, 'Chuyen nganh: ' . $esc($major) . '  |  GPA: ' . $gpa . '/4.0'],
+            [11, 'Truong: '.$esc($uniName)],
+            [11, 'Chuyen nganh: '.$esc($major).'  |  GPA: '.$gpa.'/4.0'],
             [11, ''],
             [12, 'KY NANG'],
         ];
         foreach ($skills as $s) {
-            $lines[] = [11, '  - ' . $esc($s)];
+            $lines[] = [11, '  - '.$esc($s)];
         }
         $lines[] = [11, ''];
         $lines[] = [12, 'MUC TIEU NGHE NGHIEP'];
@@ -540,31 +540,31 @@ class DemoDataSeeder extends Seeder
             $stream .= sprintf("/F1 %d Tf\n1 0 0 1 60 %d Tm\n(%s) Tj\n", $size, $y, $text);
             $y -= $size + 8;
         }
-        $stream .= "ET";
+        $stream .= 'ET';
 
         $objects = [
-            "<< /Type /Catalog /Pages 2 0 R >>",
-            "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] "
-                . "/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
-            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
-            "<< /Length " . strlen($stream) . " >>\nstream\n{$stream}\nendstream",
+            '<< /Type /Catalog /Pages 2 0 R >>',
+            '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+            '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] '
+                .'/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+            '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+            '<< /Length '.strlen($stream)." >>\nstream\n{$stream}\nendstream",
         ];
 
         $pdf = "%PDF-1.4\n";
         $offsets = [];
         foreach ($objects as $i => $body) {
             $offsets[] = strlen($pdf);
-            $pdf .= ($i + 1) . " 0 obj\n{$body}\nendobj\n";
+            $pdf .= ($i + 1)." 0 obj\n{$body}\nendobj\n";
         }
 
         $xref = strlen($pdf);
-        $pdf .= "xref\n0 " . (count($objects) + 1) . "\n0000000000 65535 f \n";
+        $pdf .= "xref\n0 ".(count($objects) + 1)."\n0000000000 65535 f \n";
         foreach ($offsets as $off) {
             $pdf .= sprintf("%010d 00000 n \n", $off);
         }
-        $pdf .= "trailer\n<< /Size " . (count($objects) + 1) . " /Root 1 0 R >>\n"
-              . "startxref\n{$xref}\n%%EOF";
+        $pdf .= "trailer\n<< /Size ".(count($objects) + 1)." /Root 1 0 R >>\n"
+              ."startxref\n{$xref}\n%%EOF";
 
         return $pdf;
     }
@@ -579,196 +579,196 @@ class DemoDataSeeder extends Seeder
         $rows = [
             // --- TKV: Mỏ - Tuyển khoáng - An toàn - Cơ điện mỏ - Kế toán ---
             ['tkv', 'Kỹ sư Khai thác mỏ', 'Kỹ thuật mỏ', true, 26,
-             ['Tham gia thiết kế và giám sát hộ chiếu khai thác tại mỏ lộ thiên/hầm lò',
-              'Lập kế hoạch khai thác theo tiến độ sản xuất',
-              'Phối hợp đảm bảo an toàn và hiệu quả khai thác'],
-             ['Tốt nghiệp ngành Kỹ thuật mỏ',
-              'Biết sử dụng phần mềm thiết kế mỏ (Surpac/AutoCAD)',
-              'Sẵn sàng làm việc tại khu vực mỏ Quảng Ninh']],
+                ['Tham gia thiết kế và giám sát hộ chiếu khai thác tại mỏ lộ thiên/hầm lò',
+                    'Lập kế hoạch khai thác theo tiến độ sản xuất',
+                    'Phối hợp đảm bảo an toàn và hiệu quả khai thác'],
+                ['Tốt nghiệp ngành Kỹ thuật mỏ',
+                    'Biết sử dụng phần mềm thiết kế mỏ (Surpac/AutoCAD)',
+                    'Sẵn sàng làm việc tại khu vực mỏ Quảng Ninh']],
 
             ['tkv', 'Kỹ sư Tuyển khoáng', 'Kỹ thuật tuyển khoáng', true, 21,
-             ['Vận hành và tối ưu dây chuyền tuyển khoáng',
-              'Phân tích mẫu, theo dõi chỉ tiêu công nghệ tuyển'],
-             ['Tốt nghiệp ngành Kỹ thuật tuyển khoáng',
-              'Nắm vững quy trình tuyển trọng lực, tuyển nổi',
-              'Cẩn thận, chịu được áp lực sản xuất']],
+                ['Vận hành và tối ưu dây chuyền tuyển khoáng',
+                    'Phân tích mẫu, theo dõi chỉ tiêu công nghệ tuyển'],
+                ['Tốt nghiệp ngành Kỹ thuật tuyển khoáng',
+                    'Nắm vững quy trình tuyển trọng lực, tuyển nổi',
+                    'Cẩn thận, chịu được áp lực sản xuất']],
 
             ['tkv', 'Cán bộ An toàn - Bảo hộ lao động', 'An toàn - Vệ sinh lao động', true, 12,
-             ['Xây dựng và giám sát thực hiện quy trình an toàn tại mỏ',
-              'Tổ chức huấn luyện an toàn - vệ sinh lao động',
-              'Điều tra, thống kê và đề xuất phòng ngừa sự cố'],
-             ['Tốt nghiệp ngành An toàn - Vệ sinh lao động hoặc Kỹ thuật mỏ',
-              'Nắm quy định pháp luật về an toàn lao động',
-              'Kỹ năng quan sát và lập báo cáo tốt']],
+                ['Xây dựng và giám sát thực hiện quy trình an toàn tại mỏ',
+                    'Tổ chức huấn luyện an toàn - vệ sinh lao động',
+                    'Điều tra, thống kê và đề xuất phòng ngừa sự cố'],
+                ['Tốt nghiệp ngành An toàn - Vệ sinh lao động hoặc Kỹ thuật mỏ',
+                    'Nắm quy định pháp luật về an toàn lao động',
+                    'Kỹ năng quan sát và lập báo cáo tốt']],
 
             ['tkv', 'Kỹ sư Cơ điện mỏ', 'Kỹ thuật điện', true, 18,
-             ['Quản lý, bảo trì hệ thống điện và thiết bị cơ điện tại mỏ',
-              'Xử lý sự cố điện đảm bảo sản xuất liên tục'],
-             ['Tốt nghiệp ngành Kỹ thuật điện',
-              'Đọc được bản vẽ điện, biết về PLC là lợi thế',
-              'Có thể làm việc theo ca tại hiện trường']],
+                ['Quản lý, bảo trì hệ thống điện và thiết bị cơ điện tại mỏ',
+                    'Xử lý sự cố điện đảm bảo sản xuất liên tục'],
+                ['Tốt nghiệp ngành Kỹ thuật điện',
+                    'Đọc được bản vẽ điện, biết về PLC là lợi thế',
+                    'Có thể làm việc theo ca tại hiện trường']],
 
             ['tkv', 'Thực tập sinh Kế toán', 'Kế toán', true, 9,
-             ['Hỗ trợ nhập liệu, đối chiếu chứng từ tại công ty thành viên',
-              'Tham gia lập báo cáo chi phí sản xuất định kỳ'],
-             ['Sinh viên năm cuối ngành Kế toán',
-              'Sử dụng tốt Excel, biết phần mềm kế toán là lợi thế',
-              'Cẩn thận, trung thực']],
+                ['Hỗ trợ nhập liệu, đối chiếu chứng từ tại công ty thành viên',
+                    'Tham gia lập báo cáo chi phí sản xuất định kỳ'],
+                ['Sinh viên năm cuối ngành Kế toán',
+                    'Sử dụng tốt Excel, biết phần mềm kế toán là lợi thế',
+                    'Cẩn thận, trung thực']],
 
             // --- PVEP / PV Drilling: Dầu khí - Địa vật lý - Cơ khí ---
             ['pvep', 'Kỹ sư Địa vật lý giếng khoan', 'Kỹ thuật địa vật lý', true, 24,
-             ['Minh giải tài liệu địa vật lý giếng khoan',
-              'Tham gia đánh giá vỉa chứa dầu khí',
-              'Phối hợp với đội khoan tại hiện trường'],
-             ['Tốt nghiệp ngành Kỹ thuật địa vật lý',
-              'Biết xử lý, minh giải tài liệu địa vật lý',
-              'Tiếng Anh chuyên ngành đọc hiểu tốt']],
+                ['Minh giải tài liệu địa vật lý giếng khoan',
+                    'Tham gia đánh giá vỉa chứa dầu khí',
+                    'Phối hợp với đội khoan tại hiện trường'],
+                ['Tốt nghiệp ngành Kỹ thuật địa vật lý',
+                    'Biết xử lý, minh giải tài liệu địa vật lý',
+                    'Tiếng Anh chuyên ngành đọc hiểu tốt']],
 
             ['pvep', 'Kỹ sư Công nghệ mỏ - Khai thác dầu khí', 'Kỹ thuật dầu khí', true, 17,
-             ['Theo dõi và tối ưu chế độ khai thác giếng dầu khí',
-              'Tính toán các thông số công nghệ khai thác'],
-             ['Tốt nghiệp ngành Kỹ thuật dầu khí',
-              'Nắm nguyên lý khai thác dầu khí',
-              'Chịu được công tác xa, làm việc theo ca']],
+                ['Theo dõi và tối ưu chế độ khai thác giếng dầu khí',
+                    'Tính toán các thông số công nghệ khai thác'],
+                ['Tốt nghiệp ngành Kỹ thuật dầu khí',
+                    'Nắm nguyên lý khai thác dầu khí',
+                    'Chịu được công tác xa, làm việc theo ca']],
 
             ['pvd', 'Kỹ sư Khoan (Drilling Engineer)', 'Kỹ thuật dầu khí', true, 8,
-             ['Lập và giám sát chương trình khoan',
-              'Theo dõi thông số khoan, xử lý sự cố giếng khoan'],
-             ['Tốt nghiệp ngành Kỹ thuật dầu khí',
-              'Hiểu quy trình khoan thăm dò - khai thác',
-              'Sẵn sàng làm việc trên giàn khoan']],
+                ['Lập và giám sát chương trình khoan',
+                    'Theo dõi thông số khoan, xử lý sự cố giếng khoan'],
+                ['Tốt nghiệp ngành Kỹ thuật dầu khí',
+                    'Hiểu quy trình khoan thăm dò - khai thác',
+                    'Sẵn sàng làm việc trên giàn khoan']],
 
             ['pvd', 'Kỹ sư Cơ khí thiết bị khoan', 'Kỹ thuật cơ khí', true, 28,
-             ['Bảo dưỡng, sửa chữa thiết bị cơ khí trên giàn khoan',
-              'Lập kế hoạch bảo trì định kỳ'],
-             ['Tốt nghiệp ngành Kỹ thuật cơ khí',
-              'Đọc bản vẽ cơ khí, biết SolidWorks là lợi thế',
-              'Sức khỏe tốt, sẵn sàng công tác biển']],
+                ['Bảo dưỡng, sửa chữa thiết bị cơ khí trên giàn khoan',
+                    'Lập kế hoạch bảo trì định kỳ'],
+                ['Tốt nghiệp ngành Kỹ thuật cơ khí',
+                    'Đọc bản vẽ cơ khí, biết SolidWorks là lợi thế',
+                    'Sức khỏe tốt, sẵn sàng công tác biển']],
 
             // --- Thăng Long: Trắc địa - GIS - Đất đai ---
             ['thanglong', 'Kỹ sư Trắc địa - Bản đồ', 'Kỹ thuật trắc địa - bản đồ', true, 23,
-             ['Đo đạc khảo sát địa hình phục vụ dự án hạ tầng',
-              'Xử lý số liệu và biên tập bản đồ số',
-              'Đi công tác tại các tỉnh phía Bắc theo dự án'],
-             ['Tốt nghiệp ngành Kỹ thuật trắc địa - bản đồ',
-              'Thành thạo AutoCAD, MicroStation, máy toàn đạc/GNSS',
-              'Có chứng chỉ hành nghề là lợi thế']],
+                ['Đo đạc khảo sát địa hình phục vụ dự án hạ tầng',
+                    'Xử lý số liệu và biên tập bản đồ số',
+                    'Đi công tác tại các tỉnh phía Bắc theo dự án'],
+                ['Tốt nghiệp ngành Kỹ thuật trắc địa - bản đồ',
+                    'Thành thạo AutoCAD, MicroStation, máy toàn đạc/GNSS',
+                    'Có chứng chỉ hành nghề là lợi thế']],
 
             ['thanglong', 'Chuyên viên GIS - Địa tin học', 'Địa tin học', true, 14,
-             ['Xây dựng và quản trị cơ sở dữ liệu không gian (GIS)',
-              'Phân tích dữ liệu địa lý phục vụ quy hoạch'],
-             ['Tốt nghiệp ngành Địa tin học hoặc Trắc địa - Bản đồ',
-              'Thành thạo ArcGIS hoặc QGIS',
-              'Hiểu về hệ tọa độ và phép chiếu bản đồ']],
+                ['Xây dựng và quản trị cơ sở dữ liệu không gian (GIS)',
+                    'Phân tích dữ liệu địa lý phục vụ quy hoạch'],
+                ['Tốt nghiệp ngành Địa tin học hoặc Trắc địa - Bản đồ',
+                    'Thành thạo ArcGIS hoặc QGIS',
+                    'Hiểu về hệ tọa độ và phép chiếu bản đồ']],
 
             ['thanglong', 'Chuyên viên Quản lý đất đai', 'Quản lý đất đai', true, 10,
-             ['Lập hồ sơ địa chính, bản đồ địa chính',
-              'Hỗ trợ công tác đo đạc, cấp giấy chứng nhận'],
-             ['Tốt nghiệp ngành Quản lý đất đai',
-              'Biết MapInfo/GIS và nghiệp vụ địa chính',
-              'Cẩn thận, giao tiếp tốt']],
+                ['Lập hồ sơ địa chính, bản đồ địa chính',
+                    'Hỗ trợ công tác đo đạc, cấp giấy chứng nhận'],
+                ['Tốt nghiệp ngành Quản lý đất đai',
+                    'Biết MapInfo/GIS và nghiệp vụ địa chính',
+                    'Cẩn thận, giao tiếp tốt']],
 
             // --- CONINCO: Xây dựng - Địa kỹ thuật - Quản lý xây dựng - Kinh doanh ---
             ['coninco', 'Kỹ sư Xây dựng', 'Kỹ thuật xây dựng', true, 22,
-             ['Tham gia thiết kế, giám sát thi công công trình dân dụng/công nghiệp',
-              'Bóc tách khối lượng và lập hồ sơ kỹ thuật'],
-             ['Tốt nghiệp ngành Kỹ thuật xây dựng',
-              'Sử dụng AutoCAD, biết Revit/SAP2000 là lợi thế',
-              'Đọc hiểu bản vẽ kết cấu']],
+                ['Tham gia thiết kế, giám sát thi công công trình dân dụng/công nghiệp',
+                    'Bóc tách khối lượng và lập hồ sơ kỹ thuật'],
+                ['Tốt nghiệp ngành Kỹ thuật xây dựng',
+                    'Sử dụng AutoCAD, biết Revit/SAP2000 là lợi thế',
+                    'Đọc hiểu bản vẽ kết cấu']],
 
             ['coninco', 'Kỹ sư Địa kỹ thuật công trình', 'Địa kỹ thuật xây dựng', true, 15,
-             ['Khảo sát địa chất công trình, thí nghiệm địa kỹ thuật',
-              'Phân tích ổn định nền móng'],
-             ['Tốt nghiệp ngành Địa kỹ thuật xây dựng',
-              'Biết phần mềm Plaxis là lợi thế',
-              'Sẵn sàng đi khảo sát hiện trường']],
+                ['Khảo sát địa chất công trình, thí nghiệm địa kỹ thuật',
+                    'Phân tích ổn định nền móng'],
+                ['Tốt nghiệp ngành Địa kỹ thuật xây dựng',
+                    'Biết phần mềm Plaxis là lợi thế',
+                    'Sẵn sàng đi khảo sát hiện trường']],
 
             ['coninco', 'Kỹ sư Quản lý xây dựng (QS)', 'Quản lý xây dựng', true, 19,
-             ['Lập dự toán, quản lý khối lượng và chi phí dự án',
-              'Theo dõi tiến độ và hồ sơ thanh quyết toán'],
-             ['Tốt nghiệp ngành Quản lý xây dựng',
-              'Thành thạo lập dự toán, Excel nâng cao',
-              'Tư duy mạch lạc, cẩn thận']],
+                ['Lập dự toán, quản lý khối lượng và chi phí dự án',
+                    'Theo dõi tiến độ và hồ sơ thanh quyết toán'],
+                ['Tốt nghiệp ngành Quản lý xây dựng',
+                    'Thành thạo lập dự toán, Excel nâng cao',
+                    'Tư duy mạch lạc, cẩn thận']],
 
             ['coninco', 'Chuyên viên Kinh doanh - Phát triển dự án', 'Quản trị kinh doanh', true, 7,
-             ['Tìm kiếm, phát triển cơ hội hợp tác dự án tư vấn',
-              'Chuẩn bị hồ sơ năng lực và đấu thầu'],
-             ['Tốt nghiệp ngành Quản trị kinh doanh hoặc kỹ thuật',
-              'Kỹ năng giao tiếp, đàm phán tốt',
-              'Sử dụng tốt tin học văn phòng']],
+                ['Tìm kiếm, phát triển cơ hội hợp tác dự án tư vấn',
+                    'Chuẩn bị hồ sơ năng lực và đấu thầu'],
+                ['Tốt nghiệp ngành Quản trị kinh doanh hoặc kỹ thuật',
+                    'Kỹ năng giao tiếp, đàm phán tốt',
+                    'Sử dụng tốt tin học văn phòng']],
 
             // --- TN&MT: Môi trường - Quản lý tài nguyên ---
             ['tnmt', 'Kỹ sư Môi trường', 'Kỹ thuật môi trường', true, 20,
-             ['Thực hiện quan trắc, lấy mẫu và phân tích môi trường',
-              'Tham gia lập báo cáo đánh giá tác động môi trường (ĐTM)'],
-             ['Tốt nghiệp ngành Kỹ thuật môi trường',
-              'Biết quy trình quan trắc, xử lý nước thải',
-              'Sẵn sàng đi hiện trường']],
+                ['Thực hiện quan trắc, lấy mẫu và phân tích môi trường',
+                    'Tham gia lập báo cáo đánh giá tác động môi trường (ĐTM)'],
+                ['Tốt nghiệp ngành Kỹ thuật môi trường',
+                    'Biết quy trình quan trắc, xử lý nước thải',
+                    'Sẵn sàng đi hiện trường']],
 
             ['tnmt', 'Chuyên viên Quản lý Tài nguyên & Môi trường', 'Quản lý tài nguyên và môi trường', true, 11,
-             ['Xây dựng, cập nhật cơ sở dữ liệu tài nguyên - môi trường',
-              'Hỗ trợ thẩm định hồ sơ môi trường'],
-             ['Tốt nghiệp ngành Quản lý tài nguyên và môi trường',
-              'Biết GIS là lợi thế',
-              'Kỹ năng phân tích và lập báo cáo tốt']],
+                ['Xây dựng, cập nhật cơ sở dữ liệu tài nguyên - môi trường',
+                    'Hỗ trợ thẩm định hồ sơ môi trường'],
+                ['Tốt nghiệp ngành Quản lý tài nguyên và môi trường',
+                    'Biết GIS là lợi thế',
+                    'Kỹ năng phân tích và lập báo cáo tốt']],
 
             // --- FPT / Viettel: CNTT - Khoa học dữ liệu - Tự động hoá ---
             ['fpt', 'Fresher Developer (Java/.NET)', 'Công nghệ thông tin', true, 25,
-             ['Tham gia phát triển module phần mềm cho khách hàng trong và ngoài nước',
-              'Được đào tạo trước khi vào dự án chính thức'],
-             ['Sinh viên năm cuối hoặc đã tốt nghiệp ngành Công nghệ thông tin',
-              'Nắm lập trình hướng đối tượng và cơ sở dữ liệu',
-              'Tiếng Anh giao tiếp là lợi thế']],
+                ['Tham gia phát triển module phần mềm cho khách hàng trong và ngoài nước',
+                    'Được đào tạo trước khi vào dự án chính thức'],
+                ['Sinh viên năm cuối hoặc đã tốt nghiệp ngành Công nghệ thông tin',
+                    'Nắm lập trình hướng đối tượng và cơ sở dữ liệu',
+                    'Tiếng Anh giao tiếp là lợi thế']],
 
             ['fpt', 'Thực tập sinh Khoa học dữ liệu', 'Khoa học dữ liệu', true, 13,
-             ['Thu thập, làm sạch dữ liệu và xây dựng báo cáo trực quan',
-              'Hỗ trợ huấn luyện mô hình học máy cơ bản'],
-             ['Sinh viên năm cuối ngành Khoa học dữ liệu hoặc CNTT',
-              'Biết Python và SQL',
-              'Có kiến thức thống kê/Machine Learning cơ bản']],
+                ['Thu thập, làm sạch dữ liệu và xây dựng báo cáo trực quan',
+                    'Hỗ trợ huấn luyện mô hình học máy cơ bản'],
+                ['Sinh viên năm cuối ngành Khoa học dữ liệu hoặc CNTT',
+                    'Biết Python và SQL',
+                    'Có kiến thức thống kê/Machine Learning cơ bản']],
 
             ['viettel', 'Kỹ sư Điều khiển & Tự động hoá', 'Kỹ thuật điều khiển và tự động hoá', true, 16,
-             ['Thiết kế, lập trình hệ thống điều khiển tự động (PLC/SCADA)',
-              'Triển khai, vận hành thử tại hiện trường'],
-             ['Tốt nghiệp ngành Kỹ thuật điều khiển và tự động hoá',
-              'Biết lập trình PLC, SCADA',
-              'Có tư duy hệ thống, ham học hỏi']],
+                ['Thiết kế, lập trình hệ thống điều khiển tự động (PLC/SCADA)',
+                    'Triển khai, vận hành thử tại hiện trường'],
+                ['Tốt nghiệp ngành Kỹ thuật điều khiển và tự động hoá',
+                    'Biết lập trình PLC, SCADA',
+                    'Có tư duy hệ thống, ham học hỏi']],
 
             // --- Đang chờ quản trị viên duyệt — demo màn hình Kiểm duyệt tin ---
             ['pvep', 'Kỹ sư Địa chất mỏ', 'Kỹ thuật địa chất', false, 2,
-             ['Nghiên cứu cấu trúc địa chất khu vực thăm dò',
-              'Lập bản đồ và mô hình địa chất'],
-             ['Tốt nghiệp ngành Kỹ thuật địa chất',
-              'Biết phần mềm mô hình địa chất là lợi thế',
-              'Sẵn sàng công tác thực địa']],
+                ['Nghiên cứu cấu trúc địa chất khu vực thăm dò',
+                    'Lập bản đồ và mô hình địa chất'],
+                ['Tốt nghiệp ngành Kỹ thuật địa chất',
+                    'Biết phần mềm mô hình địa chất là lợi thế',
+                    'Sẵn sàng công tác thực địa']],
 
             ['tnmt', 'Chuyên viên Quản lý tài nguyên khoáng sản', 'Quản lý tài nguyên khoáng sản', false, 1,
-             ['Thẩm định hồ sơ cấp phép thăm dò, khai thác khoáng sản',
-              'Theo dõi hoạt động khai thác theo giấy phép'],
-             ['Tốt nghiệp ngành Quản lý tài nguyên khoáng sản hoặc Địa chất',
-              'Nắm quy định pháp luật về khoáng sản',
-              'Kỹ năng soạn thảo văn bản tốt']],
+                ['Thẩm định hồ sơ cấp phép thăm dò, khai thác khoáng sản',
+                    'Theo dõi hoạt động khai thác theo giấy phép'],
+                ['Tốt nghiệp ngành Quản lý tài nguyên khoáng sản hoặc Địa chất',
+                    'Nắm quy định pháp luật về khoáng sản',
+                    'Kỹ năng soạn thảo văn bản tốt']],
 
             ['fpt', 'Thực tập sinh Phát triển Web', 'Công nghệ thông tin', false, 3,
-             ['Phát triển giao diện và API cho ứng dụng web',
-              'Tham gia kiểm thử và sửa lỗi'],
-             ['Sinh viên năm 3, năm 4 ngành Công nghệ thông tin',
-              'Biết HTML/CSS, JavaScript',
-              'Chủ động, ham học hỏi']],
+                ['Phát triển giao diện và API cho ứng dụng web',
+                    'Tham gia kiểm thử và sửa lỗi'],
+                ['Sinh viên năm 3, năm 4 ngành Công nghệ thông tin',
+                    'Biết HTML/CSS, JavaScript',
+                    'Chủ động, ham học hỏi']],
         ];
 
         $jobs = [];
         foreach ($rows as [$c, $title, $majorName, $approved, $days, $desc, $req]) {
             $at = now()->subDays($days);
             $jobs[] = Job::create([
-                'company_id'   => $co[$c]->id,
-                'major_id'     => $this->majorId($majorName),
-                'title'        => $title,
-                'description'  => $this->html('Mô tả công việc', $desc),
+                'company_id' => $co[$c]->id,
+                'major_id' => $this->majorId($majorName),
+                'title' => $title,
+                'description' => $this->html('Mô tả công việc', $desc),
                 'requirements' => $this->html('Yêu cầu ứng viên', $req),
-                'is_approved'  => $approved,
-                'created_at'   => $at,
-                'updated_at'   => $at,
+                'is_approved' => $approved,
+                'created_at' => $at,
+                'updated_at' => $at,
             ]);
         }
 
@@ -778,7 +778,7 @@ class DemoDataSeeder extends Seeder
     /** Nội dung dạng HTML giống hệt thứ CKEditor sinh ra và HTMLPurifier cho phép. */
     private function html(string $heading, array $items): string
     {
-        $li = implode('', array_map(fn($i) => '<li>' . e($i) . '</li>', $items));
+        $li = implode('', array_map(fn ($i) => '<li>'.e($i).'</li>', $items));
 
         return "<h3>{$heading}</h3><ul>{$li}</ul>";
     }
@@ -787,7 +787,7 @@ class DemoDataSeeder extends Seeder
 
     private function seedApplications(array $students, array $jobs): void
     {
-        $openJobs = array_values(array_filter($jobs, fn($j) => $j->is_approved));
+        $openJobs = array_values(array_filter($jobs, fn ($j) => $j->is_approved));
         mt_srand(20260812); // cố định để mỗi lần seed cho ra cùng một bộ dữ liệu
 
         $reviews = [
@@ -808,15 +808,15 @@ class DemoDataSeeder extends Seeder
         $made = [];
         foreach ($students as $st) {
             // Mỗi sinh viên nộp 2-5 hồ sơ, ưu tiên tin đúng chuyên ngành.
-            $sameMajor = array_values(array_filter($openJobs, fn($j) => $j->major_id === $st->major_id));
-            $others    = array_values(array_filter($openJobs, fn($j) => $j->major_id !== $st->major_id));
+            $sameMajor = array_values(array_filter($openJobs, fn ($j) => $j->major_id === $st->major_id));
+            $others = array_values(array_filter($openJobs, fn ($j) => $j->major_id !== $st->major_id));
             shuffle($sameMajor);
             shuffle($others);
 
             $picked = array_slice(array_merge($sameMajor, $others), 0, mt_rand(2, 5));
 
             foreach ($picked as $job) {
-                $key = $job->id . '-' . $st->id;
+                $key = $job->id.'-'.$st->id;
                 if (isset($made[$key])) {
                     continue;
                 }
@@ -851,25 +851,25 @@ class DemoDataSeeder extends Seeder
                 $feedback = null;
                 if ($status === 'accepted') {
                     $feedback = 'Hồ sơ phù hợp với vị trí. Bộ phận nhân sự sẽ liên hệ qua email '
-                              . 'để hẹn lịch phỏng vấn vòng 1 trong tuần tới.';
+                              .'để hẹn lịch phỏng vấn vòng 1 trong tuần tới.';
                 } elseif ($status === 'rejected') {
                     $feedback = 'Cảm ơn bạn đã quan tâm tới vị trí. Rất tiếc hồ sơ lần này chưa '
-                              . 'phù hợp với yêu cầu. Chúc bạn sớm tìm được công việc như ý.';
+                              .'phù hợp với yêu cầu. Chúc bạn sớm tìm được công việc như ý.';
                 }
 
                 Application::create([
-                    'job_id'      => $job->id,
-                    'student_id'  => $st->id,
-                    'resume_id'   => $st->resumes()->where('is_default', true)->value('id'),
-                    'status'      => $status,
-                    'ai_score'    => $unscored ? null : $score,
-                    'ai_review'   => $unscored
+                    'job_id' => $job->id,
+                    'student_id' => $st->id,
+                    'resume_id' => $st->resumes()->where('is_default', true)->value('id'),
+                    'status' => $status,
+                    'ai_score' => $unscored ? null : $score,
+                    'ai_review' => $unscored
                         ? 'Chưa có đánh giá tự động. Lý do: Chưa cấu hình API key cho dịch vụ AI. '
-                          . 'Vui lòng xem xét hồ sơ thủ công.'
+                          .'Vui lòng xem xét hồ sơ thủ công.'
                         : $reviews[$band][mt_rand(0, 1)],
                     'hr_feedback' => $feedback,
-                    'created_at'  => $createdAt,
-                    'updated_at'  => $status === 'pending' ? $createdAt : $createdAt->copy()->addDays(mt_rand(1, 4)),
+                    'created_at' => $createdAt,
+                    'updated_at' => $status === 'pending' ? $createdAt : $createdAt->copy()->addDays(mt_rand(1, 4)),
                 ]);
             }
         }
@@ -889,16 +889,16 @@ class DemoDataSeeder extends Seeder
         foreach ($decided as $app) {
             $accepted = $app->status === 'accepted';
             Notification::create([
-                'user_id'    => $app->student->user_id,
-                'title'      => $accepted ? 'Hồ sơ đã được chấp nhận' : 'Kết quả ứng tuyển',
-                'message'    => $accepted
+                'user_id' => $app->student->user_id,
+                'title' => $accepted ? 'Hồ sơ đã được chấp nhận' : 'Kết quả ứng tuyển',
+                'message' => $accepted
                     ? "Hồ sơ ứng tuyển của bạn cho vị trí {$app->job->title} tại "
-                      . "{$app->job->company->company_name} đã được chấp nhận!"
+                      ."{$app->job->company->company_name} đã được chấp nhận!"
                     : "Rất tiếc, hồ sơ ứng tuyển của bạn cho vị trí {$app->job->title} tại "
-                      . "{$app->job->company->company_name} chưa phù hợp ở lần này.",
-                'type'       => $accepted ? 'success' : 'danger',
-                'url'        => '/dashboard',
-                'is_read'    => mt_rand(1, 100) <= 45,
+                      ."{$app->job->company->company_name} chưa phù hợp ở lần này.",
+                'type' => $accepted ? 'success' : 'danger',
+                'url' => '/dashboard',
+                'is_read' => mt_rand(1, 100) <= 45,
                 'created_at' => $app->updated_at,
                 'updated_at' => $app->updated_at,
             ]);
@@ -913,12 +913,12 @@ class DemoDataSeeder extends Seeder
 
         foreach ($fresh as $app) {
             Notification::create([
-                'user_id'    => $app->job->company->user_id,
-                'title'      => 'Ứng viên mới',
-                'message'    => "{$app->student->user->name} vừa ứng tuyển vào vị trí {$app->job->title}.",
-                'type'       => 'info',
-                'url'        => '/company/applications',
-                'is_read'    => mt_rand(1, 100) <= 30,
+                'user_id' => $app->job->company->user_id,
+                'title' => 'Ứng viên mới',
+                'message' => "{$app->student->user->name} vừa ứng tuyển vào vị trí {$app->job->title}.",
+                'type' => 'info',
+                'url' => '/company/applications',
+                'is_read' => mt_rand(1, 100) <= 30,
                 'created_at' => $app->created_at,
                 'updated_at' => $app->created_at,
             ]);
@@ -931,18 +931,18 @@ class DemoDataSeeder extends Seeder
 
         Notification::create([
             'user_id' => $admin->id,
-            'title'   => 'Có tin tuyển dụng chờ kiểm duyệt',
+            'title' => 'Có tin tuyển dụng chờ kiểm duyệt',
             'message' => "Hiện có {$pendingJobs} tin tuyển dụng đang chờ được phê duyệt.",
-            'type'    => 'warning',
-            'url'     => '/admin/jobs',
+            'type' => 'warning',
+            'url' => '/admin/jobs',
             'is_read' => false,
         ]);
         Notification::create([
             'user_id' => $admin->id,
-            'title'   => 'Có tài khoản chờ phê duyệt',
+            'title' => 'Có tài khoản chờ phê duyệt',
             'message' => "Hiện có {$pendingUsers} tài khoản tổ chức đang chờ được xét duyệt.",
-            'type'    => 'warning',
-            'url'     => '/admin/users',
+            'type' => 'warning',
+            'url' => '/admin/users',
             'is_read' => false,
         ]);
     }
@@ -958,7 +958,7 @@ class DemoDataSeeder extends Seeder
             ['Sinh viên',         Student::count()],
             ['Nhân viên tuyển dụng', Hiring::count()],
             ['Giáo vụ',           AcademicAffair::count()],
-            ['Tin tuyển dụng',    Job::count() . ' (chờ duyệt: ' . Job::where('is_approved', false)->count() . ')'],
+            ['Tin tuyển dụng',    Job::count().' (chờ duyệt: '.Job::where('is_approved', false)->count().')'],
             ['Hồ sơ ứng tuyển',   Application::count()],
             ['  – chưa chấm điểm', Application::whereNull('ai_score')->count()],
             ['CV đã tải lên',     Resume::count()],

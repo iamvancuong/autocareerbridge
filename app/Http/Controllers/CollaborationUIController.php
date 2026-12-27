@@ -1,8 +1,12 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Collaboration;
+use App\Models\Company;
+use App\Models\University;
 use App\Services\CollaborationService;
+use App\Services\NotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -22,7 +26,7 @@ class CollaborationUIController extends Controller
         return view('collaborations.index', compact('collaborations'));
     }
 
-        public function store(Request $request, CollaborationService $service, \App\Services\NotificationService $notifService)
+    public function store(Request $request, CollaborationService $service, NotificationService $notifService)
     {
         $user = Auth::user();
 
@@ -30,14 +34,14 @@ class CollaborationUIController extends Controller
             // Company gửi cho University
             $request->validate(['university_id' => 'required|exists:universities,id']);
             $company = $user->active_company;
-            $university = \App\Models\University::findOrFail($request->university_id);
+            $university = University::findOrFail($request->university_id);
             $targetUserId = $university->user_id;
             $senderName = $company->company_name;
         } elseif ($user->hasUniversityRole()) {
             // University gửi cho Company
             $request->validate(['company_id' => 'required|exists:companies,id']);
             $university = $user->active_university;
-            $company = \App\Models\Company::findOrFail($request->company_id);
+            $company = Company::findOrFail($request->company_id);
             $targetUserId = $company->user_id;
             $senderName = $university->university_name;
         } else {
@@ -47,13 +51,14 @@ class CollaborationUIController extends Controller
         try {
             $service->sendRequest($company, $university, $user->hasCompanyRole() ? 'company' : 'university');
             $notifService->send($targetUserId, 'Yêu cầu hợp tác mới', "{$senderName} vừa gửi yêu cầu hợp tác cho bạn.", 'info', route('collaborations.index'));
+
             return redirect()->back()->with('success', 'Đã gửi yêu cầu hợp tác thành công!');
         } catch (\Exception $e) {
             return redirect()->back()->with('error', $e->getMessage());
         }
     }
 
-        public function update(Request $request, $id, CollaborationService $service, \App\Services\NotificationService $notifService)
+    public function update(Request $request, $id, CollaborationService $service, NotificationService $notifService)
     {
         $request->validate(['status' => 'required|in:approved,rejected']);
         $collaboration = Collaboration::findOrFail($id);

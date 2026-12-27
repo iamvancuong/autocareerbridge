@@ -1,9 +1,11 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\AccountApprovedMail;
 use App\Models\User;
-use Illuminate\Http\Request;
+use App\Services\NotificationService;
 
 class AdminUserController extends Controller
 {
@@ -18,10 +20,11 @@ class AdminUserController extends Controller
         // là tiêu chí phụ chốt thứ tự lại.
         $pendingUsers = User::where('is_active', false)->whereNull('rejected_at')->whereIn('role', ['company', 'university'])->with('company', 'university')->latest()->orderByDesc('id')->paginate(10, ['*'], 'pending_page');
         $allUsers = User::whereNot('role', 'admin')->with('company', 'university')->latest()->orderByDesc('id')->paginate(15);
+
         return view('admin.users.index', compact('pendingUsers', 'allUsers'));
     }
 
-    public function approve(User $user, \App\Services\NotificationService $notifService)
+    public function approve(User $user, NotificationService $notifService)
     {
         // Xóa dấu từ chối cũ để quản trị viên đảo lại quyết định được.
         $user->update(['is_active' => true, 'rejected_at' => null]);
@@ -32,9 +35,9 @@ class AdminUserController extends Controller
             'Quản trị viên đã phê duyệt tài khoản của bạn. Bạn có thể đăng nhập và sử dụng hệ thống.',
             'success'
         );
-        $notifService->mail($user->email, new \App\Mail\AccountApprovedMail($user));
+        $notifService->mail($user->email, new AccountApprovedMail($user));
 
-        return redirect()->back()->with('success', 'Đã phê duyệt tài khoản ' . $user->name);
+        return redirect()->back()->with('success', 'Đã phê duyệt tài khoản '.$user->name);
     }
 
     public function reject(User $user)
@@ -43,6 +46,6 @@ class AdminUserController extends Controller
         // ghi thay vì xóa, để danh sách "Tất cả tài khoản" còn truy vết được.
         $user->update(['is_active' => false, 'rejected_at' => now()]);
 
-        return redirect()->back()->with('success', 'Đã từ chối tài khoản ' . $user->name);
+        return redirect()->back()->with('success', 'Đã từ chối tài khoản '.$user->name);
     }
 }

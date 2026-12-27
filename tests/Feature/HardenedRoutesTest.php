@@ -9,6 +9,7 @@ use App\Models\Major;
 use App\Models\Student;
 use App\Models\University;
 use App\Models\User;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -42,27 +43,27 @@ class HardenedRoutesTest extends TestCase
         $major = Major::create(['name' => 'Kỹ thuật phần mềm', 'field_id' => $field->id]);
 
         $job = Job::create([
-            'company_id'   => $company->id,
-            'major_id'     => $major->id,
-            'title'        => 'Thực tập sinh',
-            'description'  => 'Mô tả.',
+            'company_id' => $company->id,
+            'major_id' => $major->id,
+            'title' => 'Thực tập sinh',
+            'description' => 'Mô tả.',
             'requirements' => 'Yêu cầu.',
-            'is_approved'  => true,
+            'is_approved' => true,
         ]);
 
         $studentUser = User::factory()->create(['role' => 'student']);
         $uniUser = User::factory()->create(['role' => 'university']);
         $university = University::create(['user_id' => $uniUser->id, 'university_name' => 'ĐH Thử Nghiệm']);
         $student = Student::create([
-            'user_id'       => $studentUser->id,
+            'user_id' => $studentUser->id,
             'university_id' => $university->id,
-            'major_id'      => $major->id,
-            'student_code'  => 'SV001',
+            'major_id' => $major->id,
+            'student_code' => 'SV001',
         ]);
 
         Application::create(['job_id' => $job->id, 'student_id' => $student->id, 'status' => 'pending']);
 
-        $this->expectException(\Illuminate\Database\QueryException::class);
+        $this->expectException(QueryException::class);
         Application::create(['job_id' => $job->id, 'student_id' => $student->id, 'status' => 'pending']);
     }
 }

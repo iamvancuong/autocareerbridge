@@ -1,7 +1,12 @@
 <?php
+
 namespace App\Models;
+
 use Illuminate\Database\Eloquent\Model;
-class Resume extends Model {
+use Illuminate\Support\Facades\Storage;
+
+class Resume extends Model
+{
     /** Vùng lưu riêng tư: tệp CV không có URL công khai, chỉ mở qua ResumeFileController. */
     public const DISK = 'local';
 
@@ -9,8 +14,16 @@ class Resume extends Model {
     public const UNREADABLE = '[Chưa trích xuất được nội dung]';
 
     protected $fillable = ['student_id', 'file_path', 'original_name', 'content', 'is_default'];
-    protected function casts(): array { return ['is_default' => 'boolean']; }
-    public function student() { return $this->belongsTo(Student::class); }
+
+    protected function casts(): array
+    {
+        return ['is_default' => 'boolean'];
+    }
+
+    public function student()
+    {
+        return $this->belongsTo(Student::class);
+    }
 
     /** Có văn bản thật của CV để chấm điểm hay không. */
     public function hasReadableContent(): bool
@@ -22,6 +35,6 @@ class Resume extends Model {
 
     public function fileExists(): bool
     {
-        return \Illuminate\Support\Facades\Storage::disk(self::DISK)->exists($this->file_path);
+        return Storage::disk(self::DISK)->exists($this->file_path);
     }
 }

@@ -1,11 +1,12 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
-use App\Models\Job;
 use App\Models\Application;
 use App\Models\Collaboration;
+use App\Models\Job;
+use App\Models\User;
 
 class AdminDashboardController extends Controller
 {
@@ -23,6 +24,7 @@ class AdminDashboardController extends Controller
         ];
         $recentJobs = Job::with('company')->latest()->take(5)->get();
         $recentUsers = User::whereNot('role', 'admin')->latest()->take(5)->get();
+
         return view('admin.dashboard', compact('stats', 'recentJobs', 'recentUsers'));
     }
 }

@@ -2,17 +2,15 @@
 
 namespace Tests\Feature;
 
-use App\Models\Application;
+use App\Models\Company;
 use App\Models\Field;
 use App\Models\Job;
+use App\Models\Major;
 use App\Models\Resume;
 use App\Models\Student;
 use App\Models\User;
-use App\Models\Company;
-use App\Models\Major;
 use App\Services\ApplicationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Log;
 use Tests\TestCase;
 
 class ApplicationAIEvaluationTest extends TestCase
@@ -56,7 +54,7 @@ class ApplicationAIEvaluationTest extends TestCase
 
         ['student' => $student, 'job' => $job, 'resume' => $resume] = $this->setupBasicData();
 
-        $service = new ApplicationService();
+        $service = new ApplicationService;
         $application = $service->apply($student, $job, $resume);
 
         // Fix 3: Ngoài ai_score = null (chứ không phải điểm ngẫu nhiên),
@@ -75,7 +73,7 @@ class ApplicationAIEvaluationTest extends TestCase
 
         ['student' => $student, 'job' => $job, 'resume' => $resume] = $this->setupBasicData();
 
-        $service = new ApplicationService();
+        $service = new ApplicationService;
         $application = $service->apply($student, $job, $resume);
 
         // ai_review phải giải thích rõ: không phải nhận xét giả lập.

@@ -29,8 +29,11 @@ class ApplicationLimitTest extends TestCase
     use RefreshDatabase;
 
     private Student $student;
+
     private Resume $resume;
+
     private Company $company;
+
     private Major $major;
 
     protected function setUp(): void
@@ -52,16 +55,16 @@ class ApplicationLimitTest extends TestCase
         $university = University::create(['user_id' => $uniUser->id, 'university_name' => 'ĐH Thử Nghiệm']);
 
         $this->student = Student::create([
-            'user_id'       => $studentUser->id,
+            'user_id' => $studentUser->id,
             'university_id' => $university->id,
-            'major_id'      => $this->major->id,
-            'student_code'  => 'SV001',
+            'major_id' => $this->major->id,
+            'student_code' => 'SV001',
         ]);
 
         $this->resume = Resume::create([
             'student_id' => $this->student->id,
-            'file_path'  => 'resumes/test.pdf',
-            'content'    => 'Nội dung CV thử nghiệm.',
+            'file_path' => 'resumes/test.pdf',
+            'content' => 'Nội dung CV thử nghiệm.',
             'is_default' => true,
         ]);
     }
@@ -69,12 +72,12 @@ class ApplicationLimitTest extends TestCase
     private function makeJob(string $title): Job
     {
         return Job::create([
-            'company_id'   => $this->company->id,
-            'major_id'     => $this->major->id,
-            'title'        => $title,
-            'description'  => 'Mô tả công việc.',
+            'company_id' => $this->company->id,
+            'major_id' => $this->major->id,
+            'title' => $title,
+            'description' => 'Mô tả công việc.',
             'requirements' => 'PHP, Laravel.',
-            'is_approved'  => true,
+            'is_approved' => true,
         ]);
     }
 

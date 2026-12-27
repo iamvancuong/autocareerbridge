@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -13,12 +14,15 @@ class AdminCatalogController extends Controller
     {
         $fields = Field::withCount('majors')->get();
         $majors = Major::with('field')->get();
+
         return view('admin.catalog.index', compact('fields', 'majors'));
     }
+
     public function storeField(Request $request)
     {
         $request->validate(['name' => 'required|string|max:255']);
         Field::create(['name' => $request->name]);
+
         return redirect()->back()->with('success', 'Đã thêm Lĩnh vực!');
     }
 
@@ -32,9 +36,12 @@ class AdminCatalogController extends Controller
     {
         $deleted = DB::transaction(function () use ($field) {
             Field::whereKey($field->id)->lockForUpdate()->first();
-            if ($field->majors()->exists()) return false;
+            if ($field->majors()->exists()) {
+                return false;
+            }
 
             $field->delete();
+
             return true;
         });
 
@@ -47,6 +54,7 @@ class AdminCatalogController extends Controller
     {
         $request->validate(['name' => 'required|string|max:255', 'field_id' => 'required|exists:fields,id']);
         Major::create(['name' => $request->name, 'field_id' => $request->field_id]);
+
         return redirect()->back()->with('success', 'Đã thêm Ngành học!');
     }
 
@@ -55,9 +63,12 @@ class AdminCatalogController extends Controller
     {
         $deleted = DB::transaction(function () use ($major) {
             Major::whereKey($major->id)->lockForUpdate()->first();
-            if ($major->isInUse()) return false;
+            if ($major->isInUse()) {
+                return false;
+            }
 
             $major->delete();
+
             return true;
         });
 

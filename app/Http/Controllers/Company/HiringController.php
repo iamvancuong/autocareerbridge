@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Company;
 
 use App\Http\Controllers\Controller;
@@ -11,16 +12,21 @@ class HiringController extends Controller
 {
     public function index()
     {
-        if (auth()->check() && auth()->user()->role !== 'company') abort(403, 'Chỉ tài khoản chủ Doanh nghiệp mới có quyền quản lý Nhân sự.');
-        
+        if (auth()->check() && auth()->user()->role !== 'company') {
+            abort(403, 'Chỉ tài khoản chủ Doanh nghiệp mới có quyền quản lý Nhân sự.');
+        }
+
         $company = auth()->user()->active_company;
         $hirings = Hiring::where('company_id', $company->id)->with('user')->latest()->paginate(10);
+
         return view('company.hirings.index', compact('hirings'));
     }
 
     public function store(Request $request)
     {
-        if (auth()->check() && auth()->user()->role !== 'company') abort(403, 'Chỉ tài khoản chủ Doanh nghiệp mới có quyền quản lý Nhân sự.');
+        if (auth()->check() && auth()->user()->role !== 'company') {
+            abort(403, 'Chỉ tài khoản chủ Doanh nghiệp mới có quyền quản lý Nhân sự.');
+        }
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users',
@@ -49,10 +55,14 @@ class HiringController extends Controller
 
     public function destroy(Hiring $hiring)
     {
-        if (auth()->check() && auth()->user()->role !== 'company') abort(403, 'Chỉ tài khoản chủ Doanh nghiệp mới có quyền quản lý Nhân sự.');
-        
+        if (auth()->check() && auth()->user()->role !== 'company') {
+            abort(403, 'Chỉ tài khoản chủ Doanh nghiệp mới có quyền quản lý Nhân sự.');
+        }
+
         $company = auth()->user()->active_company;
-        if ($hiring->company_id !== $company->id) abort(403);
+        if ($hiring->company_id !== $company->id) {
+            abort(403);
+        }
 
         $hiring->user->delete(); // Soft delete user
         $hiring->delete(); // Soft delete or hard delete depending on setup, but user is enough

@@ -1,7 +1,10 @@
 <?php
+
 namespace App\Http\Controllers\Profile;
 
 use App\Http\Controllers\Controller;
+use App\Models\Student;
+use App\Models\University;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -10,7 +13,7 @@ class ProfileController extends Controller
     public function show()
     {
         $user = auth()->user();
-        $profile = match($user->role) {
+        $profile = match ($user->role) {
             'company' => $user->active_company,
             'university' => $user->active_university,
             'student' => $user->student,
@@ -22,7 +25,7 @@ class ProfileController extends Controller
         if ($user->role === 'student') {
             // HUMG đứng đầu danh sách; mỗi trường chỉ kèm đúng các ngành mình đào tạo
             // (pivot major_university) để sinh viên không chọn nhầm ngành ngoài trường.
-            $universities = \App\Models\University::with(['majors' => fn ($q) => $q->orderBy('name')])
+            $universities = University::with(['majors' => fn ($q) => $q->orderBy('name')])
                 ->orderBy('id')
                 ->get();
             foreach ($universities as $uni) {
@@ -68,7 +71,7 @@ class ProfileController extends Controller
                 'address' => $request->input('address'),
             ]);
         } elseif ($user->role === 'student') {
-            \App\Models\Student::updateOrCreate(
+            Student::updateOrCreate(
                 ['user_id' => $user->id],
                 [
                     'university_id' => $request->input('university_id'),

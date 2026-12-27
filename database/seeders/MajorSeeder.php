@@ -1,9 +1,10 @@
 <?php
+
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Field;
 use App\Models\Major;
+use Illuminate\Database\Seeder;
 
 /**
  * Danh mục Khoa (Field) và Ngành (Major) THẬT của Trường Đại học Mỏ - Địa chất (HUMG),
@@ -93,7 +94,7 @@ class MajorSeeder extends Seeder
 
             foreach ($majors as $majorName) {
                 Major::firstOrCreate([
-                    'name'     => $majorName,
+                    'name' => $majorName,
                     'field_id' => $field->id,
                 ]);
             }

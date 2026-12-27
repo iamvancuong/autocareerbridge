@@ -27,8 +27,11 @@ class ApplicationDecisionLogTest extends TestCase
     use RefreshDatabase;
 
     private User $owner;
+
     private User $recruiter;
+
     private Application $application;
+
     private User $studentUser;
 
     protected function setUp(): void
@@ -41,37 +44,37 @@ class ApplicationDecisionLogTest extends TestCase
 
         $this->recruiter = User::factory()->create(['role' => 'hiring', 'name' => 'Nhân Viên Tuyển Dụng']);
         Hiring::create([
-            'user_id'    => $this->recruiter->id,
+            'user_id' => $this->recruiter->id,
             'company_id' => $company->id,
-            'position'   => 'Recruiter',
+            'position' => 'Recruiter',
         ]);
 
         $field = Field::create(['name' => 'Công nghệ thông tin']);
         $major = Major::create(['name' => 'Kỹ thuật phần mềm', 'field_id' => $field->id]);
 
         $job = Job::create([
-            'company_id'   => $company->id,
-            'major_id'     => $major->id,
-            'title'        => 'Lập trình viên Laravel',
-            'description'  => 'Mô tả công việc.',
+            'company_id' => $company->id,
+            'major_id' => $major->id,
+            'title' => 'Lập trình viên Laravel',
+            'description' => 'Mô tả công việc.',
             'requirements' => 'PHP, Laravel.',
-            'is_approved'  => true,
+            'is_approved' => true,
         ]);
 
         $this->studentUser = User::factory()->create(['role' => 'student']);
         $uniUser = User::factory()->create(['role' => 'university']);
         $university = University::create(['user_id' => $uniUser->id, 'university_name' => 'ĐH Thử Nghiệm']);
         $student = Student::create([
-            'user_id'       => $this->studentUser->id,
+            'user_id' => $this->studentUser->id,
             'university_id' => $university->id,
-            'major_id'      => $major->id,
-            'student_code'  => 'SV001',
+            'major_id' => $major->id,
+            'student_code' => 'SV001',
         ]);
 
         $this->application = Application::create([
-            'job_id'     => $job->id,
+            'job_id' => $job->id,
             'student_id' => $student->id,
-            'status'     => 'pending',
+            'status' => 'pending',
         ]);
     }
 

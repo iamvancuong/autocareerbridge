@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\University;
 
 use App\Http\Controllers\Controller;
@@ -11,16 +12,21 @@ class AcademicAffairController extends Controller
 {
     public function index()
     {
-        if (auth()->check() && auth()->user()->role !== 'university') abort(403, 'Chỉ tài khoản chủ Trường học mới có quyền quản lý Giáo vụ.');
+        if (auth()->check() && auth()->user()->role !== 'university') {
+            abort(403, 'Chỉ tài khoản chủ Trường học mới có quyền quản lý Giáo vụ.');
+        }
 
         $university = auth()->user()->active_university;
         $staff = AcademicAffair::where('university_id', $university->id)->with('user')->latest()->paginate(10);
+
         return view('university.academic_affairs.index', compact('staff'));
     }
 
     public function store(Request $request)
     {
-        if (auth()->check() && auth()->user()->role !== 'university') abort(403, 'Chỉ tài khoản chủ Trường học mới có quyền quản lý Giáo vụ.');
+        if (auth()->check() && auth()->user()->role !== 'university') {
+            abort(403, 'Chỉ tài khoản chủ Trường học mới có quyền quản lý Giáo vụ.');
+        }
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users',
@@ -49,10 +55,14 @@ class AcademicAffairController extends Controller
 
     public function destroy(AcademicAffair $academicAffair)
     {
-        if (auth()->check() && auth()->user()->role !== 'university') abort(403, 'Chỉ tài khoản chủ Trường học mới có quyền quản lý Giáo vụ.');
+        if (auth()->check() && auth()->user()->role !== 'university') {
+            abort(403, 'Chỉ tài khoản chủ Trường học mới có quyền quản lý Giáo vụ.');
+        }
 
         $university = auth()->user()->active_university;
-        if ($academicAffair->university_id !== $university->id) abort(403);
+        if ($academicAffair->university_id !== $university->id) {
+            abort(403);
+        }
 
         $academicAffair->user->delete();
         $academicAffair->delete();

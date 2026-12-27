@@ -30,16 +30,16 @@ class WorkshopManagementTest extends TestCase
         $user = $this->universityUser();
 
         $response = $this->actingAs($user)->post('/university/workshops', [
-            'title'       => 'Ngày hội việc làm 2026',
+            'title' => 'Ngày hội việc làm 2026',
             'description' => 'Sự kiện kết nối sinh viên và doanh nghiệp.',
-            'date'        => '2026-09-01',
+            'date' => '2026-09-01',
         ]);
 
         $response->assertRedirect(route('university.workshops.index'));
         $this->assertDatabaseHas('workshops', [
-            'title'         => 'Ngày hội việc làm 2026',
+            'title' => 'Ngày hội việc làm 2026',
             'university_id' => $user->university->id,
-            'company_id'    => null,
+            'company_id' => null,
         ]);
     }
 
@@ -48,9 +48,9 @@ class WorkshopManagementTest extends TestCase
         $user = $this->universityUser();
 
         $this->actingAs($user)->post('/university/workshops', [
-            'title'       => 'Hội thảo hướng nghiệp',
+            'title' => 'Hội thảo hướng nghiệp',
             'description' => 'Chia sẻ kinh nghiệm phỏng vấn.',
-            'date'        => '2026-10-15',
+            'date' => '2026-10-15',
         ]);
 
         $workshop = Workshop::first();
@@ -65,7 +65,7 @@ class WorkshopManagementTest extends TestCase
         $user = $this->universityUser();
 
         $response = $this->actingAs($user)->post('/university/workshops', [
-            'title'       => 'Thiếu ngày tổ chức',
+            'title' => 'Thiếu ngày tổ chức',
             'description' => 'Mô tả hợp lệ.',
         ]);
 

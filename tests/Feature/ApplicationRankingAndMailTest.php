@@ -25,6 +25,7 @@ class ApplicationRankingAndMailTest extends TestCase
     use RefreshDatabase;
 
     private User $companyUser;
+
     private Job $job;
 
     protected function setUp(): void
@@ -38,12 +39,12 @@ class ApplicationRankingAndMailTest extends TestCase
         $major = Major::create(['name' => 'Kỹ thuật phần mềm', 'field_id' => $field->id]);
 
         $this->job = Job::create([
-            'company_id'   => $company->id,
-            'major_id'     => $major->id,
-            'title'        => 'Lập trình viên Laravel',
-            'description'  => 'Mô tả công việc.',
+            'company_id' => $company->id,
+            'major_id' => $major->id,
+            'title' => 'Lập trình viên Laravel',
+            'description' => 'Mô tả công việc.',
             'requirements' => 'PHP, Laravel.',
-            'is_approved'  => true,
+            'is_approved' => true,
         ]);
     }
 
@@ -54,17 +55,17 @@ class ApplicationRankingAndMailTest extends TestCase
         $university = University::create(['user_id' => $uniUser->id, 'university_name' => 'ĐH Thử Nghiệm']);
 
         $student = Student::create([
-            'user_id'       => $user->id,
+            'user_id' => $user->id,
             'university_id' => $university->id,
-            'major_id'      => $this->job->major_id,
-            'student_code'  => 'SV' . $user->id,
+            'major_id' => $this->job->major_id,
+            'student_code' => 'SV'.$user->id,
         ]);
 
         return Application::create([
-            'job_id'     => $this->job->id,
+            'job_id' => $this->job->id,
             'student_id' => $student->id,
-            'status'     => 'pending',
-            'ai_score'   => $score,
+            'status' => 'pending',
+            'ai_score' => $score,
         ]);
     }
 
@@ -116,7 +117,7 @@ class ApplicationRankingAndMailTest extends TestCase
         $application = $this->applicationWithScore('Ung vien A', 88);
 
         $this->actingAs($this->companyUser)->put("/company/applications/{$application->id}", [
-            'status'      => 'accepted',
+            'status' => 'accepted',
             'hr_feedback' => 'Hồ sơ rất phù hợp.',
         ]);
 
@@ -135,6 +136,6 @@ class ApplicationRankingAndMailTest extends TestCase
         $this->actingAs($admin)->post("/admin/users/{$pending->id}/approve");
 
         $this->assertTrue($pending->fresh()->is_active);
-        Mail::assertSent(AccountApprovedMail::class, fn($mail) => $mail->hasTo($pending->email));
+        Mail::assertSent(AccountApprovedMail::class, fn ($mail) => $mail->hasTo($pending->email));
     }
 }
